@@ -710,6 +710,167 @@
       color: #334155;
       margin-bottom: 24px;
     }
+
+    /* =====================================================================
+       SCIENCE SECTION STYLES (L'Arbre & La Feuille — Examen de Sciences)
+       ===================================================================== */
+    .tab-btn-science {
+      border-color: #81C784;
+      background: #F1F8E9;
+      color: #1B5E20;
+    }
+    .tab-btn-science.active {
+      background: #2E7D32 !important;
+      color: #FFFFFF !important;
+      border-color: #1B5E20 !important;
+      box-shadow: 0 6px 14px rgba(46, 125, 50, 0.3);
+    }
+
+    .sci-subtabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed #E2E8F0;
+    }
+
+    .sci-subtab-btn {
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      color: #334155;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: calc(15px * var(--font-scale));
+      padding: 8px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sci-subtab-btn:hover {
+      background: #E8F5E9;
+      border-color: #66BB6A;
+      color: #1B5E20;
+    }
+
+    .sci-subtab-btn.active {
+      background: #2E7D32;
+      color: #FFFFFF;
+      border-color: #1B5E20;
+      box-shadow: 0 3px 10px rgba(46, 125, 50, 0.22);
+    }
+
+    .sci-diagram-wrapper {
+      background: #FAFDF7;
+      border: 3px solid #C8E6C9;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .sci-svg-box {
+      max-width: 680px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .sci-label-node {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sci-season-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .sci-season-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .season-btn {
+      border-radius: 18px;
+      padding: 18px;
+      border: 3px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .season-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    .season-printemps {
+      background: #E8F5E9;
+      border-color: #81C784;
+      color: #1B5E20;
+    }
+    .season-ete {
+      background: #FFFDE7;
+      border-color: #FFD54F;
+      color: #E65100;
+    }
+    .season-automne {
+      background: #FFF3E0;
+      border-color: #FFB74D;
+      color: #BF360C;
+    }
+    .season-hiver {
+      background: #E3F2FD;
+      border-color: #64B5F6;
+      color: #0D47A1;
+    }
+
+    .sci-study-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .sci-study-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .sci-study-card {
+      background: #FFFFFF;
+      border: 3px solid #DCE7DC;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .sci-study-card h3 {
+      font-size: calc(20px * var(--font-scale));
+      color: #1B5E20;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sci-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: calc(15px * var(--font-scale));
+      margin: 2px 3px;
+    }
   </style>
 </head>
 <body>
@@ -762,6 +923,7 @@
       <button class="tab-btn" id="tab-detective-btn" onclick="switchTab('detective')">🕵️ Mode Détective (Avancé)</button>
       <button class="tab-btn" id="tab-dessus-btn" onclick="switchTab('dessus')">⬆️ Au-dessus ou Dessus</button>
       <button class="tab-btn" id="tab-pairs-btn" onclick="switchTab('pairs')">🧩 Relier les Paires</button>
+      <button class="tab-btn tab-btn-science" id="tab-science-btn" onclick="switchTab('science')">🌳 Sciences : L'Arbre</button>
       <button class="tab-btn" id="tab-cheat-btn" onclick="switchTab('cheat')">💡 Aide-Mémoire Magique</button>
     </div>
 
@@ -1054,6 +1216,319 @@
         </div>
 
       </div>
+    </div>
+
+    <!-- =================================================================
+         TAB: SCIENCES — L'ARBRE ET LA FEUILLE (PAGES 5 À 9 DE L'EXAMEN)
+         ================================================================= -->
+    <div id="tab-science" class="game-card" style="display: none;">
+      <div style="text-align: center; margin-bottom: 14px;">
+        <h2 style="font-size: calc(25px * var(--font-scale)); color: #1B5E20; font-weight: 800;">
+          🌳 Révision de Sciences : L'Arbre et la Feuille 🍁
+        </h2>
+        <p style="font-size: calc(15px * var(--font-scale)); color: #475569;">
+          Tout le programme de tes feuilles d'étude (pages 5, 6, 7, 8 et 9) pour réussir ton examen !
+        </p>
+      </div>
+
+      <!-- 4 Science Sub-Modes -->
+      <div class="sci-subtabs">
+        <button class="sci-subtab-btn active" id="sci-btn-quiz" onclick="switchScienceSubTab('quiz')">
+          🎯 Quiz Examen (20 questions)
+        </button>
+        <button class="sci-subtab-btn" id="sci-btn-anatomy" onclick="switchScienceSubTab('anatomy')">
+          🏷️ Schémas : Arbre &amp; Feuille
+        </button>
+        <button class="sci-subtab-btn" id="sci-btn-seasons" onclick="switchScienceSubTab('seasons')">
+          🍂 Les 4 Saisons (A à N)
+        </button>
+        <button class="sci-subtab-btn" id="sci-btn-guide" onclick="switchScienceSubTab('guide')">
+          📘 Aide-Mémoire Visuel (p. 5 à 9)
+        </button>
+      </div>
+
+      <!-- SUB-MODE 1: SCIENCE EXAM QUIZ (20 QUESTIONS) -->
+      <div id="sci-sub-quiz">
+        <div id="sci-quiz-play-area">
+          <div class="progress-section">
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="sci-progress-fill" style="width: 5%;"></div>
+            </div>
+            <div class="score-badge" id="sci-question-counter">Question 1 / 20</div>
+            <div class="score-badge" id="sci-star-score">⭐ 0 / 20</div>
+            <button class="btn-tool" onclick="restartScienceQuiz()" style="font-weight: 700; background: #FFF8E1; border-color: #FFE082; color: #9A6700;">🔄 Recommencer</button>
+          </div>
+
+          <div class="question-box" style="background: #F1F8E9; border-color: #A5D6A7;">
+            <span class="question-badge" id="sci-q-category" style="background: #2E7D32;">Page 5 — L'arbre grandit</span>
+            <div class="question-text" id="sci-q-text">Chargement...</div>
+          </div>
+
+          <div class="answers-grid" id="sci-answers-container"></div>
+
+          <div class="feedback-box" id="sci-feedback-message"></div>
+
+          <div style="text-align: center;">
+            <button class="btn-next" id="btn-next-sci-question" style="display: none;" onclick="nextScienceQuestion()">
+              Question suivante ➜
+            </button>
+          </div>
+        </div>
+
+        <div id="sci-victory-area" class="victory-card">
+          <div class="victory-icon">🌳 🏆 🍁</div>
+          <h2>Bravo Lippe, Expert des Arbres !</h2>
+          <p>Tu as terminé les 20 questions de révision de ton examen de sciences !</p>
+          <div style="margin-bottom: 24px;">
+            <span class="score-badge" id="sci-victory-badge" style="display: inline-flex; font-size: 22px; padding: 10px 24px;">
+              ⭐⭐⭐⭐⭐ 20 / 20 !
+            </span>
+          </div>
+          <button class="btn-next" onclick="restartScienceQuiz()">
+            🔄 Refaire le Quiz de Sciences !
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-MODE 2: INTERACTIVE ANATOMY DIAGRAMS (PAGE 7 TREE & PAGE 9 LEAF) -->
+      <div id="sci-sub-anatomy" style="display: none;">
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
+          <button class="btn-tool active" id="btn-diag-tree" onclick="selectAnatomyDiagram('tree')" style="font-size: 16px; padding: 8px 18px;">
+            🌳 1. L'anatomie de l'arbre (Page 7 — 7 parties)
+          </button>
+          <button class="btn-tool" id="btn-diag-leaf" onclick="selectAnatomyDiagram('leaf')" style="font-size: 16px; padding: 8px 18px;">
+            🍁 2. L'anatomie de la feuille (Page 9 — 4 parties)
+          </button>
+        </div>
+
+        <div class="progress-section">
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="sci-anat-progress" style="width: 14%;"></div>
+          </div>
+          <div class="score-badge" id="sci-anat-counter">Étiquette 1 / 7</div>
+          <button class="btn-tool" onclick="restartAnatomyDiagram()" style="font-weight: 700; background: #FFF8E1; border-color: #FFE082; color: #9A6700;">🔄 Recommencer le schéma</button>
+        </div>
+
+        <!-- SVG Diagram Container -->
+        <div class="sci-diagram-wrapper" id="sci-diagram-container">
+          <!-- Rendered dynamically by JS (Tree SVG or Leaf SVG) -->
+        </div>
+
+        <!-- Current Target Prompt -->
+        <div class="question-box" id="sci-anat-prompt-box" style="background: #FFF8E1; border-color: #FFE082; padding: 18px; margin-bottom: 18px;">
+          <div id="sci-anat-prompt" style="font-size: calc(21px * var(--font-scale)); font-weight: 800; color: #1E293B;">
+            Trouve le nom de la boîte sélectionnée !
+          </div>
+          <div id="sci-anat-hint" style="font-size: calc(16px * var(--font-scale)); color: #475569; margin-top: 6px; font-weight: 600;"></div>
+        </div>
+
+        <div class="answers-grid" id="sci-anat-choices"></div>
+
+        <div class="feedback-box" id="sci-anat-feedback"></div>
+      </div>
+
+      <!-- SUB-MODE 3: UN AN DANS LA VIE D'UN ARBRE (PAGE 8 — 14 ÉNONCÉS A À N) -->
+      <div id="sci-sub-seasons" style="display: none;">
+        <div id="sci-seasons-play-area">
+          <div class="progress-section">
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="sci-season-progress" style="width: 7%;"></div>
+            </div>
+            <div class="score-badge" id="sci-season-counter">Énoncé 1 / 14</div>
+            <div class="score-badge" id="sci-season-score">⭐ 0 / 14</div>
+            <button class="btn-tool" onclick="initSeasonsGame()" style="font-weight: 700; background: #FFF8E1; border-color: #FFE082; color: #9A6700;">🔄 Recommencer</button>
+          </div>
+
+          <div class="question-box" style="background: #FFFFFF; border: 3px solid #A5D6A7; padding: 22px;">
+            <span class="question-badge" id="sci-season-letter" style="background: #2E7D32;">Énoncé A (Page 8)</span>
+            <div class="question-text" id="sci-season-statement" style="font-size: calc(23px * var(--font-scale));">
+              Chargement...
+            </div>
+            <div style="font-size: calc(15px * var(--font-scale)); color: #64748B; margin-top: 6px; font-weight: 600;">
+              À quelle saison cet énoncé correspond-il ? Clique sur la bonne saison !
+            </div>
+          </div>
+
+          <!-- 4 Season Buttons -->
+          <div class="sci-season-grid">
+            <button class="season-btn season-printemps" onclick="handleSeasonPick('printemps')">
+              <span style="font-size: 38px;">🌱</span>
+              <div>
+                <div style="font-size: calc(20px * var(--font-scale)); font-weight: 800;">Le printemps</div>
+                <div style="font-size: calc(14px * var(--font-scale)); opacity: 0.85;">21 mars au 20 juin (B, C, E, G, I, M, N)</div>
+              </div>
+            </button>
+            <button class="season-btn season-ete" onclick="handleSeasonPick('ete')">
+              <span style="font-size: 38px;">☀️</span>
+              <div>
+                <div style="font-size: calc(20px * var(--font-scale)); font-weight: 800;">L'été</div>
+                <div style="font-size: calc(14px * var(--font-scale)); opacity: 0.85;">21 juin au 20 septembre (F)</div>
+              </div>
+            </button>
+            <button class="season-btn season-automne" onclick="handleSeasonPick('automne')">
+              <span style="font-size: 38px;">🍁</span>
+              <div>
+                <div style="font-size: calc(20px * var(--font-scale)); font-weight: 800;">L'automne</div>
+                <div style="font-size: calc(14px * var(--font-scale)); opacity: 0.85;">21 sept. au 20 décembre (A, D, K, L)</div>
+              </div>
+            </button>
+            <button class="season-btn season-hiver" onclick="handleSeasonPick('hiver')">
+              <span style="font-size: 38px;">❄️</span>
+              <div>
+                <div style="font-size: calc(20px * var(--font-scale)); font-weight: 800;">L'hiver</div>
+                <div style="font-size: calc(14px * var(--font-scale)); opacity: 0.85;">21 déc. au 20 mars (H, J)</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="feedback-box" id="sci-season-feedback"></div>
+
+          <div style="text-align: center;">
+            <button class="btn-next" id="btn-next-season" style="display: none;" onclick="nextSeasonStatement()">
+              Énoncé suivant ➜
+            </button>
+          </div>
+
+          <!-- Live Worksheet Box Tracker (Matches Page 8 Bottom Rectangles) -->
+          <div style="margin-top: 24px; background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 16px; padding: 16px;">
+            <div style="text-align: center; font-weight: 800; font-size: calc(16px * var(--font-scale)); margin-bottom: 10px; color: #334155;">
+              📋 Tableau de ta feuille (Page 8) — Lettres placées :
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center;">
+              <div style="background: #E8F5E9; border: 2px solid #81C784; border-radius: 12px; padding: 10px;">
+                <div style="font-weight: 800; color: #1B5E20;">🌱 Printemps</div>
+                <div id="box-letters-printemps" style="font-size: 20px; font-weight: 800; min-height: 32px; color: #1B5E20; margin-top: 4px;">—</div>
+              </div>
+              <div style="background: #FFFDE7; border: 2px solid #FFD54F; border-radius: 12px; padding: 10px;">
+                <div style="font-weight: 800; color: #E65100;">☀️ Été</div>
+                <div id="box-letters-ete" style="font-size: 20px; font-weight: 800; min-height: 32px; color: #E65100; margin-top: 4px;">—</div>
+              </div>
+              <div style="background: #FFF3E0; border: 2px solid #FFB74D; border-radius: 12px; padding: 10px;">
+                <div style="font-weight: 800; color: #BF360C;">🍁 Automne</div>
+                <div id="box-letters-automne" style="font-size: 20px; font-weight: 800; min-height: 32px; color: #BF360C; margin-top: 4px;">—</div>
+              </div>
+              <div style="background: #E3F2FD; border: 2px solid #64B5F6; border-radius: 12px; padding: 10px;">
+                <div style="font-weight: 800; color: #0D47A1;">❄️ Hiver</div>
+                <div id="box-letters-hiver" style="font-size: 20px; font-weight: 800; min-height: 32px; color: #0D47A1; margin-top: 4px;">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sci-seasons-victory" class="victory-card">
+          <div class="victory-icon">🌱 ☀️ 🍁 ❄️</div>
+          <h2>Champion des 4 Saisons, Lippe !</h2>
+          <p>Tu as placé tous les 14 énoncés (A à N) dans la bonne saison !</p>
+          <p style="font-weight: 800; color: #1B5E20;">
+            🌱 Printemps : B, C, E, G, I, M, N &nbsp;|&nbsp; ☀️ Été : F &nbsp;|&nbsp; 🍁 Automne : A, D, K, L &nbsp;|&nbsp; ❄️ Hiver : H, J
+          </p>
+          <button class="btn-next" onclick="initSeasonsGame()">
+            🔄 Rejouer aux 4 Saisons !
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-MODE 4: GUIDE VISUEL DE RÉVISION (PAGES 5 À 9) -->
+      <div id="sci-sub-guide" style="display: none;">
+        <div class="sci-study-grid">
+
+          <!-- PAGE 5: CROISSANCE, REPRODUCTION ET MORT -->
+          <div class="sci-study-card" style="border-color: #A5D6A7; background: #F9FBF9;">
+            <h3>🪵 Page 5 : Croissance, Reproduction et Mort</h3>
+            <p style="margin-bottom: 8px;"><strong>1. L'arbre grossit et grandit :</strong></p>
+            <ul style="padding-left: 20px; margin-bottom: 10px;">
+              <li>Grâce à la <strong>sève sucrée</strong>, le tronc et les branches grossissent d'<strong>un anneau par année</strong>.</li>
+              <li>Si les conditions sont peu favorables, l'anneau sera <strong>étroit</strong>.</li>
+              <li>☀️ <strong>Anneaux clairs</strong> = accroissement au <strong>printemps</strong>.</li>
+              <li>🌲 <strong>Anneaux plus sombres</strong> = accroissement en <strong>été</strong>.</li>
+            </ul>
+            <p style="margin-bottom: 8px;"><strong>2. L'arbre se reproduit :</strong></p>
+            <ul style="padding-left: 20px; margin-bottom: 10px;">
+              <li>Au <strong>printemps</strong>, l'arbre fleurit. La fleur devient un <strong>fruit</strong> (graine).</li>
+              <li>À <strong>l'automne</strong>, les graines sont emportées par le <strong>vent</strong>, les <strong>oiseaux</strong>, les <strong>écureuils</strong> pour <strong>germer</strong> dans le sol.</li>
+            </ul>
+            <p style="margin-bottom: 6px;"><strong>3. Les 5 causes de la mort d'un arbre :</strong></p>
+            <div>
+              <span class="sci-pill" style="background:#FFEBEE; color:#C62828;">⛈️ Conditions climatiques : foudre, sécheresse, tempête</span>
+              <span class="sci-pill" style="background:#FFF3E0; color:#E65100;">🦠 La maladie</span>
+              <span class="sci-pill" style="background:#E8F5E9; color:#2E7D32;">🌿 L'étouffement (végétation trop épaisse)</span>
+              <span class="sci-pill" style="background:#E3F2FD; color:#1565C0;">🪓 L'intervention de l'homme</span>
+              <span class="sci-pill" style="background:#F3E5F5; color:#6A1B9A;">⏳ La vieillesse</span>
+            </div>
+          </div>
+
+          <!-- PAGE 6: CARACTÉRISTIQUES DE L'ARBRE -->
+          <div class="sci-study-card" style="border-color: #90CAF9; background: #F8FBFF;">
+            <h3>📐 Page 6 : Caractéristiques de l'arbre</h3>
+            <p style="margin-bottom: 6px;"><strong>1. Sa forme (4 formes) :</strong></p>
+            <div style="margin-bottom: 12px;">
+              <span class="sci-pill" style="background:#E3F2FD; color:#0D47A1;">↔️ Ovale-Horizontal</span>
+              <span class="sci-pill" style="background:#E3F2FD; color:#0D47A1;">↕️ Ovale-Vertical</span>
+              <span class="sci-pill" style="background:#E3F2FD; color:#0D47A1;">🟢 En boule</span>
+              <span class="sci-pill" style="background:#E3F2FD; color:#0D47A1;">🔺 En triangle</span>
+            </div>
+            <p style="margin-bottom: 6px;"><strong>2. Sa taille (4 tailles) :</strong></p>
+            <div style="margin-bottom: 12px;">
+              <span class="sci-pill" style="background:#E8F5E9; color:#1B5E20;">🧒 Plus petit que moi</span>
+              <span class="sci-pill" style="background:#E8F5E9; color:#1B5E20;">🌳 Plus grand que moi</span>
+              <span class="sci-pill" style="background:#E8F5E9; color:#1B5E20;">🏠 De la taille d'une maison</span>
+              <span class="sci-pill" style="background:#E8F5E9; color:#1B5E20;">🌲 Vraiment très grand</span>
+            </div>
+            <p style="margin-bottom: 6px;"><strong>3. Son tronc (4 paires) :</strong></p>
+            <div>
+              <span class="sci-pill" style="background:#EFEBE9; color:#4E342E;">📏 Droit ou Tordu</span>
+              <span class="sci-pill" style="background:#EFEBE9; color:#4E342E;">1️⃣ Simple ou Multiple</span>
+              <span class="sci-pill" style="background:#EFEBE9; color:#4E342E;">🌿 Avec ou sans branches basses</span>
+              <span class="sci-pill" style="background:#EFEBE9; color:#4E342E;">🪵 Mince ou Gros</span>
+            </div>
+          </div>
+
+          <!-- PAGE 7: ANATOMIE DE L'ARBRE & FEUILLUS VS CONIFÈRES -->
+          <div class="sci-study-card" style="border-color: #FFCC80; background: #FFFDF9;">
+            <h3>🌳 Page 7 : Anatomie &amp; Les 2 Grandes Catégories</h3>
+            <p style="margin-bottom: 6px;"><strong>Les 7 parties de l'arbre :</strong></p>
+            <ul style="padding-left: 20px; margin-bottom: 12px;">
+              <li><strong>Cime :</strong> le tout sommet de l'arbre.</li>
+              <li><strong>Feuillage :</strong> l'ensemble des feuilles de l'arbre.</li>
+              <li><strong>Rameaux :</strong> les petites tiges fines au bout des branches.</li>
+              <li><strong>Branches :</strong> les bras en bois qui portent les rameaux et feuilles.</li>
+              <li><strong>Tronc :</strong> la grande tige principale en bois.</li>
+              <li><strong>Collet :</strong> la partie entre le tronc et les racines (au niveau du sol).</li>
+              <li><strong>Racines :</strong> sous la terre, elles boivent l'eau et tiennent l'arbre.</li>
+            </ul>
+            <p style="margin-bottom: 6px;"><strong>Les 2 grandes catégories d'arbres :</strong></p>
+            <div style="background: #E8F5E9; padding: 10px; border-radius: 12px; margin-bottom: 8px; border: 2px solid #A5D6A7;">
+              🍁 <strong>Les feuillus :</strong> ont des <strong>feuilles</strong>. Un feuillu <strong>perd</strong> (habituellement) ses feuilles en hiver.
+            </div>
+            <div style="background: #E0F2F1; padding: 10px; border-radius: 12px; border: 2px solid #80CBC4;">
+              🌲 <strong>Les conifères :</strong> ont souvent des <strong>aiguilles</strong> et portent des <strong>cônes (« cocottes »)</strong>. Un conifère <strong>garde</strong> (habituellement) ses feuilles en hiver.
+            </div>
+          </div>
+
+          <!-- PAGE 8 & 9: LES 4 SAISONS & LA FEUILLE -->
+          <div class="sci-study-card" style="border-color: #CE93D8; background: #FCF9FF;">
+            <h3>🍁 Pages 8 &amp; 9 : Les 4 Saisons &amp; La Feuille</h3>
+            <p style="margin-bottom: 6px;"><strong>Page 8 — Résumé des 4 saisons :</strong></p>
+            <ul style="padding-left: 20px; margin-bottom: 12px; font-size: calc(15px * var(--font-scale));">
+              <li>🌱 <strong>Printemps (B, C, E, G, I, M, N) :</strong> bourgeons se forment (B) et éclosent (E), boit par les racines (C), fécondation (G), feuilles apparaissent (I), bouquet de fleurs (M), sève reprend abondamment (N).</li>
+              <li>☀️ <strong>Été (F) :</strong> l'arbre fabrique ses fruits (F).</li>
+              <li>🍁 <strong>Automne (A, D, K, L) :</strong> feuilles perdent leur couleur verte (A) et tombent (D), sève diminue (K), fruits se détachent (L).</li>
+              <li>❄️ <strong>Hiver (H, J) :</strong> l'arbre se repose (H) et vit sur ses réserves (J).</li>
+            </ul>
+            <p style="margin-bottom: 6px;"><strong>Page 9 — Les 4 parties de la feuille :</strong></p>
+            <div style="margin-bottom: 10px;">
+              <span class="sci-pill" style="background:#E8F5E9; color:#1B5E20;">🍃 Limbe (grande surface plate)</span>
+              <span class="sci-pill" style="background:#E8F5E9; color:#1B5E20;">🌿 Nervures (petites lignes)</span>
+              <span class="sci-pill" style="background:#E8F5E9; color:#1B5E20;">🌱 Pétiole (petite tige)</span>
+              <span class="sci-pill" style="background:#E8F5E9; color:#1B5E20;">🔗 Gaine (base attachée à la branche)</span>
+            </div>
+            <p style="margin-bottom: 4px;"><strong>Types de feuilles :</strong> Rondes, Triangulaires, Ovales, Lancéolées, En cœur, Palmées, Composées, Simples, Lobées, Dentées.</p>
+            <p><strong>Des aiguilles :</strong> Courtes/longues, Seules ou groupées, Piquantes, Odorantes.</p>
+          </div>
+
+        </div>
+      </div>
+
     </div>
 
   </div>
@@ -1473,12 +1948,14 @@
       document.getElementById('tab-detective').style.display = tabName === 'detective' ? 'block' : 'none';
       document.getElementById('tab-dessus').style.display = tabName === 'dessus' ? 'block' : 'none';
       document.getElementById('tab-pairs').style.display = tabName === 'pairs' ? 'block' : 'none';
+      document.getElementById('tab-science').style.display = tabName === 'science' ? 'block' : 'none';
       document.getElementById('tab-cheat').style.display = tabName === 'cheat' ? 'block' : 'none';
 
       document.getElementById('tab-quiz-btn').classList.toggle('active', tabName === 'quiz');
       document.getElementById('tab-detective-btn').classList.toggle('active', tabName === 'detective');
       document.getElementById('tab-dessus-btn').classList.toggle('active', tabName === 'dessus');
       document.getElementById('tab-pairs-btn').classList.toggle('active', tabName === 'pairs');
+      document.getElementById('tab-science-btn').classList.toggle('active', tabName === 'science');
       document.getElementById('tab-cheat-btn').classList.toggle('active', tabName === 'cheat');
 
       if (tabName === 'pairs') {
@@ -1487,6 +1964,8 @@
         initDetectiveMode();
       } else if (tabName === 'dessus') {
         initDessusMode();
+      } else if (tabName === 'science') {
+        initScienceSection();
       }
     }
 
@@ -2411,6 +2890,660 @@
       } else {
         document.getElementById('dessus-play-area').style.display = 'none';
         document.getElementById('dessus-victory-area').style.display = 'block';
+        launchConfetti();
+      }
+    }
+
+    /* =====================================================================
+       10. SCIENCES : L'ARBRE ET LA FEUILLE (PAGES 5, 6, 7, 8, 9)
+       ===================================================================== */
+    const SCIENCE_QUIZ_ITEMS = [
+      {
+        category: "Page 5 — L'arbre grossit et grandit",
+        question: "Grâce à quoi le tronc et les branches grossissent-ils d'un anneau par année ?",
+        answer: "Grâce à la sève sucrée.",
+        distractors: [
+          "Grâce au vent d'automne.",
+          "Grâce aux cocottes des conifères.",
+          "Grâce à l'écorce sèche."
+        ],
+        explanation: "Sur la page 5 : « Grâce à la sève sucrée, le tronc et les branches grossissent d'un anneau par année. » 🪵"
+      },
+      {
+        category: "Page 5 — Les anneaux du tronc",
+        question: "Si les conditions sont peu favorables pendant l'année, comment sera la largeur de l'anneau ?",
+        answer: "La largeur de l'anneau sera étroite.",
+        distractors: [
+          "La largeur de l'anneau sera très large.",
+          "Il n'y aura aucun anneau du tout.",
+          "L'anneau deviendra tout bleu."
+        ],
+        explanation: "Sur la page 5 : « Si les conditions sont peu favorables, la largeur de l'anneau sera étroite. » 🔍"
+      },
+      {
+        category: "Page 5 — Coupe transversale d'un tronc",
+        question: "Sur un arbre coupé, à quelle saison correspondent les anneaux clairs et les anneaux plus sombres ?",
+        answer: "Anneaux clairs = printemps | Anneaux plus sombres = été.",
+        distractors: [
+          "Anneaux clairs = hiver | Anneaux plus sombres = automne.",
+          "Anneaux clairs = été | Anneaux plus sombres = printemps.",
+          "Anneaux clairs = nuit | Anneaux plus sombres = jour."
+        ],
+        explanation: "Sur la page 5 (Savais-tu que?) : Les anneaux clairs correspondent à l'accroissement au printemps et ceux plus sombres à l'accroissement l'été ! ☀️"
+      },
+      {
+        category: "Page 5 — L'arbre se reproduit",
+        question: "Au printemps, l'arbre fleurit. Que devient la fleur ?",
+        answer: "La fleur devient un fruit (graine).",
+        distractors: [
+          "La fleur devient une racine souterraine.",
+          "La fleur devient un collet.",
+          "La fleur devient une branche basse."
+        ],
+        explanation: "Sur la page 5 : « Au printemps, l'arbre fleurit. La fleur devient un fruit (graine). » 🌸🍎"
+      },
+      {
+        category: "Page 5 — L'arbre se reproduit",
+        question: "À l'automne, qui emporte les graines pour qu'elles aillent germer dans le sol ?",
+        answer: "Le vent, les oiseaux et les écureuils.",
+        distractors: [
+          "Les poissons et les tortues.",
+          "La foudre et la tempête uniquement.",
+          "Les racines et le collet."
+        ],
+        explanation: "Sur la page 5 : « À l'automne, les graines sont emportées par le vent, les oiseaux, les écureuils... Quelques-unes iront dans le sol pour y germer. » 🐿️💨"
+      },
+      {
+        category: "Page 5 — L'arbre meurt",
+        question: "Quelles sont les 3 conditions climatiques qui peuvent causer la mort d'un arbre ?",
+        answer: "La foudre, la sécheresse et la tempête.",
+        distractors: [
+          "L'arc-en-ciel, la rosée et la brise.",
+          "La floraison, la germination et la fécondation.",
+          "Le printemps, l'été et les nuages blancs."
+        ],
+        explanation: "Sur la page 5 : Les conditions climatiques sont la foudre, la sécheresse et la tempête ! ⛈️"
+      },
+      {
+        category: "Page 5 — L'arbre meurt",
+        question: "Parmi ces choix, lesquelles sont les autres causes de la mort d'un arbre (page 5) ?",
+        answer: "La maladie, l'étouffement (végétation trop épaisse), l'intervention de l'homme et la vieillesse.",
+        distractors: [
+          "Les oiseaux qui chantent, les écureuils et les fleurs.",
+          "Les anneaux clairs, la sève sucrée et les bourgeons.",
+          "Le limbe, le pétiole, la gaine et les nervures."
+        ],
+        explanation: "Sur la page 5 : Les 5 causes sont : 1) conditions climatiques (foudre, sécheresse, tempête), 2) la maladie, 3) l'étouffement, 4) l'intervention de l'homme, 5) la vieillesse."
+      },
+      {
+        category: "Page 6 — Caractéristiques de l'arbre (Sa forme)",
+        question: "Quelles sont les 4 formes possibles pour décrire un arbre (page 6) ?",
+        answer: "Ovale-Horizontal, Ovale-Vertical, En boule, En triangle.",
+        distractors: [
+          "Carré, Rectangle, Étoile, En zigzag.",
+          "Droit, Tordu, Simple, Multiple.",
+          "Limbe, Pétiole, Gaine, Nervures."
+        ],
+        explanation: "Sur la page 6 (Sa forme) : Ovale-Horizontal, Ovale-Vertical, En boule et En triangle ! 🌳"
+      },
+      {
+        category: "Page 6 — Caractéristiques de l'arbre (Sa taille)",
+        question: "Comment peut-on décrire la taille d'un arbre sur la page 6 ?",
+        answer: "Plus petit que moi, Plus grand que moi, De la taille d'une maison, Vraiment très grand.",
+        distractors: [
+          "Mince, Gros, Droit, Tordu.",
+          "Court, Long, Piquant, Odorant.",
+          "Rond, Triangulaire, En cœur, Denté."
+        ],
+        explanation: "Sur la page 6 (Sa taille) : On compare l'arbre à soi-même et à une maison ! 🏠"
+      },
+      {
+        category: "Page 6 — Caractéristiques de l'arbre (Son tronc)",
+        question: "Quels mots permettent de décrire le tronc d'un arbre (page 6) ?",
+        answer: "Droit ou Tordu, Simple ou Multiple, Avec ou sans branches basses, Mince ou Gros.",
+        distractors: [
+          "Rond, Palmé, Lobé ou Denté.",
+          "Foudre, Sécheresse, Tempête ou Maladie.",
+          "Printemps, Été, Automne ou Hiver."
+        ],
+        explanation: "Sur la page 6 (Son tronc) : Droit/Tordu, Simple/Multiple, Avec ou sans branches basses, Mince/Gros ! 🪵"
+      },
+      {
+        category: "Page 7 — L'anatomie de l'arbre",
+        question: "Comment appelle-t-on le sommet (le tout haut) de l'arbre et la partie entre le tronc et les racines ?",
+        answer: "Le sommet est la « cime » et la base au sol est le « collet ».",
+        distractors: [
+          "Le sommet est la « racine » et la base est le « rameau ».",
+          "Le sommet est le « pétiole » et la base est le « limbe ».",
+          "Le sommet est le « tronc » et la base est le « feuillage »."
+        ],
+        explanation: "Sur la page 7 : Tout en haut c'est la cime, et juste entre le tronc et les racines c'est le collet ! 🌳"
+      },
+      {
+        category: "Page 7 — Feuillus et Conifères",
+        question: "Quelles sont les deux grandes catégories d'arbres sur la page 7 ?",
+        answer: "Les feuillus (qui ont des feuilles) et les conifères (qui ont des aiguilles et des cônes « cocottes »).",
+        distractors: [
+          "Les arbres droits et les arbres tordus.",
+          "Les arbres du printemps et les arbres d'été.",
+          "Les limbes et les pétioles."
+        ],
+        explanation: "Sur la page 7 : Les arbres sont classés en deux grandes catégories : les feuillus et les conifères ! 🍁🌲"
+      },
+      {
+        category: "Page 7 — Feuillus et Conifères en hiver",
+        question: "Que se passe-t-il habituellement en hiver pour un feuillu et pour un conifère ?",
+        answer: "Le feuillu perd ses feuilles en hiver, tandis que le conifère garde ses feuilles (aiguilles).",
+        distractors: [
+          "Le conifère perd toutes ses aiguilles et le feuillu garde ses feuilles.",
+          "Les deux fabriquent leurs fruits en plein hiver.",
+          "Les deux deviennent des bouquets de fleurs en hiver."
+        ],
+        explanation: "Sur la page 7 : « Un feuillu perd (habituellement) ses feuilles en hiver. Un conifère garde (habituellement) ses feuilles en hiver. » ❄️"
+      },
+      {
+        category: "Page 8 — Un an dans la vie d'un arbre",
+        question: "Pendant quelle saison l'arbre fabrique-t-il ses fruits (énoncé F) ?",
+        answer: "En été (du 21 juin au 20 septembre).",
+        distractors: [
+          "En hiver (du 21 déc. au 20 mars).",
+          "En automne (du 21 sept. au 20 décembre).",
+          "Au printemps (du 21 mars au 20 juin)."
+        ],
+        explanation: "Sur la page 8 : L'énoncé F (« L'arbre fabrique ses fruits ») est le seul énoncé de l'été ! ☀️🍎"
+      },
+      {
+        category: "Page 8 — Un an dans la vie d'un arbre",
+        question: "Que fait l'arbre pendant l'hiver (du 21 décembre au 20 mars — énoncés H et J) ?",
+        answer: "Il se repose (H) et continue modestement de vivre sur des réserves (J).",
+        distractors: [
+          "Ses bourgeons éclosent (E) et il devient un bouquet de fleurs (M).",
+          "Ses feuilles perdent leur couleur verte (A) et ses fruits se détachent (L).",
+          "La circulation de la sève reprend abondamment (N)."
+        ],
+        explanation: "Sur la page 8 : En hiver, H (L'arbre se repose) et J (L'arbre continue modestement de vivre sur des réserves) ! ❄️"
+      },
+      {
+        category: "Page 8 — Un an dans la vie d'un arbre",
+        question: "Que se passe-t-il en automne pour la sève, les feuilles et les fruits (énoncés A, D, K, L) ?",
+        answer: "Les feuilles perdent leur couleur verte (A) et tombent (D), la sève diminue (K) et les fruits se détachent (L).",
+        distractors: [
+          "L'arbre commence à boire par les racines (C) et les feuilles apparaissent (I).",
+          "C'est la période de fécondation (G) et les bourgeons se forment (B).",
+          "L'arbre fabrique ses fruits (F)."
+        ],
+        explanation: "Sur la page 8 : En automne = A, D, K et L ! 🍁"
+      },
+      {
+        category: "Page 9 — L'anatomie de la feuille",
+        question: "Quelles sont les 4 parties de la feuille sur la page 9 ?",
+        answer: "Le limbe, les nervures, le pétiole et la gaine.",
+        distractors: [
+          "La cime, le tronc, le collet et les racines.",
+          "Les bourgeons, l'écorce, la sève et les cocottes.",
+          "Les branches, les rameaux, les fleurs et les graines."
+        ],
+        explanation: "Sur la page 9 : Limbe (la surface plate), Nervures (les lignes), Pétiole (la petite tige) et Gaine (la base) ! 🍃"
+      },
+      {
+        category: "Page 9 — L'anatomie de la feuille",
+        question: "Dans une feuille, comment s'appelle la grande partie plate et comment s'appelle la petite queue (tige) ?",
+        answer: "La grande partie plate est le « limbe » et la petite tige est le « pétiole ».",
+        distractors: [
+          "La grande partie plate est la « gaine » et la petite tige est la « nervure ».",
+          "La grande partie plate est la « cime » et la petite tige est le « collet ».",
+          "La grande partie plate est le « pétiole » et la petite tige est le « limbe »."
+        ],
+        explanation: "Sur la page 9 : Le limbe est la lame plate de la feuille, le pétiole est la petite tige, et la gaine est tout au bout du pétiole ! 🍁"
+      },
+      {
+        category: "Page 9 — Les types de feuilles",
+        question: "Comment appelle-t-on une feuille qui a la forme d'une main ouverte (comme la feuille d'érable) ou une feuille composée de plusieurs petites feuilles ?",
+        answer: "Une feuille « palmée » (comme une paume de main) et une feuille « composée ».",
+        distractors: [
+          "Une feuille « tordue » et une feuille « mince ».",
+          "Une aiguille « piquante » et une aiguille « odorante ».",
+          "Une feuille « en boule » et une feuille « avec branches basses »."
+        ],
+        explanation: "Sur la page 9 : On voit les feuilles Rondes, Triangulaires, Ovales, Lancéolées, En cœur, Palmées, Composées, Simples, Lobées et Dentées ! 🍃"
+      },
+      {
+        category: "Page 9 — Les aiguilles des conifères",
+        question: "Quels sont les 4 critères pour décrire des aiguilles au bas de la page 9 ?",
+        answer: "Courtes ou longues, Seules ou groupées, Piquantes, Odorantes.",
+        distractors: [
+          "Ovale-horizontal, Ovale-vertical, En boule, En triangle.",
+          "Cime, Feuillage, Rameaux, Collet.",
+          "Foudre, Sécheresse, Tempête, Vieillesse."
+        ],
+        explanation: "Sur la page 9 (Des aiguilles) : 1) Courtes, longues, 2) Seules ou groupées, 3) Piquantes, 4) Odorantes ! 🌲"
+      }
+    ];
+
+    // 7 Parts of the Tree (Page 7)
+    const TREE_ANATOMY_PARTS = [
+      { id: 1, name: "Cime", side: "left", y: 58, targetX: 295, targetY: 45, hint: "Tout en haut : le sommet de l'arbre." },
+      { id: 2, name: "Feuillage", side: "left", y: 145, targetX: 225, targetY: 140, hint: "L'ensemble de toutes les feuilles (la couronne verte)." },
+      { id: 3, name: "Tronc", side: "left", y: 265, targetX: 300, targetY: 255, hint: "La grande tige principale en bois qui soutient l'arbre." },
+      { id: 4, name: "Racines", side: "left", y: 375, targetX: 270, targetY: 375, hint: "Sous la terre : elles boivent l'eau et fixent l'arbre au sol." },
+      { id: 5, name: "Rameaux", side: "right", y: 80, targetX: 365, targetY: 98, hint: "Les petites divisions fines au bout des branches." },
+      { id: 6, name: "Branches", side: "right", y: 170, targetX: 345, targetY: 175, hint: "Les bras en bois qui partent du tronc." },
+      { id: 7, name: "Collet", side: "right", y: 305, targetX: 325, targetY: 318, hint: "La zone au niveau du sol qui sépare le tronc et les racines." }
+    ];
+
+    // 4 Parts of the Leaf (Page 9)
+    const LEAF_ANATOMY_PARTS = [
+      { id: 1, name: "Limbe", side: "left", y: 95, targetX: 290, targetY: 120, hint: "La grande surface plate et verte de la feuille." },
+      { id: 2, name: "Nervures", side: "left", y: 245, targetX: 275, targetY: 205, hint: "Les petites lignes sur la feuille où circule la sève." },
+      { id: 3, name: "Pétiole", side: "right", y: 215, targetX: 385, targetY: 255, hint: "La petite tige (queue) qui relie le limbe à la branche." },
+      { id: 4, name: "Gaine", side: "left", y: 335, targetX: 432, targetY: 298, hint: "Le bout du pétiole qui s'attache directement à la branche." }
+    ];
+
+    // 14 Statements of Page 8 (Un an dans la vie d'un arbre)
+    const SEASONS_STATEMENTS = [
+      { letter: "A", text: "Les feuilles vertes perdent leur couleur verte.", season: "automne", seasonLabel: "🍁 L'automne", exp: "En automne, les feuilles changent de couleur (jaune, orange, rouge)." },
+      { letter: "B", text: "Les bourgeons se forment.", season: "printemps", seasonLabel: "🌱 Le printemps", exp: "Au printemps, de nouveaux bourgeons se préparent sur les rameaux." },
+      { letter: "C", text: "L'arbre commence à boire par les racines.", season: "printemps", seasonLabel: "🌱 Le printemps", exp: "Au printemps, le sol dégèle et l'arbre recommence à boire l'eau par ses racines." },
+      { letter: "D", text: "Les feuilles tombent.", season: "automne", seasonLabel: "🍁 L'automne", exp: "En automne, les feuilles des feuillus se détachent et tombent au sol." },
+      { letter: "E", text: "Les bourgeons éclosent.", season: "printemps", seasonLabel: "🌱 Le printemps", exp: "Au printemps, les bourgeons s'ouvrent (éclosent) !" },
+      { letter: "F", text: "L'arbre fabrique ses fruits.", season: "ete", seasonLabel: "☀️ L'été", exp: "En été, grâce au chaud soleil, les fleurs fécondées deviennent des fruits !" },
+      { letter: "G", text: "C'est la période de fécondation.", season: "printemps", seasonLabel: "🌱 Le printemps", exp: "Au printemps, quand les fleurs sont ouvertes, c'est la fécondation !" },
+      { letter: "H", text: "L'arbre se repose.", season: "hiver", seasonLabel: "❄️ L'hiver", exp: "En hiver, il fait très froid : l'arbre entre en dormance et se repose." },
+      { letter: "I", text: "Les feuilles apparaissent.", season: "printemps", seasonLabel: "🌱 Le printemps", exp: "Au printemps, les nouvelles petites feuilles vertes sortent des bourgeons." },
+      { letter: "J", text: "L'arbre continue modestement de vivre sur des réserves.", season: "hiver", seasonLabel: "❄️ L'hiver", exp: "En hiver, l'arbre ne meurt pas : il vit tout doucement sur ses réserves." },
+      { letter: "K", text: "La circulation de la sève diminue de façon importante.", season: "automne", seasonLabel: "🍁 L'automne", exp: "En automne, la sève ralentit beaucoup avant l'arrivée du froid." },
+      { letter: "L", text: "Les fruits se détachent de l'arbre.", season: "automne", seasonLabel: "🍁 L'automne", exp: "À l'automne, les fruits mûrs et les graines tombent ou sont emportés." },
+      { letter: "M", text: "L'arbre devient un vrai bouquet de fleurs.", season: "printemps", seasonLabel: "🌱 Le printemps", exp: "Au printemps, l'arbre fleurit partout comme un beau bouquet !" },
+      { letter: "N", text: "La circulation de la sève reprend abondamment.", season: "printemps", seasonLabel: "🌱 Le printemps", exp: "Au printemps, la sève monte très fort pour nourrir les bourgeons et les feuilles !" }
+    ];
+
+    let sciQuizOrder = [];
+    let sciQuizIndex = 0;
+    let sciQuizStars = 0;
+    let sciQuizAnswered = false;
+    let scienceInitialized = false;
+
+    function initScienceSection() {
+      if (!scienceInitialized) {
+        scienceInitialized = true;
+        restartScienceQuiz();
+        selectAnatomyDiagram('tree');
+        initSeasonsGame();
+      }
+    }
+
+    function switchScienceSubTab(subTab) {
+      ['quiz', 'anatomy', 'seasons', 'guide'].forEach(key => {
+        document.getElementById('sci-sub-' + key).style.display = (key === subTab) ? 'block' : 'none';
+        document.getElementById('sci-btn-' + key).classList.toggle('active', key === subTab);
+      });
+    }
+
+    /* --- 10.1 SCIENCE QUIZ LOGIC --- */
+    function restartScienceQuiz() {
+      sciQuizOrder = [...SCIENCE_QUIZ_ITEMS];
+      sciQuizIndex = 0;
+      sciQuizStars = 0;
+      document.getElementById('sci-quiz-play-area').style.display = 'block';
+      document.getElementById('sci-victory-area').style.display = 'none';
+      loadScienceQuizQuestion(0);
+    }
+
+    function loadScienceQuizQuestion(idx) {
+      sciQuizAnswered = false;
+      sciQuizIndex = idx;
+      const item = sciQuizOrder[idx];
+
+      const pct = ((idx + 1) / sciQuizOrder.length) * 100;
+      document.getElementById('sci-progress-fill').style.width = pct + '%';
+      document.getElementById('sci-question-counter').textContent = `Question ${idx + 1} / ${sciQuizOrder.length}`;
+      document.getElementById('sci-star-score').textContent = `⭐ ${sciQuizStars} / ${sciQuizOrder.length}`;
+      document.getElementById('sci-q-category').textContent = item.category;
+      document.getElementById('sci-q-text').textContent = item.question;
+
+      const fb = document.getElementById('sci-feedback-message');
+      fb.className = 'feedback-box';
+      fb.style.display = 'none';
+      document.getElementById('btn-next-sci-question').style.display = 'none';
+
+      const choices = [item.answer, ...item.distractors];
+      shuffleArray(choices);
+
+      const container = document.getElementById('sci-answers-container');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      choices.forEach((choiceText, i) => {
+        const card = document.createElement('div');
+        card.className = 'answer-card';
+        card.innerHTML = `
+          <div class="answer-letter">${letters[i]}</div>
+          <div class="answer-content">${choiceText}</div>
+        `;
+        card.onclick = () => handleScienceQuizAnswer(card, choiceText, item);
+        container.appendChild(card);
+      });
+    }
+
+    function handleScienceQuizAnswer(card, selected, item) {
+      if (sciQuizAnswered) return;
+      if (card.classList.contains('disabled')) return;
+
+      const fb = document.getElementById('sci-feedback-message');
+      if (selected === item.answer) {
+        sciQuizAnswered = true;
+        sciQuizStars++;
+        document.getElementById('sci-star-score').textContent = `⭐ ${sciQuizStars} / ${sciQuizOrder.length}`;
+        card.classList.add('correct');
+
+        const compliment = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
+        fb.innerHTML = `<div>${compliment}</div><div style="margin-top:6px; font-weight:600; font-size: calc(16px * var(--font-scale));">${item.explanation}</div>`;
+        fb.className = 'feedback-box correct';
+        fb.style.display = 'block';
+
+        launchConfetti();
+        document.getElementById('btn-next-sci-question').style.display = 'inline-flex';
+      } else {
+        card.classList.add('wrong');
+        card.classList.add('disabled');
+        const motivation = MOTIVATIONS[Math.floor(Math.random() * MOTIVATIONS.length)];
+        fb.innerHTML = `<div>${motivation}</div><div style="margin-top:6px; font-weight:600; font-size: calc(16px * var(--font-scale));">Indice : ${item.explanation}</div>`;
+        fb.className = 'feedback-box wrong';
+        fb.style.display = 'block';
+      }
+    }
+
+    function nextScienceQuestion() {
+      sciQuizIndex++;
+      if (sciQuizIndex < sciQuizOrder.length) {
+        loadScienceQuizQuestion(sciQuizIndex);
+      } else {
+        document.getElementById('sci-quiz-play-area').style.display = 'none';
+        document.getElementById('sci-victory-area').style.display = 'block';
+        document.getElementById('sci-victory-badge').textContent = `⭐⭐⭐⭐⭐ ${sciQuizStars} / ${sciQuizOrder.length} !`;
+        launchConfetti();
+      }
+    }
+
+    /* --- 10.2 INTERACTIVE ANATOMY DIAGRAMS (PAGE 7 TREE & PAGE 9 LEAF) --- */
+    let currentAnatomyMode = 'tree'; // 'tree' or 'leaf'
+    let solvedAnatomyIds = new Set();
+    let activeAnatomyTargetId = 1;
+
+    function selectAnatomyDiagram(mode) {
+      currentAnatomyMode = mode;
+      document.getElementById('btn-diag-tree').classList.toggle('active', mode === 'tree');
+      document.getElementById('btn-diag-leaf').classList.toggle('active', mode === 'leaf');
+      restartAnatomyDiagram();
+    }
+
+    function restartAnatomyDiagram() {
+      solvedAnatomyIds.clear();
+      activeAnatomyTargetId = 1;
+      const fb = document.getElementById('sci-anat-feedback');
+      fb.className = 'feedback-box';
+      fb.style.display = 'none';
+      renderAnatomyView();
+    }
+
+    function getAnatomyParts() {
+      return currentAnatomyMode === 'tree' ? TREE_ANATOMY_PARTS : LEAF_ANATOMY_PARTS;
+    }
+
+    function renderAnatomyView() {
+      const parts = getAnatomyParts();
+      const solvedCount = solvedAnatomyIds.size;
+      const pct = Math.max(10, (solvedCount / parts.length) * 100);
+      document.getElementById('sci-anat-progress').style.width = pct + '%';
+      document.getElementById('sci-anat-counter').textContent = `Étiquettes : ${solvedCount} / ${parts.length}`;
+
+      const diagContainer = document.getElementById('sci-diagram-container');
+      diagContainer.innerHTML = (currentAnatomyMode === 'tree')
+        ? buildTreeSvgDiagram(parts)
+        : buildLeafSvgDiagram(parts);
+
+      const promptEl = document.getElementById('sci-anat-prompt');
+      const hintEl = document.getElementById('sci-anat-hint');
+      const choicesEl = document.getElementById('sci-anat-choices');
+      choicesEl.innerHTML = '';
+
+      if (solvedCount === parts.length) {
+        promptEl.innerHTML = '🎉 <span style="color:#27AE60;">Bravo Lippe ! Tu as complété toutes les étiquettes du schéma !</span>';
+        hintEl.textContent = 'Tu peux cliquer sur l\'autre schéma en haut ou recommencer pour t\'entraîner.';
+        return;
+      }
+
+      const activePart = parts.find(p => p.id === activeAnatomyTargetId) || parts.find(p => !solvedAnatomyIds.has(p.id));
+      activeAnatomyTargetId = activePart.id;
+
+      promptEl.innerHTML = `🎯 Que désigne la boîte numéro <span style="background:#E65100; color:#FFF; padding:2px 12px; border-radius:10px;">#${activePart.id}</span> sur le dessin ?`;
+      hintEl.textContent = `💡 Indice : ${activePart.hint}`;
+
+      // Show all remaining choices (or all parts shuffled)
+      const allChoices = [...parts];
+      shuffleArray(allChoices);
+
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+      allChoices.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'answer-card';
+        if (solvedAnatomyIds.has(p.id)) {
+          card.style.opacity = '0.45';
+        }
+        card.innerHTML = `
+          <div class="answer-letter">${letters[idx]}</div>
+          <div class="answer-content">${p.name} ${solvedAnatomyIds.has(p.id) ? '✅' : ''}</div>
+        `;
+        card.onclick = () => handleAnatomyChoice(card, p, activePart);
+        choicesEl.appendChild(card);
+      });
+    }
+
+    function selectAnatomyBoxOnSvg(id) {
+      if (solvedAnatomyIds.has(id)) return;
+      activeAnatomyTargetId = id;
+      const fb = document.getElementById('sci-anat-feedback');
+      fb.style.display = 'none';
+      renderAnatomyView();
+    }
+
+    function handleAnatomyChoice(card, chosenPart, activePart) {
+      const parts = getAnatomyParts();
+      const fb = document.getElementById('sci-anat-feedback');
+
+      if (chosenPart.id === activePart.id) {
+        solvedAnatomyIds.add(activePart.id);
+        card.classList.add('correct');
+
+        fb.innerHTML = `🌟 Exactement ! <strong>#${activePart.id} = ${activePart.name}</strong> (${activePart.hint})`;
+        fb.className = 'feedback-box correct';
+        fb.style.display = 'block';
+
+        // Pick next unsolved
+        const nextUnsolved = parts.find(p => !solvedAnatomyIds.has(p.id));
+        if (nextUnsolved) {
+          activeAnatomyTargetId = nextUnsolved.id;
+        } else {
+          launchConfetti();
+        }
+        setTimeout(() => {
+          renderAnatomyView();
+        }, 420);
+      } else {
+        card.classList.add('wrong');
+        card.classList.add('disabled');
+        fb.innerHTML = `Presque ! Regarde bien où pointe la flèche de la boîte <strong>#${activePart.id}</strong> : <em>${activePart.hint}</em> 🔍`;
+        fb.className = 'feedback-box wrong';
+        fb.style.display = 'block';
+      }
+    }
+
+    function buildTreeSvgDiagram(parts) {
+      let boxesSvg = '';
+      parts.forEach(p => {
+        const isSolved = solvedAnatomyIds.has(p.id);
+        const isActive = (!isSolved && p.id === activeAnatomyTargetId);
+        const boxX = p.side === 'left' ? 16 : 454;
+        const boxW = 170;
+        const boxH = 42;
+        const lineStartX = p.side === 'left' ? (boxX + boxW) : boxX;
+        const lineStartY = p.y + boxH / 2;
+
+        const fill = isSolved ? '#E8F8F0' : (isActive ? '#FFF3E0' : '#FFFFFF');
+        const stroke = isSolved ? '#27AE60' : (isActive ? '#E65100' : '#64748B');
+        const textColor = isSolved ? '#1B5E20' : (isActive ? '#BF360C' : '#334155');
+        const labelText = isSolved ? `✓ ${p.name}` : `#${p.id} : ? (Clique)`;
+
+        boxesSvg += `
+          <line x1="${lineStartX}" y1="${lineStartY}" x2="${p.targetX}" y2="${p.targetY}" stroke="${stroke}" stroke-width="${isActive ? 3.5 : 2.2}" stroke-dasharray="${isActive ? 'none' : '4,3'}" />
+          <circle cx="${p.targetX}" cy="${p.targetY}" r="5" fill="${stroke}" />
+          <g class="sci-label-node" onclick="selectAnatomyBoxOnSvg(${p.id})">
+            <rect x="${boxX}" y="${p.y}" width="${boxW}" height="${boxH}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${isActive ? 3.5 : 2}" />
+            <text x="${boxX + boxW / 2}" y="${p.y + 26}" text-anchor="middle" fill="${textColor}" font-family="Lexend, sans-serif" font-weight="800" font-size="16">${labelText}</text>
+          </g>
+        `;
+      });
+
+      return `
+        <svg viewBox="0 0 640 430" class="sci-svg-box" aria-label="Anatomie de l'arbre">
+          <!-- Ground Line -->
+          <path d="M 190 322 Q 310 315 430 322" stroke="#8D6E63" stroke-width="4" fill="none" stroke-dasharray="6,4" />
+          <!-- Roots (Racines) -->
+          <path d="M 295 320 C 285 350, 250 375, 220 390 M 302 322 C 292 360, 275 388, 260 405 M 312 322 C 315 360, 310 390, 305 410 M 322 322 C 335 355, 355 385, 380 400 M 328 320 C 350 345, 380 365, 405 375" stroke="#6D4C41" stroke-width="7" stroke-linecap="round" fill="none" />
+          <!-- Trunk (Tronc) & Collet -->
+          <path d="M 292 322 L 296 205 L 326 205 L 332 322 Z" fill="#8D6E63" stroke="#4E342E" stroke-width="3" />
+          <!-- Crown / Foliage (Feuillage & Cime) -->
+          <path d="M 295 215 C 215 220, 185 165, 220 125 C 195 85, 240 40, 295 42 C 325 25, 375 45, 380 85 C 420 100, 425 155, 385 185 C 375 210, 340 215, 325 210 Z" fill="#A5D6A7" stroke="#2E7D32" stroke-width="3.5" />
+          <!-- Branches & Rameaux inside/right of crown -->
+          <path d="M 310 210 L 275 155 M 315 205 L 355 160 L 385 135 M 355 160 L 395 165 M 340 175 L 368 102 L 385 82 M 368 102 L 352 78" stroke="#5D4037" stroke-width="5" stroke-linecap="round" fill="none" />
+          ${boxesSvg}
+        </svg>
+      `;
+    }
+
+    function buildLeafSvgDiagram(parts) {
+      let boxesSvg = '';
+      parts.forEach(p => {
+        const isSolved = solvedAnatomyIds.has(p.id);
+        const isActive = (!isSolved && p.id === activeAnatomyTargetId);
+        const boxX = p.side === 'left' ? 20 : 450;
+        const boxW = 170;
+        const boxH = 44;
+        const lineStartX = p.side === 'left' ? (boxX + boxW) : boxX;
+        const lineStartY = p.y + boxH / 2;
+
+        const fill = isSolved ? '#E8F8F0' : (isActive ? '#FFF3E0' : '#FFFFFF');
+        const stroke = isSolved ? '#27AE60' : (isActive ? '#E65100' : '#64748B');
+        const textColor = isSolved ? '#1B5E20' : (isActive ? '#BF360C' : '#334155');
+        const labelText = isSolved ? `✓ ${p.name}` : `#${p.id} : ? (Clique)`;
+
+        boxesSvg += `
+          <line x1="${lineStartX}" y1="${lineStartY}" x2="${p.targetX}" y2="${p.targetY}" stroke="${stroke}" stroke-width="${isActive ? 3.5 : 2.2}" stroke-dasharray="${isActive ? 'none' : '4,3'}" />
+          <circle cx="${p.targetX}" cy="${p.targetY}" r="5.5" fill="${stroke}" />
+          <g class="sci-label-node" onclick="selectAnatomyBoxOnSvg(${p.id})">
+            <rect x="${boxX}" y="${p.y}" width="${boxW}" height="${boxH}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${isActive ? 3.5 : 2}" />
+            <text x="${boxX + boxW / 2}" y="${p.y + 27}" text-anchor="middle" fill="${textColor}" font-family="Lexend, sans-serif" font-weight="800" font-size="16">${labelText}</text>
+          </g>
+        `;
+      });
+
+      return `
+        <svg viewBox="0 0 640 395" class="sci-svg-box" aria-label="Anatomie de la feuille">
+          <!-- Blade (Limbe) -->
+          <path d="M 335 225 L 255 245 L 270 205 L 205 185 L 245 155 L 220 115 L 275 125 L 295 55 L 330 115 L 380 95 L 365 150 L 410 165 L 360 198 L 375 225 Z" fill="#81C784" stroke="#1B5E20" stroke-width="3.5" stroke-linejoin="round" />
+          <!-- Veins (Nervures) -->
+          <path d="M 335 225 L 295 75 M 320 185 L 230 180 M 312 155 L 240 125 M 322 175 L 390 162 M 315 145 L 368 108 M 280 182 L 258 215" stroke="#1B5E20" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          <!-- Petiole (Pétiole) -->
+          <path d="M 335 225 Q 385 255 430 295" stroke="#33691E" stroke-width="6" stroke-linecap="round" fill="none" />
+          <!-- Sheath / Base (Gaine) -->
+          <ellipse cx="434" cy="299" rx="10" ry="6" transform="rotate(35 434 299)" fill="#558B2F" stroke="#1B5E20" stroke-width="2.5" />
+          ${boxesSvg}
+        </svg>
+      `;
+    }
+
+    /* --- 10.3 LES 4 SAISONS (PAGE 8 — 14 ÉNONCÉS A À N) --- */
+    let seasonOrder = [];
+    let seasonIdx = 0;
+    let seasonStars = 0;
+    let seasonAnswered = false;
+    let placedSeasonLetters = { printemps: [], ete: [], automne: [], hiver: [] };
+
+    function initSeasonsGame() {
+      seasonOrder = [...SEASONS_STATEMENTS];
+      seasonIdx = 0;
+      seasonStars = 0;
+      placedSeasonLetters = { printemps: [], ete: [], automne: [], hiver: [] };
+      document.getElementById('sci-seasons-play-area').style.display = 'block';
+      document.getElementById('sci-seasons-victory').style.display = 'none';
+      updateSeasonTrackerBoxes();
+      loadSeasonStatement(0);
+    }
+
+    function updateSeasonTrackerBoxes() {
+      ['printemps', 'ete', 'automne', 'hiver'].forEach(s => {
+        const el = document.getElementById('box-letters-' + s);
+        if (el) {
+          el.textContent = placedSeasonLetters[s].length > 0 ? placedSeasonLetters[s].join(', ') : '—';
+        }
+      });
+    }
+
+    function loadSeasonStatement(idx) {
+      seasonAnswered = false;
+      seasonIdx = idx;
+      const item = seasonOrder[idx];
+
+      const pct = ((idx + 1) / seasonOrder.length) * 100;
+      document.getElementById('sci-season-progress').style.width = pct + '%';
+      document.getElementById('sci-season-counter').textContent = `Énoncé ${idx + 1} / ${seasonOrder.length}`;
+      document.getElementById('sci-season-score').textContent = `⭐ ${seasonStars} / ${seasonOrder.length}`;
+      document.getElementById('sci-season-letter').textContent = `Énoncé ${item.letter} (Page 8)`;
+      document.getElementById('sci-season-statement').textContent = `${item.letter}. ${item.text}`;
+
+      const fb = document.getElementById('sci-season-feedback');
+      fb.className = 'feedback-box';
+      fb.style.display = 'none';
+      document.getElementById('btn-next-season').style.display = 'none';
+    }
+
+    function handleSeasonPick(chosenSeason) {
+      if (seasonAnswered) return;
+      const item = seasonOrder[seasonIdx];
+      const fb = document.getElementById('sci-season-feedback');
+
+      if (chosenSeason === item.season) {
+        seasonAnswered = true;
+        seasonStars++;
+        document.getElementById('sci-season-score').textContent = `⭐ ${seasonStars} / ${seasonOrder.length}`;
+
+        if (!placedSeasonLetters[item.season].includes(item.letter)) {
+          placedSeasonLetters[item.season].push(item.letter);
+          updateSeasonTrackerBoxes();
+        }
+
+        const compliment = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
+        fb.innerHTML = `<div>${compliment}</div><div style="margin-top:6px; font-weight:600; font-size: calc(16px * var(--font-scale));">L'énoncé <strong>${item.letter}</strong> va bien dans <strong>${item.seasonLabel}</strong> ! ${item.exp}</div>`;
+        fb.className = 'feedback-box correct';
+        fb.style.display = 'block';
+
+        launchConfetti();
+        document.getElementById('btn-next-season').style.display = 'inline-flex';
+      } else {
+        const motivation = MOTIVATIONS[Math.floor(Math.random() * MOTIVATIONS.length)];
+        fb.innerHTML = `<div>${motivation}</div><div style="margin-top:6px; font-weight:600; font-size: calc(16px * var(--font-scale));">Indice : ${item.exp}</div>`;
+        fb.className = 'feedback-box wrong';
+        fb.style.display = 'block';
+      }
+    }
+
+    function nextSeasonStatement() {
+      seasonIdx++;
+      if (seasonIdx < seasonOrder.length) {
+        loadSeasonStatement(seasonIdx);
+      } else {
+        document.getElementById('sci-seasons-play-area').style.display = 'none';
+        document.getElementById('sci-seasons-victory').style.display = 'block';
         launchConfetti();
       }
     }
