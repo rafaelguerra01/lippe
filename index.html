@@ -871,6 +871,332 @@
       font-size: calc(15px * var(--font-scale));
       margin: 2px 3px;
     }
+
+    /* =====================================================================
+       CONTEXT PASSAGE & MOTS NOUVEAUX (ORTHOPHONISTE IMPROVEMENTS)
+       ===================================================================== */
+    .context-story-box {
+      background: #FFFDF7;
+      border: 3px solid #E2D9C5;
+      border-left: 8px solid #4A90E2;
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .context-story-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 800;
+      color: #357ABD;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .context-story-text {
+      font-size: calc(21px * var(--font-scale));
+      font-weight: 600;
+      color: #1E293B;
+      line-height: 2.05;
+    }
+
+    .tab-btn-vocab {
+      border-color: #F6AD55;
+      background: #FFFBEB;
+      color: #9C4221;
+    }
+
+    .tab-btn-vocab.active {
+      background: #D97706 !important;
+      color: #FFFFFF !important;
+      border-color: #B45309 !important;
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.28);
+    }
+
+    .new-word-badge {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #F59E0B;
+      padding: 2px 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      display: inline-block;
+      box-shadow: 0 2px 4px rgba(245, 158, 11, 0.15);
+    }
+
+    .context-clue-hl {
+      background: #E0F2FE;
+      color: #075985;
+      border-bottom: 3px solid #38BDF8;
+      padding: 1px 6px;
+      border-radius: 7px;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .think-aloud-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn-helper-clue {
+      background: #F0F9FF;
+      border: 2px solid #7DD3FC;
+      color: #0369A1;
+      font-family: inherit;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-helper-clue:hover, .btn-helper-clue.active {
+      background: #0284C7;
+      color: #FFFFFF;
+      border-color: #0369A1;
+    }
+
+    .btn-helper-think {
+      background: #FDF4FF;
+      border: 2px solid #E879F9;
+      color: #86198F;
+      font-family: inherit;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-helper-think:hover, .btn-helper-think.active {
+      background: #A21CAF;
+      color: #FFFFFF;
+      border-color: #86198F;
+    }
+
+    .think-aloud-box {
+      display: none;
+      background: #FDF4FF;
+      border: 3px dashed #D946EF;
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      text-align: left;
+      color: #4A044E;
+      font-size: calc(17px * var(--font-scale));
+      line-height: 1.9;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .think-aloud-title {
+      font-weight: 800;
+      color: #86198F;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    /* =====================================================================
+       IMPARFAIT SECTION STYLES (17 Verbes — Relier Sujet ↔ Conjugaison)
+       ===================================================================== */
+    .tab-btn-imparfait {
+      border-color: #9FA8DA;
+      background: #EEF2FF;
+      color: #312E81;
+    }
+
+    .tab-btn-imparfait.active {
+      background: #4338CA !important;
+      color: #FFFFFF !important;
+      border-color: #312E81 !important;
+      box-shadow: 0 6px 14px rgba(67, 56, 202, 0.28);
+    }
+
+    .imp-verb-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .imp-verb-pill {
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      color: #334155;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: calc(14px * var(--font-scale));
+      padding: 6px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .imp-verb-pill:hover {
+      border-color: #6366F1;
+      background: #EEF2FF;
+      color: #312E81;
+    }
+
+    .imp-verb-pill.active {
+      background: #4338CA;
+      color: #FFFFFF;
+      border-color: #312E81;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(67, 56, 202, 0.25);
+    }
+
+    .imp-verb-pill.done {
+      background: #E8F8F0;
+      border-color: #27AE60;
+      color: #1B5E20;
+    }
+
+    .imp-verb-pill.done.active {
+      background: #1E8449;
+      color: #FFFFFF;
+      border-color: #145A32;
+    }
+
+    .imp-endings-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      background: #EEF2FF;
+      border: 2px solid #C7D2FE;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      color: #312E81;
+    }
+
+    .imp-ending-chip {
+      background: #FFFFFF;
+      border: 1.5px solid #A5B4FC;
+      border-radius: 10px;
+      padding: 3px 10px;
+    }
+
+    .imp-ending-hl {
+      color: #C2410C;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .imp-trap-eliminated {
+      background: #F1F5F9 !important;
+      border-color: #CBD5E1 !important;
+      color: #94A3B8 !important;
+      text-decoration: line-through;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .imp-study-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .imp-study-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .imp-study-card {
+      background: #FFFFFF;
+      border: 3px solid #E0E7FF;
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+
+    /* =====================================================================
+       GOOGLE FEMALE VOICE (TTS) BUTTON STYLES
+       ===================================================================== */
+    .btn-speak {
+      background: #EFF6FF;
+      border: 2px solid #93C5FD;
+      color: #1D4ED8;
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-speak:hover {
+      background: #DBEAFE;
+      border-color: #3B82F6;
+      transform: translateY(-1px);
+    }
+
+    .btn-speak.speaking {
+      background: #2563EB !important;
+      color: #FFFFFF !important;
+      border-color: #1D4ED8 !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-speak-mini {
+      background: #F1F5F9;
+      border: 1.5px solid #CBD5E1;
+      color: #334155;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .btn-speak-mini:hover {
+      background: #DBEAFE;
+      border-color: #3B82F6;
+      color: #1D4ED8;
+      transform: scale(1.08);
+    }
+
+    .btn-speak-mini.speaking {
+      background: #2563EB;
+      color: #FFFFFF;
+      border-color: #1D4ED8;
+    }
   </style>
 </head>
 <body>
@@ -892,6 +1218,13 @@
         <button class="btn-tool" onclick="changeFont('Comic')">Police Comic</button>
         <button class="btn-tool" onclick="adjustFontSize(-0.1)">A-</button>
         <button class="btn-tool" onclick="adjustFontSize(0.1)">A+</button>
+      </div>
+
+      <div class="toolbar-group">
+        <span style="font-weight: 700; font-size: 14px; color: #666;">Voix Google (Femme) :</span>
+        <button class="btn-tool" id="btn-auto-tts" onclick="toggleAutoTts()" title="Lire automatiquement chaque nouveau texte">🔊 Lecture auto : OFF</button>
+        <button class="btn-tool" id="btn-tts-cadence" onclick="toggleTtsCadence()" title="Changer la cadence de lecture">🚶 Cadence : Normale (1.0x)</button>
+        <button class="btn-tool" id="btn-tts-stop" onclick="stopSpeaking()" style="display:none; background:#FEE2E2; border-color:#FCA5A5; color:#991B1B;">⏹️ Stop</button>
       </div>
 
       <div class="toolbar-group">
@@ -919,15 +1252,17 @@
 
     <!-- Navigation Tabs -->
     <div class="tabs">
-      <button class="tab-btn active" id="tab-quiz-btn" onclick="switchTab('quiz')">🎮 Le Grand Quiz</button>
+      <button class="tab-btn active" id="tab-quiz-btn" onclick="switchTab('quiz')">📖 Petits Textes &amp; Quiz</button>
+      <button class="tab-btn tab-btn-vocab" id="tab-vocab-btn" onclick="switchTab('vocab')">🔎 Mots Nouveaux (Contexte)</button>
+      <button class="tab-btn tab-btn-imparfait" id="tab-imparfait-btn" onclick="switchTab('imparfait')">⏳ L'Imparfait (17 Verbes)</button>
       <button class="tab-btn" id="tab-detective-btn" onclick="switchTab('detective')">🕵️ Mode Détective (Avancé)</button>
       <button class="tab-btn" id="tab-dessus-btn" onclick="switchTab('dessus')">⬆️ Au-dessus ou Dessus</button>
-      <button class="tab-btn" id="tab-pairs-btn" onclick="switchTab('pairs')">🧩 Relier les Paires</button>
+      <button class="tab-btn" id="tab-pairs-btn" onclick="switchTab('pairs')">🧩 Relier en Contexte</button>
       <button class="tab-btn tab-btn-science" id="tab-science-btn" onclick="switchTab('science')">🌳 Sciences : L'Arbre</button>
       <button class="tab-btn" id="tab-cheat-btn" onclick="switchTab('cheat')">💡 Aide-Mémoire Magique</button>
     </div>
 
-    <!-- TAB 1: QUIZ INTERACTIF -->
+    <!-- TAB 1: QUIZ INTERACTIF AVEC PETITS TEXTES EN CONTEXTE -->
     <div id="tab-quiz" class="game-card">
       
       <!-- Normal Quiz Playing Screen -->
@@ -936,13 +1271,42 @@
           <div class="progress-bar-container">
             <div class="progress-bar-fill" id="progress-fill"></div>
           </div>
-          <div class="score-badge" id="question-counter">Question 1 / 10</div>
+          <div class="score-badge" id="question-counter">Texte 1 / 12</div>
           <div class="score-badge" id="star-score">⭐ 0 étoiles</div>
           <button class="btn-tool" onclick="restartQuiz()" style="font-weight: 700; background: #FFF8E1; border-color: #FFE082; color: #9A6700;" title="Recommencer le jeu depuis le début">🔄 Recommencer</button>
         </div>
 
+        <!-- Petit Texte de Contexte (Recommandation Orthophoniste #1) -->
+        <div class="context-story-box">
+          <div class="context-story-header">
+            <span id="q-story-title">📖 Étape 1 — Lis d'abord le petit texte :</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn-speak" id="btn-speak-quiz-story" onclick="speakElementById('q-story-text', this)">
+                🔊 Écouter le texte
+              </button>
+              <button class="btn-helper-think" id="btn-quiz-think" onclick="toggleQuizThinkAloud()" style="padding: 4px 12px; font-size: calc(13px * var(--font-scale));">
+                🗣️ Réfléchir à voix haute
+              </button>
+            </div>
+          </div>
+          <div class="context-story-text" id="q-story-text">
+            Chargement du petit texte...
+          </div>
+        </div>
+
+        <div id="quiz-think-box" class="think-aloud-box">
+          <div class="think-aloud-title" style="justify-content: space-between;">
+            <span>🗣️ Modèle de réflexion à voix haute (Parent &amp; Philippe) :</span>
+            <button class="btn-speak" onclick="speakElementById('quiz-think-text', this)">🔊 Écouter</button>
+          </div>
+          <div id="quiz-think-text"></div>
+        </div>
+
         <div class="question-box">
-          <span class="question-badge" id="q-category">Question</span>
+          <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+            <span class="question-badge" id="q-category" style="margin-bottom: 0;">Étape 2 — Réponds à la question sur le texte</span>
+            <button class="btn-speak" onclick="speakElementById('q-text', this)">🔊 Écouter la question</button>
+          </div>
           <div class="question-text" id="q-text">
             Chargement...
           </div>
@@ -958,7 +1322,7 @@
 
         <div style="text-align: center;">
           <button class="btn-next" id="btn-next-question" style="display: none;" onclick="nextQuestion()">
-            Question suivante ➜
+            Texte suivant ➜
           </button>
         </div>
       </div>
@@ -966,8 +1330,8 @@
       <!-- Victory Screen -->
       <div id="victory-area" class="victory-card">
         <div class="victory-icon">🏆 🌟 🎈</div>
-        <h2>Incroyable, Lippe !</h2>
-        <p>Tu as réussi toutes les 12 questions avec brio ! Tu es un super champion de la lecture !</p>
+        <h2>Incroyable, Philippe !</h2>
+        <p>Tu as bien lu les 12 petits textes et réussi toutes les questions de compréhension !</p>
         <div style="margin-bottom: 24px;">
           <span class="score-badge" style="display: inline-flex; font-size: 22px; padding: 10px 24px;">
             ⭐⭐⭐⭐⭐ 12 / 12 !
@@ -978,6 +1342,95 @@
         </button>
       </div>
 
+    </div>
+
+    <!-- TAB NOUVEAU : MOTS NOUVEAUX EN CONTEXTE (RECOMMANDATION ORTHOPHONISTE #2) -->
+    <div id="tab-vocab" class="game-card" style="display: none;">
+      <div id="vocab-play-area">
+        <div class="progress-section">
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="vocab-progress-fill" style="width: 7%;"></div>
+          </div>
+          <div class="score-badge" id="vocab-counter">Mot 1 / 14</div>
+          <div class="score-badge" id="vocab-score">⭐ 0 / 14</div>
+          <button class="btn-tool" onclick="restartVocabMode()" style="font-weight: 700; background: #FFF8E1; border-color: #FFE082; color: #9A6700;" title="Recommencer les mots nouveaux">🔄 Recommencer</button>
+        </div>
+
+        <!-- Parent + Child Think-Aloud Reminder Banner -->
+        <div style="background: #FFFBEB; border: 2px solid #FDE68A; border-radius: 16px; padding: 12px 18px; margin-bottom: 18px; text-align: center; color: #92400E; font-weight: 700; font-size: calc(15px * var(--font-scale));">
+          🤝 <strong>Astuce Parent &amp; Philippe :</strong> Lisez le petit texte ensemble et <strong>réfléchissez à voix haute</strong> en cherchant les indices autour du <span class="new-word-badge" style="padding: 0 8px;">mot nouveau</span> !
+        </div>
+
+        <!-- Context Passage with Highlighted New Word -->
+        <div class="context-story-box" style="border-left-color: #D97706;">
+          <div class="context-story-header" style="color: #B45309;">
+            <span id="vocab-story-title">📖 Petit texte — Cherche les indices autour du mot en jaune :</span>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <button class="btn-speak" id="btn-speak-vocab-story" onclick="speakCurrentVocabStory(this)">🔊 Écouter le texte</button>
+              <span id="vocab-word-type" style="background: #FEF3C7; color: #92400E; padding: 3px 10px; border-radius: 10px;">Mot mystère</span>
+            </div>
+          </div>
+          <div class="context-story-text" id="vocab-story-display">
+            Chargement du petit texte...
+          </div>
+        </div>
+
+        <!-- Interactive Clues & Think-Aloud Buttons -->
+        <div class="think-aloud-bar">
+          <button class="btn-helper-clue" id="btn-vocab-clues" onclick="toggleVocabClues()">
+            🔍 Surligner les indices dans le texte
+          </button>
+          <button class="btn-helper-think" id="btn-vocab-think" onclick="toggleVocabThinkAloud()">
+            🗣️ Modèle « Réfléchir à voix haute » (Parent &amp; Philippe)
+          </button>
+        </div>
+
+        <!-- Expandable Think-Aloud Coaching Bubble -->
+        <div id="vocab-think-box" class="think-aloud-box">
+          <div class="think-aloud-title" style="justify-content: space-between;">
+            <span>🗣️ Exemple pour réfléchir à voix haute ensemble :</span>
+            <button class="btn-speak" onclick="speakElementById('vocab-think-text', this)">🔊 Écouter</button>
+          </div>
+          <div id="vocab-think-text"></div>
+        </div>
+
+        <!-- Deduction Question -->
+        <div class="question-box" style="background: #FFFDF9; border-color: #FDE68A; padding: 20px; margin-bottom: 22px;">
+          <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+            <span class="question-badge" style="background: #D97706; margin-bottom: 0;">🔎 Déduire le sens grâce au contexte</span>
+            <button class="btn-speak" onclick="speakElementById('vocab-question-text', this)">🔊 Écouter la question</button>
+          </div>
+          <div class="question-text" id="vocab-question-text">
+            Chargement de la question...
+          </div>
+        </div>
+
+        <!-- 4 Meaning Choices -->
+        <div class="answers-grid" id="vocab-choices-container"></div>
+
+        <div class="feedback-box" id="vocab-feedback"></div>
+
+        <div style="text-align: center;">
+          <button class="btn-next" id="btn-next-vocab" style="display: none;" onclick="nextVocabQuestion()">
+            Mot suivant ➜
+          </button>
+        </div>
+      </div>
+
+      <!-- Vocab Victory Screen -->
+      <div id="vocab-victory-area" class="victory-card">
+        <div class="victory-icon">🔎 🌟 🏆</div>
+        <h2>Bravo Philippe, Super Détective des Mots !</h2>
+        <p>Tu as découvert le sens des 14 mots nouveaux en t'appuyant sur les indices du contexte !</p>
+        <div style="margin-bottom: 24px;">
+          <span class="score-badge" id="vocab-victory-badge" style="display: inline-flex; font-size: 22px; padding: 10px 24px;">
+            ⭐⭐⭐⭐⭐ 14 / 14 Mots Découverts !
+          </span>
+        </div>
+        <button class="btn-next" onclick="restartVocabMode()">
+          🔄 Rejouer avec les mots mélangés !
+        </button>
+      </div>
     </div>
 
         <!-- TAB: MODE DÉTECTIVE (NIVEAU AVANCÉ & EXPERT) -->
@@ -1011,6 +1464,9 @@
 
         <!-- Sentence Display Box -->
         <div class="question-box" style="background: #FFFFFF; border: 3px solid #CBD5E1; padding: 24px; min-height: 100px;">
+          <div style="margin-bottom: 10px;">
+            <button class="btn-speak" onclick="speakCurrentDetectivePhrase(this)">🔊 Écouter la phrase</button>
+          </div>
           <div id="detective-sentence-display" style="font-size: calc(22px * var(--font-scale)); font-weight: 700; color: #1E293B; line-height: 2.1;">
             Chargement de la phrase...
           </div>
@@ -1026,8 +1482,11 @@
           <h3 id="detective-prompt" style="font-size: calc(20px * var(--font-scale)); font-weight: 800; color: #2C3E50; margin-bottom: 10px;">
             Trouve : 👤 Qui ?
           </h3>
-          <div id="detective-subquestion" style="font-size: calc(22px * var(--font-scale)); font-weight: 800; color: #1E293B; background: #F1F5F9; border: 2px solid #CBD5E1; border-radius: 16px; padding: 12px 20px; display: inline-block; max-width: 95%; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-            Chargement de la question...
+          <div style="display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 95%;">
+            <div id="detective-subquestion" style="font-size: calc(22px * var(--font-scale)); font-weight: 800; color: #1E293B; background: #F1F5F9; border: 2px solid #CBD5E1; border-radius: 16px; padding: 12px 20px; display: inline-block; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+              Chargement de la question...
+            </div>
+            <button class="btn-speak" onclick="speakElementById('detective-subquestion', this)">🔊</button>
           </div>
         </div>
 
@@ -1092,6 +1551,9 @@
 
         <!-- Gap-Fill Sentence Display Box -->
         <div class="question-box" style="background: #FFFFFF; border: 3px solid #CBD5E1; padding: 26px; min-height: 110px;">
+          <div style="margin-bottom: 10px;">
+            <button class="btn-speak" onclick="speakElementById('dessus-sentence-display', this)">🔊 Écouter la phrase</button>
+          </div>
           <div id="dessus-sentence-display" style="font-size: calc(23px * var(--font-scale)); font-weight: 700; color: #1E293B; line-height: 2.1;">
             Chargement...
           </div>
@@ -1127,23 +1589,45 @@
       </div>
     </div>
 
-<!-- TAB 2: RELIER LES PAIRES (MATCHING GAME) -->
+<!-- TAB 2: RELIER EN CONTEXTE (MATCHING GAME AVEC MINI-HISTOIRES) -->
     <div id="tab-pairs" class="game-card" style="display: none;">
-      <h2 style="text-align:center; margin-bottom: 12px; font-size: 22px; color: #2C3E50;">
-        Clique sur une question à gauche, puis sur sa réponse à droite !
-      </h2>
-      <div style="text-align: center; margin-bottom: 16px;">
-        <span class="score-badge" id="pairs-score" style="display: inline-flex;">Paires trouvées : 0 / 10</span>
+      <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;">
+        <button class="btn-tool active" id="btn-pair-story-0" onclick="selectPairsStory(0)">🏕️ Histoire 1 : Le camping</button>
+        <button class="btn-tool" id="btn-pair-story-1" onclick="selectPairsStory(1)">🚀 Histoire 2 : Dans l'espace</button>
+        <button class="btn-tool" id="btn-pair-story-2" onclick="selectPairsStory(2)">⚽ Histoire 3 : Finale de soccer</button>
       </div>
+
+      <!-- Mini-Histoire de Contexte (Recommandation Orthophoniste #1) -->
+      <div class="context-story-box">
+        <div class="context-story-header">
+          <span id="pairs-story-title">📖 Lis d'abord la petite histoire :</span>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-speak" onclick="speakElementById('pairs-story-text', this)">🔊 Écouter l'histoire</button>
+            <span class="score-badge" id="pairs-score" style="padding: 3px 12px; font-size: calc(14px * var(--font-scale));">Paires : 0 / 4</span>
+          </div>
+        </div>
+        <div class="context-story-text" id="pairs-story-text">
+          Chargement de la petite histoire...
+        </div>
+      </div>
+
+      <h3 style="text-align:center; margin-bottom: 14px; font-size: calc(19px * var(--font-scale)); color: #2C3E50;">
+        Associe chaque question sur l'histoire (à gauche) avec sa réponse (à droite) !
+      </h3>
 
       <div class="pairs-container">
         <div class="pair-column" id="pairs-questions"></div>
         <div class="pair-column" id="pairs-answers"></div>
       </div>
 
-      <div style="text-align:center; margin-top: 24px;">
-        <button class="btn-tool" onclick="initPairsMode()" style="font-size: 17px; padding: 10px 20px;">
+      <div class="feedback-box" id="pairs-feedback"></div>
+
+      <div style="text-align:center; margin-top: 20px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+        <button class="btn-tool" onclick="initPairsMode()" style="font-size: 16px; padding: 10px 20px;">
           🔀 Mélanger les cartes
+        </button>
+        <button class="btn-next" id="btn-next-pairs-story" style="display: none; margin-top: 0;" onclick="nextPairsStory()">
+          Histoire suivante ➜
         </button>
       </div>
     </div>
@@ -1151,7 +1635,7 @@
     <!-- TAB 3: AIDE-MÉMOIRE DES MOTS MAGIQUES -->
     <div id="tab-cheat" class="game-card" style="display: none;">
       <h2 style="text-align:center; margin-bottom: 20px; font-size: 24px;">
-        Les 4 Mots Magiques pour Poser des Questions ✨
+        Les 4 Mots Magiques &amp; L'Astuce du Contexte ✨
       </h2>
 
       <div class="cheat-sheet-grid">
@@ -1162,12 +1646,11 @@
             <span>👤</span> Qui (Vert)
           </div>
           <div class="cheat-desc">
-            On utilise <strong>Qui</strong> pour parler d'une <strong>personne</strong> ou d'un personnage.
+            On utilise <strong>Qui</strong> pour parler d'une <strong>personne</strong> ou d'un personnage dans le texte.
           </div>
           <ul class="cheat-examples">
-            <li>👉 <strong>Qui lit un livre ?</strong> ➔ Lippe lit un livre.</li>
-            <li>👉 <strong>Qui est ton papa ?</strong> ➔ Rafael c'est mon papa.</li>
-            <li>👉 <strong>Qui prépare le dîner ?</strong> ➔ Maman prépare le dîner.</li>
+            <li>👉 <strong>Petit texte :</strong> <em>Philippe lit un livre dans le salon.</em></li>
+            <li>👉 <strong>Qui lit un livre ?</strong> ➔ Philippe lit un livre.</li>
           </ul>
         </div>
 
@@ -1177,11 +1660,11 @@
             <span>🏠</span> Où / Ou (Violet)
           </div>
           <div class="cheat-desc">
-            On utilise <strong>Où</strong> pour parler d'un <strong>lieu</strong> ou d'un <strong>endroit</strong>.
+            On utilise <strong>Où</strong> pour parler d'un <strong>lieu</strong> ou d'un <strong>endroit</strong> dans le texte.
           </div>
           <ul class="cheat-examples">
-            <li>👉 <strong>Où est-ce que tu te laves les mains ?</strong></li>
-            <li>➔ Dans la salle de bain !</li>
+            <li>👉 <strong>Petit texte :</strong> <em>Philippe se lave les mains dans la salle de bain.</em></li>
+            <li>👉 <strong>Où se lave-t-il les mains ?</strong> ➔ Dans la salle de bain !</li>
           </ul>
         </div>
 
@@ -1191,12 +1674,11 @@
             <span>⏰</span> Quand (Brun)
           </div>
           <div class="cheat-desc">
-            On utilise <strong>Quand</strong> pour parler du <strong>temps</strong>, d'un jour ou d'un moment.
+            On utilise <strong>Quand</strong> pour parler du <strong>temps</strong>, d'un jour ou d'un moment dans le texte.
           </div>
           <ul class="cheat-examples">
-            <li>👉 <strong>Quand as-tu joué au soccer ?</strong> ➔ Hier soir.</li>
-            <li>👉 <strong>Quand maman arrive ?</strong> ➔ Aujourd'hui.</li>
-            <li>👉 <strong>Quand bois-tu du lait au chocolat ?</strong> ➔ Ce matin.</li>
+            <li>👉 <strong>Petit texte :</strong> <em>Hier soir, Philippe a joué au soccer avec papa.</em></li>
+            <li>👉 <strong>Quand a-t-il joué au soccer ?</strong> ➔ Hier soir.</li>
           </ul>
         </div>
 
@@ -1206,15 +1688,29 @@
             <span>❓</span> Pourquoi (Rouge)
           </div>
           <div class="cheat-desc">
-            On utilise <strong>Pourquoi</strong> pour demander une <strong>raison</strong> ou un <strong>but</strong>. La réponse commence souvent par <strong>« Parce que... »</strong>, <strong>« Car... »</strong> ou <strong>« Pour... »</strong>.
+            On utilise <strong>Pourquoi</strong> pour demander une <strong>raison</strong> ou un <strong>but</strong> (« Parce que... », « Car... », « Pour... »).
           </div>
           <ul class="cheat-examples">
-            <li>👉 <strong>Pourquoi veux-tu manger ?</strong> ➔ Parce que j'ai très faim.</li>
-            <li>👉 <strong>Pourquoi s'entraînent-ils ?</strong> ➔ Pour remporter la coupe.</li>
+            <li>👉 <strong>Petit texte :</strong> <em>Le renard se cache car le vent souffle fort.</em></li>
             <li>👉 <strong>Pourquoi se cache-t-il ?</strong> ➔ Car le vent souffle fort.</li>
           </ul>
         </div>
 
+      </div>
+
+      <!-- 5e Carte : Déduire un Mot Nouveau grâce au Contexte + Réfléchir à Voix Haute -->
+      <div class="cheat-card" style="margin-top: 18px; background: #FFFBEB; border-color: #F59E0B; color: #92400E;">
+        <div class="cheat-title">
+          <span>🔎</span> Deviner un Mot Nouveau grâce au Contexte (et Réfléchir à Voix Haute !)
+        </div>
+        <div class="cheat-desc">
+          Quand tu rencontres un <strong>mot nouveau</strong> dans un texte, tu n'as pas besoin de le connaître par cœur ! Sers-toi des <strong>indices autour du mot</strong> et réfléchis à voix haute avec papa ou maman :
+        </div>
+        <ul class="cheat-examples">
+          <li>1️⃣ <strong>Repère le mot nouveau :</strong> <em>« Après avoir couru tout le match, Philippe bâille fort et s'endort sur le divan : il est <strong>épuisé</strong>. »</em></li>
+          <li>2️⃣ <strong>Cherche les indices autour :</strong> <em>couru tout le match</em> + <em>bâille fort</em> + <em>s'endort</em>.</li>
+          <li>3️⃣ <strong>Réfléchis à voix haute :</strong> <em>« Quand je bâille et que je m'endors après le sport, je suis très fatigué ! Donc <strong>épuisé</strong> veut dire <strong>très fatigué</strong> ! »</em></li>
+        </ul>
       </div>
     </div>
 
@@ -1260,7 +1756,10 @@
           </div>
 
           <div class="question-box" style="background: #F1F8E9; border-color: #A5D6A7;">
-            <span class="question-badge" id="sci-q-category" style="background: #2E7D32;">Page 5 — L'arbre grandit</span>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+              <span class="question-badge" id="sci-q-category" style="background: #2E7D32; margin-bottom: 0;">Page 5 — L'arbre grandit</span>
+              <button class="btn-speak" onclick="speakElementById('sci-q-text', this)">🔊 Écouter la question</button>
+            </div>
             <div class="question-text" id="sci-q-text">Chargement...</div>
           </div>
 
@@ -1340,7 +1839,10 @@
           </div>
 
           <div class="question-box" style="background: #FFFFFF; border: 3px solid #A5D6A7; padding: 22px;">
-            <span class="question-badge" id="sci-season-letter" style="background: #2E7D32;">Énoncé A (Page 8)</span>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+              <span class="question-badge" id="sci-season-letter" style="background: #2E7D32; margin-bottom: 0;">Énoncé A (Page 8)</span>
+              <button class="btn-speak" onclick="speakElementById('sci-season-statement', this)">🔊 Écouter l'énoncé</button>
+            </div>
             <div class="question-text" id="sci-season-statement" style="font-size: calc(23px * var(--font-scale));">
               Chargement...
             </div>
@@ -1531,153 +2033,623 @@
 
     </div>
 
+    <!-- =================================================================
+         TAB: CONJUGAISON À L'IMPARFAIT — LES 17 VERBES À RELIER
+         ================================================================= -->
+    <div id="tab-imparfait" class="game-card" style="display: none;">
+      <div style="text-align: center; margin-bottom: 14px;">
+        <h2 style="font-size: calc(25px * var(--font-scale)); color: #312E81; font-weight: 800;">
+          ⏳ L'Imparfait de l'Indicatif — Les 17 Verbes 🌟
+        </h2>
+        <p style="font-size: calc(15px * var(--font-scale)); color: #475569;">
+          Relie chaque sujet à la bonne conjugaison à l'imparfait et entraîne-toi en contexte !
+        </p>
+      </div>
+
+      <!-- 3 Sub-Modes for Imparfait -->
+      <div class="sci-subtabs">
+        <button class="sci-subtab-btn active" id="imp-btn-link" onclick="switchImparfaitSubTab('link')" style="border-color: #A5B4FC;">
+          🔗 1. Relier Sujet ↔ Verbe (17 verbes)
+        </button>
+        <button class="sci-subtab-btn" id="imp-btn-quiz" onclick="switchImparfaitSubTab('quiz')" style="border-color: #A5B4FC;">
+          🎯 2. Défi en Contexte (17 phrases)
+        </button>
+        <button class="sci-subtab-btn" id="imp-btn-table" onclick="switchImparfaitSubTab('table')" style="border-color: #A5B4FC;">
+          📘 3. Tableau Visuel des 17 Verbes
+        </button>
+      </div>
+
+      <!-- SUB-MODE 1: LINK SUBJECT WITH CONJUGATION FOR EACH OF THE 17 VERBS -->
+      <div id="imp-sub-link">
+        <div class="progress-section">
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="imp-link-progress" style="width: 6%; background: linear-gradient(90deg, #4338CA, #27AE60);"></div>
+          </div>
+          <div class="score-badge" id="imp-mastered-badge">⭐ Verbes réussis : 0 / 17</div>
+          <button class="btn-tool" onclick="resetCurrentImparfaitVerb()" style="font-weight: 700; background: #FFF8E1; border-color: #FFE082; color: #9A6700;">🔀 Mélanger ce verbe</button>
+        </div>
+
+        <!-- 17 Clickable Verb Pills -->
+        <div class="imp-verb-pills" id="imp-verb-pills-container"></div>
+
+        <!-- Magic Endings Strip -->
+        <div class="imp-endings-bar">
+          <span>✨ Terminaisons de l'imparfait :</span>
+          <span class="imp-ending-chip">je / j' ➔ <span class="imp-ending-hl">-ais</span></span>
+          <span class="imp-ending-chip">tu ➔ <span class="imp-ending-hl">-ais</span></span>
+          <span class="imp-ending-chip">il / elle / on ➔ <span class="imp-ending-hl">-ait</span></span>
+          <span class="imp-ending-chip">nous ➔ <span class="imp-ending-hl">-ions</span></span>
+          <span class="imp-ending-chip">vous ➔ <span class="imp-ending-hl">-iez</span></span>
+          <span class="imp-ending-chip">ils / elles ➔ <span class="imp-ending-hl">-aient</span></span>
+        </div>
+
+        <!-- Active Verb Context Card -->
+        <div class="context-story-box" style="border-left-color: #4338CA; background: #F8FAFF;">
+          <div class="context-story-header" style="color: #312E81;">
+            <span id="imp-verb-title">Verbe 1 / 17 : AIMER</span>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <button class="btn-speak" onclick="speakCurrentImparfaitVerbTable(this)">🔊 Écouter le verbe</button>
+              <button class="btn-speak" onclick="speakElementById('imp-verb-context', this)">🔊 Exemple</button>
+              <span class="score-badge" id="imp-pairs-counter" style="padding: 3px 12px; font-size: calc(14px * var(--font-scale));">Liens : 0 / 6</span>
+            </div>
+          </div>
+          <div id="imp-verb-tip" style="font-size: calc(16px * var(--font-scale)); color: #4338CA; font-weight: 700; margin-bottom: 6px;"></div>
+          <div class="context-story-text" id="imp-verb-context" style="font-size: calc(18px * var(--font-scale));"></div>
+        </div>
+
+        <h3 id="imp-board-instruction" style="text-align: center; margin-bottom: 14px; font-size: calc(19px * var(--font-scale)); color: #1E293B;">
+          Clique sur un sujet à gauche, puis sur la bonne conjugaison à droite !
+        </h3>
+
+        <div class="pairs-container">
+          <div class="pair-column" id="imp-subjects-col"></div>
+          <div class="pair-column" id="imp-verbs-col"></div>
+        </div>
+
+        <div class="feedback-box" id="imp-link-feedback"></div>
+
+        <div style="text-align: center; margin-top: 18px;">
+          <button class="btn-next" id="btn-next-imp-verb" style="display: none;" onclick="nextImparfaitVerb()">
+            Verbe suivant ➜
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-MODE 2: CONTEXTUAL SENTENCE QUIZ ACROSS ALL 17 VERBS -->
+      <div id="imp-sub-quiz" style="display: none;">
+        <div id="imp-quiz-play-area">
+          <div class="progress-section">
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="imp-quiz-progress" style="width: 6%; background: linear-gradient(90deg, #4338CA, #27AE60);"></div>
+            </div>
+            <div class="score-badge" id="imp-quiz-counter">Phrase 1 / 17</div>
+            <div class="score-badge" id="imp-quiz-stars">⭐ 0 / 17</div>
+            <button class="btn-tool" onclick="restartImparfaitQuiz()" style="font-weight: 700; background: #FFF8E1; border-color: #FFE082; color: #9A6700;">🔄 Recommencer</button>
+          </div>
+
+          <div class="context-story-box" style="border-left-color: #4338CA;">
+            <div class="context-story-header" style="color: #312E81;">
+              <span id="imp-quiz-verb-badge">Verbe : AIMER</span>
+              <button class="btn-speak" onclick="speakElementById('imp-quiz-sentence', this)">🔊 Écouter la phrase</button>
+            </div>
+            <div class="context-story-text" id="imp-quiz-sentence" style="font-size: calc(22px * var(--font-scale));">
+              Chargement...
+            </div>
+          </div>
+
+          <div class="answers-grid" id="imp-quiz-choices"></div>
+
+          <div class="feedback-box" id="imp-quiz-feedback"></div>
+
+          <div style="text-align: center;">
+            <button class="btn-next" id="btn-next-imp-quiz" style="display: none;" onclick="nextImparfaitQuiz()">
+              Phrase suivante ➜
+            </button>
+          </div>
+        </div>
+
+        <div id="imp-quiz-victory" class="victory-card">
+          <div class="victory-icon">⏳ 🏆 🌟</div>
+          <h2>Champion de l'Imparfait, Philippe !</h2>
+          <p>Tu as conjugué avec succès les 17 verbes en contexte !</p>
+          <div style="margin-bottom: 24px;">
+            <span class="score-badge" id="imp-quiz-victory-badge" style="display: inline-flex; font-size: 22px; padding: 10px 24px;">
+              ⭐⭐⭐⭐⭐ 17 / 17 !
+            </span>
+          </div>
+          <button class="btn-next" onclick="restartImparfaitQuiz()">
+            🔄 Rejouer avec les phrases mélangées !
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-MODE 3: VISUAL CONJUGATION TABLE FOR ALL 17 VERBS -->
+      <div id="imp-sub-table" style="display: none;">
+        <div class="imp-study-grid" id="imp-study-cards-container"></div>
+      </div>
+
+    </div>
+
   </div>
 
+  <!-- Local Pre-Generated Google Female French Voice Manifest (Offline-Ready) -->
+  <script src="audio/manifest.js"></script>
   <script>
     /* =====================================================================
-       1. DATA DEFINITIONS (Le Grand Quiz — 12 Questions Plus Riches)
+       1. DATA DEFINITIONS (Petits Textes en Contexte — Recommandation #1)
+       Chaque question est désormais rattachée à un petit texte de 2-3 phrases !
        ===================================================================== */
     const GAME_ITEMS = [
       {
         id: 1,
-        question: "Pourquoi Lippe met-il son gros manteau d'hiver ?",
+        storyTitle: "❄️ Petit texte 1 — Un matin d'hiver",
+        story: "Ce matin à huit heures, une grosse neige tombe devant la maison. Dans l'entrée, papa Rafael aide Philippe à mettre son gros manteau d'hiver parce qu'il fait très froid dehors.",
+        question: "Pourquoi Philippe met-il son gros manteau d'hiver ?",
         keyword: "pourquoi",
-        answer: "Parce qu'il neige beaucoup dehors et qu'il fait très froid.",
+        answer: "Parce qu'il neige dehors et qu'il fait très froid.",
         distractors: [
-          "Il accroche son gros manteau dans le placard de l'entrée.",
-          "Chaque matin à huit heures, avant de partir à l'école.",
-          "C'est son papa Rafael qui lui a donné son manteau."
-        ]
+          "Parce qu'il veut aller nager dans la piscine.",
+          "Dans l'entrée, juste devant la porte de la maison.",
+          "C'est son papa Rafael qui l'aide à s'habiller."
+        ],
+        thinkAloud: "« Je vois le mot rouge <strong>Pourquoi</strong> : je cherche donc une <strong>raison</strong> dans le petit texte. Relisons la fin : <em>parce qu'il fait très froid dehors</em> et qu'une grosse neige tombe ! »",
+        explanation: "Dans le texte : il met son gros manteau « parce qu'il fait très froid dehors » sous la neige ! ❄️"
       },
       {
         id: 2,
+        storyTitle: "🚌 Petit texte 2 — En route vers l'école",
+        story: "Tous les matins à sept heures et demie, le grand autobus jaune s'arrête au coin de la rue. Monsieur Karim, le chauffeur souriant, conduit les élèves jusqu'à la grille de l'école parce que l'école est loin.",
         question: "Qui conduit le grand autobus jaune jusqu'à l'école ?",
         keyword: "qui",
-        answer: "C'est le chauffeur souriant qui conduit les élèves.",
+        answer: "Monsieur Karim, le chauffeur souriant.",
         distractors: [
-          "L'autobus jaune s'arrête devant la grille de l'école.",
-          "Tous les matins de la semaine à sept heures et demie.",
-          "Parce que l'école est trop loin pour y aller à pied."
-        ]
+          "Devant la grande grille de l'école.",
+          "Tous les matins à sept heures et demie.",
+          "Parce que l'école est trop loin pour marcher."
+        ],
+        thinkAloud: "« Le mot vert <strong>Qui</strong> me demande de trouver une <strong>personne</strong> dans l'histoire. Qui est au volant de l'autobus dans le texte ? »",
+        explanation: "Dans le texte, la personne qui conduit l'autobus est « Monsieur Karim, le chauffeur souriant » ! 🚌"
       },
       {
         id: 3,
+        storyTitle: "🏴‍☠️ Petit texte 3 — Le secret des pirates",
+        story: "Pendant une nuit sans lune, le vieux capitaine et ses pirates ont débarqué sur une île. Pour protéger leurs pièces d'or, ils ont caché le coffre au fond d'une grotte secrète derrière la cascade.",
         question: "Où les pirates ont-ils caché le coffre rempli de pièces d'or ?",
         keyword: "ou",
-        answer: "Au fond d'une grotte secrète derrière la grande cascade.",
+        answer: "Au fond d'une grotte secrète derrière la cascade.",
         distractors: [
-          "Le vieux capitaine à la barbe noire a caché le coffre.",
-          "Pour empêcher les autres marins de voler leur trésor.",
-          "Pendant une nuit sans lune, il y a très longtemps."
-        ]
+          "Au sommet d'un grand palmier sur la plage.",
+          "Le vieux capitaine et son équipage de pirates.",
+          "Pour protéger leurs pièces d'or des autres marins."
+        ],
+        thinkAloud: "« Le mot violet <strong>Où</strong> cherche un <strong>endroit</strong> précis dans le texte. Cherchons l'endroit où se trouve le coffre : sur la plage ou derrière la cascade ? »",
+        explanation: "Le texte précise bien le lieu : « au fond d'une grotte secrète derrière la cascade » ! 🏴‍☠️"
       },
       {
         id: 4,
+        storyTitle: "🦉 Petit texte 4 — Les oiseaux de la forêt",
+        story: "Toute la journée, les grands hiboux blancs dorment en haut d'un vieux chêne. Dès que la nuit tombe et que la lune brille, ils sortent de leur nid pour chasser car ils voient très bien dans le noir.",
         question: "Quand les hiboux sortent-ils de leur nid pour chasser ?",
         keyword: "quand",
-        answer: "Pendant la nuit, dès que la lune brille dans le ciel.",
+        answer: "Dès que la nuit tombe et que la lune brille.",
         distractors: [
-          "Tout en haut des branches du vieux chêne de la forêt.",
-          "Car ils voient très bien dans le noir avec leurs grands yeux.",
-          "Les grands hiboux blancs de la forêt boréale."
-        ]
+          "À midi, quand le soleil chauffe la forêt.",
+          "En haut des branches d'un vieux chêne.",
+          "Car ils voient très bien dans le noir."
+        ],
+        thinkAloud: "« Le mot brun <strong>Quand</strong> me demande le <strong>moment</strong> où les hiboux sortent. Attention : le jour ils dorment, alors à quel moment sortent-ils chasser ? »",
+        explanation: "Dans le texte : le jour ils dorment, et ils sortent « dès que la nuit tombe et que la lune brille » ! 🦉"
       },
       {
         id: 5,
-        question: "Pourquoi le jardinier arrose-t-il les plantes du potager ?",
+        storyTitle: "🍅 Petit texte 5 — Le potager de grand-maman",
+        story: "À la fin de l'après-midi, le soleil d'été a séché la terre du jardin derrière la maison. Grand-maman remplit son arrosoir et arrose les plants du potager pour aider les tomates et les fraises à bien pousser.",
+        question: "Pourquoi grand-maman arrose-t-elle les plants du potager ?",
         keyword: "pourquoi",
         answer: "Pour aider les tomates et les fraises à bien pousser.",
         distractors: [
-          "Au milieu du grand jardin derrière la maison.",
-          "Le jardinier arrose les fleurs à la fin de l'après-midi.",
-          "C'est grand-maman qui s'occupe des belles plantes."
-        ]
+          "Pour laver la voiture dans l'entrée.",
+          "Dans le grand jardin derrière la maison.",
+          "À la fin de l'après-midi en été."
+        ],
+        thinkAloud: "« Le mot rouge <strong>Pourquoi</strong> cherche le <strong>but</strong> (« Pour... » ou « Parce que... »). Regardons la dernière phrase du petit texte ! »",
+        explanation: "Dans le texte, grand-maman arrose le potager « pour aider les tomates et les fraises à bien pousser » ! 🌱"
       },
       {
         id: 6,
-        question: "Où la famille installe-t-elle la grande tente de camping ?",
+        storyTitle: "⛺ Petit texte 6 — Vacances en nature",
+        story: "Au début des vacances, avant le coucher du soleil, Rafael et Philippe arrivent au parc national. Ils installent leur grande tente sur l'herbe verte tout près du lac tranquille parce qu'ils adorent dormir en nature.",
+        question: "Où Rafael et Philippe installent-ils la grande tente ?",
         keyword: "ou",
         answer: "Sur l'herbe verte, tout près du lac tranquille.",
         distractors: [
-          "Avant la tombée de la nuit, au début des vacances.",
-          "Parce qu'ils veulent dormir à la belle étoile en nature.",
-          "Rafael et Lippe montent la grande tente ensemble."
-        ]
+          "Au milieu du stationnement en pierre.",
+          "Au début des vacances, avant le coucher du soleil.",
+          "Parce qu'ils adorent dormir en nature."
+        ],
+        thinkAloud: "« Le mot violet <strong>Où</strong> cherche un <strong>lieu</strong>. Relisons la deuxième phrase pour voir à quel endroit exact ils posent la tente ! »",
+        explanation: "Le petit texte indique l'endroit exact : « sur l'herbe verte tout près du lac tranquille » ! ⛺"
       },
       {
         id: 7,
-        question: "Qui a soigné la patte blessée du petit chien ?",
+        storyTitle: "🐶 Petit texte 7 — Bobo à la patte",
+        story: "Hier après-midi au parc, le petit chien Biscuit a marché sur une petite épine pointue. À la clinique vétérinaire, la docteure Julie a nettoyé sa patte et lui a posé un joli bandage bleu.",
+        question: "Qui a soigné la patte blessée du petit chien Biscuit ?",
         keyword: "qui",
-        answer: "La vétérinaire douce a posé un bandage au petit chien.",
+        answer: "La docteure Julie, à la clinique vétérinaire.",
         distractors: [
-          "Dans la clinique vétérinaire à côté du parc.",
-          "Hier après-midi, juste après sa promenade au parc.",
-          "Parce qu'il avait marché sur une petite épine pointue."
-        ]
+          "Hier après-midi, pendant sa promenade.",
+          "À côté du parc municipal.",
+          "Parce qu'il a marché sur une petite épine pointue."
+        ],
+        thinkAloud: "« Le mot vert <strong>Qui</strong> cherche la <strong>personne</strong> qui a soigné Biscuit. Cherchons le nom de cette personne dans la deuxième phrase ! »",
+        explanation: "C'est « la docteure Julie » qui a nettoyé sa patte et posé le bandage ! 🐶"
       },
       {
         id: 8,
-        question: "Quand Lippe ouvre-t-il ses cadeaux emballés ?",
+        storyTitle: "🎂 Petit texte 8 — Joyeux anniversaire !",
+        story: "Toute la famille est réunie autour de la table du salon pour célébrer la fête de Philippe. Dès qu'il a soufflé toutes les bougies de son gâteau au chocolat, Philippe ouvre enfin ses cadeaux emballés !",
+        question: "Quand Philippe ouvre-t-il ses cadeaux emballés ?",
         keyword: "quand",
-        answer: "Après avoir soufflé toutes les bougies de son gâteau.",
+        answer: "Dès qu'il a soufflé toutes les bougies de son gâteau.",
         distractors: [
-          "Sur la grande table décorée au milieu du salon.",
-          "Ses meilleurs amis lui offrent de beaux cadeaux.",
-          "Parce que toute la famille célèbre son anniversaire."
-        ]
+          "Le matin avant le déjeuner, tout seul.",
+          "Autour de la grande table du salon.",
+          "Parce que toute la famille célèbre sa fête."
+        ],
+        thinkAloud: "« Le mot brun <strong>Quand</strong> cherche le <strong>moment précis</strong>. Est-ce qu'il ouvre ses cadeaux le matin, ou juste après avoir soufflé ses bougies ? »",
+        explanation: "Le texte raconte que Philippe les ouvre « dès qu'il a soufflé toutes les bougies de son gâteau » ! 🎂"
       },
       {
         id: 9,
-        question: "Pourquoi l'astronaute porte-t-il un casque spatial ?",
+        storyTitle: "👩‍🚀 Petit texte 9 — Sortie dans l'espace",
+        story: "Ce matin, la commandante Thomas sort à l'extérieur de la station spatiale pour réparer une antenne. Comme il n'y a pas d'air autour de la Terre, elle porte un casque spatial car elle a besoin d'oxygène pour respirer.",
+        question: "Pourquoi l'astronaute porte-t-elle un casque spatial ?",
         keyword: "pourquoi",
-        answer: "Car il a besoin d'oxygène pour respirer dans l'espace.",
+        answer: "Car elle a besoin d'oxygène pour respirer dans l'espace.",
         distractors: [
-          "À l'intérieur de la station spatiale autour de la Terre.",
-          "Le commandant de la fusée porte un casque blanc.",
-          "Pendant toute sa sortie dans l'espace ce matin."
-        ]
+          "Car elle veut écouter de la musique très fort.",
+          "À l'extérieur de la station spatiale.",
+          "Ce matin, pendant qu'elle répare l'antenne."
+        ],
+        thinkAloud: "« Le mot rouge <strong>Pourquoi</strong> demande la <strong>cause</strong>. Regardons après le petit mot <em>car</em> à la fin du texte ! »",
+        explanation: "Dans l'espace il n'y a pas d'air : elle porte son casque « car elle a besoin d'oxygène pour respirer » ! 🚀"
       },
       {
         id: 10,
-        question: "Où l'écureuil roux garde-t-il ses provisions de noisettes ?",
+        storyTitle: "🐿️ Petit texte 10 — Les provisions d'automne",
+        story: "À la fin de l'automne, avant la première neige, le petit écureuil roux ramasse beaucoup de noisettes. Pour ne pas manquer de nourriture en hiver, il les cache dans le creux d'un grand chêne au milieu du bois.",
+        question: "Où l'écureuil roux cache-t-il ses provisions de noisettes ?",
         keyword: "ou",
-        answer: "Dans le creux d'un grand arbre au milieu du bois.",
+        answer: "Dans le creux d'un grand chêne au milieu du bois.",
         distractors: [
+          "Sous le tapis de l'entrée de la maison.",
           "À la fin de l'automne, avant la première neige.",
-          "Pour avoir assez de nourriture pendant tout l'hiver.",
-          "Le petit écureuil agile ramasse toutes les noisettes."
-        ]
+          "Pour ne pas manquer de nourriture en hiver."
+        ],
+        thinkAloud: "« Le mot violet <strong>Où</strong> cherche la <strong>cachette</strong> (un lieu). Lisons bien la fin de la deuxième phrase ! »",
+        explanation: "Le texte dit qu'il les cache « dans le creux d'un grand chêne au milieu du bois » ! 🐿️"
       },
       {
         id: 11,
-        question: "Qui a marqué le dernier but pendant la finale de soccer ?",
+        storyTitle: "⚽ Petit texte 11 — Le but de la victoire",
+        story: "Sur le terrain du quartier, le match de soccer est à égalité à la dernière minute. Soudain, Léo, le capitaine de l'équipe bleue, tire fort dans le filet et marque le dernier but pour gagner la médaille d'or !",
+        question: "Qui a marqué le dernier but pendant le match de soccer ?",
         keyword: "qui",
-        answer: "Le capitaine de l'équipe bleue a marqué le but gagnant.",
+        answer: "Léo, le capitaine de l'équipe bleue.",
         distractors: [
           "Sur le grand terrain de soccer du quartier.",
-          "À la toute dernière minute de la deuxième mi-temps.",
+          "À la toute dernière minute du match.",
           "Pour faire gagner la médaille d'or à son équipe."
-        ]
+        ],
+        thinkAloud: "« Le mot vert <strong>Qui</strong> cherche le <strong>joueur</strong> qui a tiré dans le filet. Trouvons son prénom dans la deuxième phrase ! »",
+        explanation: "Dans le petit texte, c'est « Léo, le capitaine de l'équipe bleue » qui marque le but gagnant ! ⚽"
       },
       {
         id: 12,
-        question: "Quand devons-nous allumer les phares de la voiture ?",
+        storyTitle: "🚗 Petit texte 12 — Retour en voiture",
+        story: "Maman conduit prudemment sur la route de la montagne en revenant du chalet. Dès que le soleil se couche et qu'il commence à faire noir, elle allume les phares de la voiture pour bien voir le chemin.",
+        question: "Quand maman allume-t-elle les phares de la voiture ?",
         keyword: "quand",
-        answer: "Dès que le soleil se couche et qu'il commence à faire sombre.",
+        answer: "Dès que le soleil se couche et qu'il commence à faire noir.",
         distractors: [
-          "Sur la longue autoroute qui traverse la montagne.",
-          "Pour bien voir la route et conduire en toute sécurité.",
-          "Le conducteur prudent allume toujours les phares."
+          "En plein midi sous le grand soleil.",
+          "Sur la longue route de la montagne.",
+          "Pour bien voir le chemin devant la voiture."
+        ],
+        thinkAloud: "« Le mot brun <strong>Quand</strong> demande à quel <strong>moment</strong> elle allume les phares. Regardons le début de la deuxième phrase ! »",
+        explanation: "Elle allume les phares « dès que le soleil se couche et qu'il commence à faire noir » ! 🚗"
+      }
+    ];
+
+    /* =====================================================================
+       1B. MOTS NOUVEAUX EN CONTEXTE (Recommandation Orthophoniste #2)
+       Vocabulaire accessible et concret, déductible par les indices du texte,
+       avec modèle « Réfléchir à voix haute » pour Parent + Philippe !
+       ===================================================================== */
+    const VOCAB_CONTEXT_ITEMS = [
+      {
+        id: 1,
+        storyTitle: "⚽ Petit texte 1 — Après le grand match",
+        word: "épuisé",
+        wordType: "Adjectif",
+        story: "Philippe a couru pendant tout le match de soccer sans jamais s'arrêter. En rentrant à la maison, il est épuisé : il bâille très fort et s'endort tout de suite sur le divan.",
+        clues: ["couru pendant tout le match", "bâille très fort", "s'endort tout de suite"],
+        thinkAloud: "« Je vois le mot nouveau <strong>épuisé</strong>. Regardons les indices autour : Philippe a <em>couru pendant tout le match</em>, ensuite il <em>bâille très fort</em> et il <em>s'endort tout de suite</em>. Quand mon corps bâille et s'endort après le sport, comment je me sens ? Je suis très fatigué ! »",
+        question: "Grâce aux indices du texte, que veut dire le mot « épuisé » ?",
+        answer: "Très fatigué, sans énergie.",
+        distractors: [
+          "Plein d'énergie pour courir encore.",
+          "Très fâché contre l'arbitre.",
+          "Prêt à manger un gros dessert."
+        ],
+        explanation: "Bravo ! Les indices « couru tout le match », « bâille fort » et « s'endort » montrent que « épuisé » veut dire très fatigué ! 💪"
+      },
+      {
+        id: 2,
+        storyTitle: "🍝 Petit texte 2 — L'heure du dîner",
+        word: "affamé",
+        wordType: "Adjectif",
+        story: "Il est presque midi et Lucas n'a rien mangé depuis son réveil. Son ventre gargouille très fort : il est affamé et rêve d'une grosse assiette de pâtes chaudes.",
+        clues: ["n'a rien mangé", "Son ventre gargouille très fort", "rêve d'une grosse assiette de pâtes"],
+        thinkAloud: "« Cherchons ce que veut dire <strong>affamé</strong> ! Le texte dit que Lucas <em>n'a rien mangé</em>, que <em>son ventre gargouille très fort</em> et qu'il <em>rêve de pâtes chaudes</em>. Quand mon ventre gargouille avant midi, qu'est-ce que je ressens ? »",
+        question: "Dans cette histoire, que veut dire être « affamé » ?",
+        answer: "Avoir très faim.",
+        distractors: [
+          "Avoir très sommeil.",
+          "Avoir trop mangé de bonbons.",
+          "Avoir très froid aux mains."
+        ],
+        explanation: "Exactement ! Le ventre qui gargouille parce qu'on n'a rien mangé nous fait deviner que « affamé » veut dire avoir très faim ! 🍝"
+      },
+      {
+        id: 3,
+        storyTitle: "🥶 Petit texte 3 — Une journée de janvier",
+        word: "glacial",
+        wordType: "Adjectif",
+        story: "En plein mois de janvier, un vent glacial souffle dans la cour d'école. Même avec sa grosse tuque et ses mitaines épaisses, le bout du nez de Philippe gèle en quelques secondes !",
+        clues: ["En plein mois de janvier", "grosse tuque et ses mitaines", "le bout du nez de Philippe gèle"],
+        thinkAloud: "« On lit un <em>vent</em> <strong>glacial</strong>. Quels indices nous aident ? C'est en <em>janvier</em>, Philippe porte sa <em>tuque et ses mitaines</em>, et <em>le bout de son nez gèle</em> ! Alors comment est ce vent ? »",
+        question: "D'après le petit texte, que veut dire un vent « glacial » ?",
+        answer: "Un vent extrêmement froid.",
+        distractors: [
+          "Un vent chaud comme en été.",
+          "Un vent doux qui sent les fleurs.",
+          "Une journée sans aucun vent."
+        ],
+        explanation: "Super déduction ! « Glacial » vient de « glace » : avec janvier, les mitaines et le nez qui gèle, on comprend que c'est extrêmement froid ! ❄️"
+      },
+      {
+        id: 4,
+        storyTitle: "🐞 Petit texte 4 — Dans l'herbe du jardin",
+        word: "minuscule",
+        wordType: "Adjectif",
+        story: "Sur une feuille verte, Clara découvre un insecte minuscule. Il est si petit qu'elle doit prendre une loupe pour réussir à le voir !",
+        clues: ["Il est si petit", "prendre une loupe pour réussir à le voir"],
+        thinkAloud: "« Que veut dire <strong>minuscule</strong> ? Regardons la phrase juste après : <em>il est si petit qu'elle doit prendre une loupe pour le voir</em> ! La phrase suivante nous donne presque la définition ! »",
+        question: "Grâce au contexte, que signifie le mot « minuscule » ?",
+        answer: "Tout petit, vraiment très petit.",
+        distractors: [
+          "Immense comme un éléphant.",
+          "Qui vole très vite dans le ciel.",
+          "Qui fait beaucoup de bruit."
+        ],
+        explanation: "Génial ! L'indice « si petit qu'elle doit prendre une loupe » prouve que « minuscule » veut dire tout petit ! 🔍"
+      },
+      {
+        id: 5,
+        storyTitle: "🌧️ Petit texte 5 — Sous la grosse pluie",
+        word: "trempé",
+        wordType: "Adjectif",
+        story: "Le petit chien a couru dehors sous la grosse pluie d'orage sans abri. En entrant dans la maison, son poil est trempé et laisse des flaques d'eau partout sur le plancher.",
+        clues: ["sous la grosse pluie d'orage", "laisse des flaques d'eau partout"],
+        thinkAloud: "« Le poil du chien est <strong>trempé</strong>. Pourquoi ? Parce qu'il a couru <em>sous la grosse pluie</em> et qu'il fait <em>des flaques d'eau partout sur le plancher</em> ! Comment est son poil s'il coule plein d'eau ? »",
+        question: "D'après les indices de l'histoire, que veut dire « trempé » ?",
+        answer: "Complètement mouillé.",
+        distractors: [
+          "Complètement sec et tout chaud.",
+          "Tout propre et bien brossé.",
+          "Caché sous la table du salon."
+        ],
+        explanation: "Bravo ! La grosse pluie et les flaques d'eau sur le plancher nous montrent que « trempé » veut dire complètement mouillé ! 🌧️"
+      },
+      {
+        id: 6,
+        storyTitle: "🚲 Petit texte 6 — À vélo au coin de la rue",
+        word: "prudent",
+        wordType: "Adjectif",
+        story: "Avant de traverser la rue avec son vélo, Philippe met son casque, s'arrête au coin du trottoir et regarde bien des deux côtés. Il est prudent pour éviter tout accident.",
+        clues: ["met son casque", "s'arrête au coin du trottoir", "regarde bien des deux côtés", "éviter tout accident"],
+        thinkAloud: "« Philippe est <strong>prudent</strong>. Regardons tout ce qu'il fait : il <em>met son casque</em>, il <em>s'arrête</em>, et il <em>regarde bien des deux côtés pour éviter un accident</em>. Comment appelle-t-on quelqu'un qui agit comme ça ? »",
+        question: "Dans ce petit texte, que veut dire être « prudent » ?",
+        answer: "Faire bien attention pour rester en sécurité.",
+        distractors: [
+          "Rouler le plus vite possible sans regarder.",
+          "Avoir peur de monter sur un vélo.",
+          "Oublier son casque à la maison."
+        ],
+        explanation: "Exactement ! S'arrêter et regarder des deux côtés montre qu'être « prudent », c'est faire bien attention au danger ! 🚲"
+      },
+      {
+        id: 7,
+        storyTitle: "🎢 Petit texte 7 — Une belle surprise",
+        word: "ravi",
+        wordType: "Adjectif",
+        story: "Papa annonce à Philippe qu'ils vont passer la journée au parc de manèges samedi. Philippe saute de joie dans le salon avec un immense sourire : il est ravi !",
+        clues: ["parc de manèges", "saute de joie", "immense sourire"],
+        thinkAloud: "« Philippe est <strong>ravi</strong> ! Regardons comment il réagit : il <em>saute de joie</em> et il a un <em>immense sourire</em> parce qu'il va aux manèges. Quelle émotion ressent-il ? »",
+        question: "Grâce aux indices du texte, que veut dire être « ravi » ?",
+        answer: "Être très content et plein de joie.",
+        distractors: [
+          "Être triste et avoir envie de pleurer.",
+          "Être très ennuyé de rester à la maison.",
+          "Être surpris par un gros bruit."
+        ],
+        explanation: "Super ! « Saute de joie » et « immense sourire » nous font deviner tout de suite que « ravi » veut dire très content ! 🌟"
+      },
+      {
+        id: 8,
+        storyTitle: "🏺 Petit texte 8 — Attention en marchant !",
+        word: "fragile",
+        wordType: "Adjectif",
+        story: "Maman transporte le vase en verre fin très doucement avec ses deux mains. Elle marche lentement car ce vase est fragile et pourrait se casser en mille morceaux s'il tombe.",
+        clues: ["vase en verre fin", "très doucement avec ses deux mains", "se casser en mille morceaux"],
+        thinkAloud: "« Le vase est <strong>fragile</strong>. Pourquoi maman le tient-elle à deux mains ? Le texte explique : il est <em>en verre fin</em> et il pourrait <em>se casser en mille morceaux s'il tombe</em> ! »",
+        question: "Que veut dire le mot « fragile » dans cette histoire ?",
+        answer: "Qui peut se casser facilement.",
+        distractors: [
+          "Qui est très lourd comme une grosse roche.",
+          "Qui est solide et impossible à briser.",
+          "Qui est rempli de jolies fleurs rouges."
+        ],
+        explanation: "Parfait ! L'indice « pourrait se casser en mille morceaux » explique clairement le sens de « fragile » ! 🏺"
+      },
+      {
+        id: 9,
+        storyTitle: "⛈️ Petit texte 9 — L'averse au parc",
+        word: "abri",
+        wordType: "Nom",
+        story: "Tout à coup, une grosse pluie se met à tomber sur le terrain de jeu. Les enfants courent vite sous un petit toit en bois : cet abri les garde bien au sec en attendant le soleil.",
+        clues: ["grosse pluie", "courent vite sous un petit toit en bois", "les garde bien au sec"],
+        thinkAloud: "« Cherchons ce qu'est un <strong>abri</strong>. Il pleut fort, les enfants vont <em>sous un petit toit en bois</em>, et <em>cet abri les garde bien au sec</em>. Alors, à quoi sert un abri ? »",
+        question: "D'après le petit texte, qu'est-ce qu'un « abri » ?",
+        answer: "Un endroit où l'on se met pour se protéger (de la pluie ou du froid).",
+        distractors: [
+          "Un jeu de glissade au milieu du parc.",
+          "Un gros nuage gris rempli de pluie.",
+          "Une paire de bottes en caoutchouc."
+        ],
+        explanation: "Bravo ! Le petit toit en bois qui « garde bien au sec » montre qu'un « abri » est un endroit pour se protéger ! ⛺"
+      },
+      {
+        id: 10,
+        storyTitle: "🚧 Petit texte 10 — Travaux dans la rue",
+        word: "vacarme",
+        wordType: "Nom",
+        story: "Devant la maison, deux gros camions klaxonnent pendant qu'une machine perce l'asphalte. Philippe se bouche vite les deux oreilles à cause de ce vacarme !",
+        clues: ["deux gros camions klaxonnent", "machine perce l'asphalte", "se bouche vite les deux oreilles"],
+        thinkAloud: "« Pourquoi Philippe <em>se bouche-t-il vite les deux oreilles</em> ? Parce que les <em>camions klaxonnent</em> et qu'une <em>machine perce l'asphalte</em> ! Alors que veut dire ce <strong>vacarme</strong> ? »",
+        question: "Grâce aux indices du texte, qu'est-ce qu'un « vacarme » ?",
+        answer: "Un bruit très fort et désagréable.",
+        distractors: [
+          "Un silence complet dans la rue.",
+          "Une douce chanson à la radio.",
+          "Une odeur de pain chaud."
+        ],
+        explanation: "Exact ! Les klaxons et le geste de se boucher les oreilles prouvent qu'un « vacarme » est un très grand bruit ! 🔊"
+      },
+      {
+        id: 11,
+        storyTitle: "🧗 Petit texte 11 — Au mur de roche",
+        word: "escalader",
+        wordType: "Verbe",
+        story: "Au gymnase, Philippe attache son harnais de sécurité au pied du grand mur. En s'aidant de ses mains et de ses pieds sur les prises colorées, il réussit à escalader le mur jusqu'en haut !",
+        clues: ["au pied du grand mur", "En s'aidant de ses mains et de ses pieds", "jusqu'en haut"],
+        thinkAloud: "« Que fait Philippe quand il va <strong>escalader</strong> le mur ? Le texte dit qu'il part du bas et qu'en <em>s'aidant de ses mains et de ses pieds</em>, il va <em>jusqu'en haut</em> ! Quel mot simple veut dire la même chose ? »",
+        question: "Dans cette histoire, que veut dire « escalader » ?",
+        answer: "Grimper tout en haut à l'aide de ses mains et de ses pieds.",
+        distractors: [
+          "Peindre un mur avec des couleurs vives.",
+          "Descendre rapidement un escalier en courant.",
+          "S'asseoir par terre pour se reposer."
+        ],
+        explanation: "Magnifique ! Les indices « mains et pieds » et « jusqu'en haut » montrent qu'« escalader » veut dire grimper ! 🧗"
+      },
+      {
+        id: 12,
+        storyTitle: "🍎 Petit texte 12 — À l'heure de la collation",
+        word: "généreux",
+        wordType: "Adjectif",
+        story: "À la récréation, Sam réalise tristement qu'il a oublié sa boîte à lunch. Comme son ami Léo est généreux, il coupe sa grande pomme rouge en deux et lui offre la moitié avec le sourire.",
+        clues: ["oublié sa boîte à lunch", "coupe sa grande pomme rouge en deux", "lui offre la moitié avec le sourire"],
+        thinkAloud: "« Pourquoi le texte dit-il que Léo est <strong>généreux</strong> ? Regardons ce qu'il fait : Sam n'a rien à manger, alors Léo <em>coupe sa pomme en deux et lui offre la moitié avec le sourire</em> ! »",
+        question: "D'après le texte, que veut dire être « généreux » ?",
+        answer: "Aimer partager et donner aux autres avec plaisir.",
+        distractors: [
+          "Garder tous ses jouets et sa collation pour soi.",
+          "Avoir oublié son sac d'école à la maison.",
+          "Manger très vite avant la cloche."
+        ],
+        explanation: "Très bien vu ! Partager sa pomme avec le sourire montre qu'être « généreux », c'est aimer donner et partager ! 🍎"
+      },
+      {
+        id: 13,
+        storyTitle: "🛶 Petit texte 13 — Matin au bord de l'eau",
+        word: "paisible",
+        wordType: "Adjectif",
+        story: "Tôt le matin au chalet, il n'y a aucun bruit dans la forêt et aucune vague sur le lac. Tout est doux et paisible pendant que le village dort encore.",
+        clues: ["aucun bruit", "aucune vague sur le lac", "Tout est doux", "dort encore"],
+        thinkAloud: "« Tout est doux et <strong>paisible</strong>. Quels indices décrivent l'endroit ? Il n'y a <em>aucun bruit</em>, <em>aucune vague</em>, et le village <em>dort encore</em>. Comment est un endroit sans bruit ni agitation ? »",
+        question: "Grâce au contexte, que veut dire un endroit « paisible » ?",
+        answer: "Un endroit calme et tranquille, sans bruit.",
+        distractors: [
+          "Un endroit rempli de foule et de musique forte.",
+          "Un endroit dangereux pendant une tempête.",
+          "Un endroit très sombre où l'on ne voit rien."
+        ],
+        explanation: "Bravo ! « Aucun bruit », « aucune vague » et « dort encore » nous font comprendre que « paisible » veut dire calme et tranquille ! 🛶"
+      },
+      {
+        id: 14,
+        storyTitle: "🦌 Petit texte 14 — Promenade en forêt",
+        word: "apercevoir",
+        wordType: "Verbe",
+        story: "En marchant doucement sur le sentier, Rafael regarde au loin entre les sapins. Soudain, il réussit à apercevoir les oreilles d'un chevreuil caché derrière un buisson !",
+        clues: ["regarde au loin entre les sapins", "les oreilles d'un chevreuil caché"],
+        thinkAloud: "« Rafael regarde au loin entre les sapins et réussit soudain à <strong>apercevoir</strong> les oreilles d'un chevreuil. Est-ce qu'il utilise ses oreilles, ses mains ou ses yeux pour faire ça ? »",
+        question: "Dans cette histoire, que veut dire le verbe « apercevoir » ?",
+        answer: "Réussir à voir quelque chose rapidement ou au loin.",
+        distractors: [
+          "Nourrir un animal sauvage avec sa main.",
+          "Appeler quelqu'un en criant très fort.",
+          "Courir vite pour rentrer au chalet."
+        ],
+        explanation: "Champion ! L'indice « regarde au loin entre les sapins » montre bien qu'« apercevoir » veut dire voir au loin ! 🦌"
+      }
+    ];
+
+    /* =====================================================================
+       1C. MINI-HISTOIRES POUR « RELIER EN CONTEXTE » (Recommandation #1)
+       ===================================================================== */
+    const PAIRS_STORIES = [
+      {
+        title: "🏕️ Histoire 1 — Le camping au bord du lac",
+        story: "Vendredi soir avant la nuit, papa Rafael et Philippe arrivent au terrain de camping. Ils montent la tente bleue tout près du lac tranquille. Ensuite, ils allument un petit feu de bois parce qu'ils veulent faire griller des guimauves sucrées !",
+        pairs: [
+          { id: 1, question: "Qui arrive au terrain de camping ?", answer: "Papa Rafael et Philippe." },
+          { id: 2, question: "Où montent-ils la tente bleue ?", answer: "Tout près du lac tranquille." },
+          { id: 3, question: "Quand arrivent-ils au terrain de camping ?", answer: "Vendredi soir, avant la nuit." },
+          { id: 4, question: "Pourquoi allument-ils un petit feu de bois ?", answer: "Parce qu'ils veulent faire griller des guimauves." }
+        ]
+      },
+      {
+        title: "🚀 Histoire 2 — Mission autour de la Lune",
+        story: "Ce matin à neuf heures, l'astronaute Julie flotte doucement dans le laboratoire de la fusée. Elle prend des photos par le grand hublot rond car la Lune brille juste devant elle !",
+        pairs: [
+          { id: 1, question: "Qui flotte doucement dans la fusée ?", answer: "L'astronaute Julie." },
+          { id: 2, question: "Où l'astronaute flotte-t-elle ?", answer: "Dans le laboratoire de la fusée." },
+          { id: 3, question: "Quand prend-elle des photos ?", answer: "Ce matin à neuf heures." },
+          { id: 4, question: "Pourquoi prend-elle des photos par le hublot ?", answer: "Car la Lune brille juste devant elle." }
+        ]
+      },
+      {
+        title: "⚽ Histoire 3 — La finale de soccer",
+        story: "Samedi après-midi, les joueurs de l'équipe verte courent vite sur le grand terrain de l'école. À la fin du match, ils sautent dans les bras de leur entraîneur pour fêter leur belle coupe dorée !",
+        pairs: [
+          { id: 1, question: "Qui court vite pendant la finale ?", answer: "Les joueurs de l'équipe verte." },
+          { id: 2, question: "Où les joueurs courent-ils ?", answer: "Sur le grand terrain de l'école." },
+          { id: 3, question: "Quand ce match a-t-il lieu ?", answer: "Samedi après-midi." },
+          { id: 4, question: "Pourquoi sautent-ils dans les bras de l'entraîneur ?", answer: "Pour fêter leur belle coupe dorée." }
         ]
       }
     ];
 
     // French Encouraging Compliments when correct
     const COMPLIMENTS = [
-      "Bravo Lippe ! Tu es un champion ! 🌟",
-      "Super ! Excellente lecture ! 🎉",
+      "Bravo Philippe ! Tu es un champion ! 🌟",
+      "Super ! Excellente compréhension du texte ! 🎉",
       "Magnifique ! C'est exactement la bonne réponse ! 🚀",
-      "Génial ! Tu as trouvé tout de suite ! 👏",
+      "Génial ! Tu as bien repéré les indices ! 👏",
       "Fantastique travail ! Continue comme ça ! 🌈",
       "Trop fort ! Tu lis tellement bien ! 🎈",
       "Bravo ! Quelle belle réussite ! ⭐",
@@ -1687,10 +2659,10 @@
     // French Motivating Phrases when incorrect
     const MOTIVATIONS = [
       "Ce n'est pas grave, réessaie ! Tu es tout à fait capable ! 💪",
-      "Presque ! Prends ton temps pour bien lire, tu peux y arriver ! ✨",
-      "Courage ! Relis la question doucement, la bonne réponse est tout près ! 🔍",
-      "Ne t'inquiète pas, on apprend en essayant ! Fais une nouvelle tentative ! 🌟",
-      "Tu vas y arriver ! Regarde bien le mot magique en couleur ! 💡",
+      "Presque ! Relis le petit texte doucement, l'indice est dedans ! ✨",
+      "Courage ! Cherche l'indice dans le texte avec papa ou maman ! 🔍",
+      "Ne t'inquiète pas, on apprend en réfléchissant ensemble ! 🌟",
+      "Tu vas y arriver ! Regarde bien les mots du petit texte ! 💡",
       "Respire un bon coup et essaie encore, tu as du talent ! 🚀"
     ];
 
@@ -1702,43 +2674,52 @@
     let isRulerActive = false;
     let fontScale = 1.0;
     let answeredCurrent = false;
+    let isQuizThinkOpen = false;
 
     /* =====================================================================
        3. TEXT FORMATTING WITH KEYWORD COLORS
        ou / où = purple, qui = green, pourquoi = red, quand = brown
        ===================================================================== */
     function formatQuestionWithKeywords(str) {
-      // Regex detects case-insensitive whole words for ou, où, qui, quand, pourquoi
-      return str.replace(/\b(où|ou|qui|quand|pourquoi)\b/gi, (match) => {
+      // Unicode-safe French word boundaries for où, ou, qui, quand, pourquoi
+      return str.replace(/(^|[^A-Za-zÀ-ÖØ-öø-ÿ])(où|ou|qui|quand|pourquoi)(?=[^A-Za-zÀ-ÖØ-öø-ÿ]|$)/gi, (full, prefix, match) => {
         const lower = match.toLowerCase();
         if (lower === 'ou' || lower === 'où') {
-          return `<span class="kw-ou">${match}</span>`;
+          return `${prefix}<span class="kw-ou">${match}</span>`;
         } else if (lower === 'qui') {
-          return `<span class="kw-qui">${match}</span>`;
+          return `${prefix}<span class="kw-qui">${match}</span>`;
         } else if (lower === 'pourquoi') {
-          return `<span class="kw-pourquoi">${match}</span>`;
+          return `${prefix}<span class="kw-pourquoi">${match}</span>`;
         } else if (lower === 'quand') {
-          return `<span class="kw-quand">${match}</span>`;
+          return `${prefix}<span class="kw-quand">${match}</span>`;
         }
-        return match;
+        return full;
       });
     }
 
     /* =====================================================================
-       4. QUIZ LOGIC
+       4. QUIZ LOGIC (Avec Petit Texte en Contexte + Réflexion à Voix Haute)
        ===================================================================== */
     function loadQuizQuestion(index) {
       answeredCurrent = false;
+      isQuizThinkOpen = false;
       const item = GAME_ITEMS[index];
       
       // Update progress
       const percent = ((index + 1) / GAME_ITEMS.length) * 100;
       document.getElementById('progress-fill').style.width = percent + '%';
-      document.getElementById('question-counter').textContent = `Question ${index + 1} / ${GAME_ITEMS.length}`;
+      document.getElementById('question-counter').textContent = `Texte ${index + 1} / ${GAME_ITEMS.length}`;
       document.getElementById('star-score').textContent = `⭐ ${scoreStars} étoiles`;
 
+      // Set context story & reset think-aloud box
+      document.getElementById('q-story-title').textContent = item.storyTitle || `📖 Petit texte ${index + 1} :`;
+      document.getElementById('q-story-text').textContent = item.story;
+      document.getElementById('quiz-think-text').innerHTML = item.thinkAloud || '';
+      document.getElementById('quiz-think-box').style.display = 'none';
+      document.getElementById('btn-quiz-think').classList.remove('active');
+
       // Set question text & badge
-      document.getElementById('q-category').textContent = `Question avec « ${item.keyword.toUpperCase()} »`;
+      document.getElementById('q-category').textContent = `Question sur le texte — « ${item.keyword.toUpperCase()} »`;
       document.getElementById('q-text').innerHTML = formatQuestionWithKeywords(item.question);
 
       // Hide feedback and next button
@@ -1761,53 +2742,57 @@
         card.innerHTML = `
           <div class="answer-letter">${letters[i]}</div>
           <div class="answer-content">${choiceText}</div>
-          
+          <button type="button" class="btn-speak-mini" title="Écouter ce choix">🔊</button>
         `;
-        card.onclick = () => handleAnswerClick(card, choiceText, item.answer);
+        const miniBtn = card.querySelector('.btn-speak-mini');
+        if (miniBtn) {
+          miniBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            speakFrench(choiceText, miniBtn);
+          };
+        }
+        card.onclick = () => handleAnswerClick(card, choiceText, item);
         answersContainer.appendChild(card);
       });
 
-      // Automatically read the question aloud if sound is enabled
-      setTimeout(() => {
-      }, 250);
+      if (typeof isAutoTtsEnabled !== 'undefined' && isAutoTtsEnabled) {
+        speakFrench(item.story + ' ' + item.question, document.getElementById('btn-speak-quiz-story'));
+      }
     }
 
-    function handleAnswerClick(clickedCard, selectedAnswer, correctAnswer) {
+    function toggleQuizThinkAloud() {
+      isQuizThinkOpen = !isQuizThinkOpen;
+      document.getElementById('quiz-think-box').style.display = isQuizThinkOpen ? 'block' : 'none';
+      document.getElementById('btn-quiz-think').classList.toggle('active', isQuizThinkOpen);
+    }
+
+    function handleAnswerClick(clickedCard, selectedAnswer, item) {
       if (answeredCurrent) return;
 
       const feedbackBox = document.getElementById('feedback-message');
 
-      if (selectedAnswer === correctAnswer) {
-        // Correct answer!
+      if (selectedAnswer === item.answer) {
         answeredCurrent = true;
         scoreStars++;
         document.getElementById('star-score').textContent = `⭐ ${scoreStars} étoiles`;
         clickedCard.classList.add('correct');
 
-        // Random French Compliment
         const compliment = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
-        feedbackBox.textContent = compliment;
+        const expHtml = item.explanation ? `<div style="margin-top:6px; font-weight:600; font-size: calc(16px * var(--font-scale));">${item.explanation}</div>` : '';
+        feedbackBox.innerHTML = `<div>${compliment}</div>${expHtml}`;
         feedbackBox.className = 'feedback-box correct';
         feedbackBox.style.display = 'block';
 
-        // Play happy chime & launch confetti!
         launchConfetti();
-
-        // Show Next button
         document.getElementById('btn-next-question').style.display = 'inline-flex';
-
       } else {
-        // Incorrect answer
         clickedCard.classList.add('wrong');
         clickedCard.classList.add('disabled');
 
-        // Random French Motivating Phrase
         const motivation = MOTIVATIONS[Math.floor(Math.random() * MOTIVATIONS.length)];
         feedbackBox.textContent = motivation;
         feedbackBox.className = 'feedback-box wrong';
         feedbackBox.style.display = 'block';
-
-        // Play gentle chime
       }
     }
 
@@ -1835,15 +2820,211 @@
     }
 
     /* =====================================================================
-       5. MATCHING PAIRS MODE
+       4B. MOTS NOUVEAUX EN CONTEXTE LOGIC (Recommandation Orthophoniste #2)
        ===================================================================== */
+    let vocabOrder = [];
+    let currentVocabIndex = 0;
+    let vocabStars = 0;
+    let vocabAnswered = false;
+    let showVocabClues = false;
+    let showVocabThink = false;
+    let vocabInitialized = false;
+
+    function initVocabMode() {
+      if (!vocabInitialized) {
+        vocabInitialized = true;
+        restartVocabMode();
+      }
+    }
+
+    function restartVocabMode() {
+      vocabOrder = [...VOCAB_CONTEXT_ITEMS];
+      currentVocabIndex = 0;
+      vocabStars = 0;
+      document.getElementById('vocab-play-area').style.display = 'block';
+      document.getElementById('vocab-victory-area').style.display = 'none';
+      loadVocabQuestion(0);
+    }
+
+    function renderVocabStoryHtml(item, highlightClues) {
+      let html = item.story;
+      if (highlightClues && Array.isArray(item.clues)) {
+        item.clues.forEach(clueStr => {
+          const reClue = new RegExp('(' + escapeRegExp(clueStr) + ')', 'i');
+          html = html.replace(reClue, '<span class="context-clue-hl">$1</span>');
+        });
+      }
+      const reWord = new RegExp('(^|[^A-Za-zÀ-ÖØ-öø-ÿ])(' + escapeRegExp(item.word) + ')(?=[^A-Za-zÀ-ÖØ-öø-ÿ]|$)', 'i');
+      html = html.replace(reWord, '$1<span class="new-word-badge">✨ $2</span>');
+      return html;
+    }
+
+    function loadVocabQuestion(index) {
+      vocabAnswered = false;
+      showVocabClues = false;
+      showVocabThink = false;
+      currentVocabIndex = index;
+      const item = vocabOrder[index];
+
+      const pct = ((index + 1) / vocabOrder.length) * 100;
+      document.getElementById('vocab-progress-fill').style.width = pct + '%';
+      document.getElementById('vocab-counter').textContent = `Mot ${index + 1} / ${vocabOrder.length}`;
+      document.getElementById('vocab-score').textContent = `⭐ ${vocabStars} / ${vocabOrder.length}`;
+
+      document.getElementById('vocab-story-title').textContent = item.storyTitle;
+      document.getElementById('vocab-word-type').textContent = `Mot nouveau : « ${item.word} » (${item.wordType})`;
+      document.getElementById('vocab-story-display').innerHTML = renderVocabStoryHtml(item, false);
+
+      document.getElementById('btn-vocab-clues').classList.remove('active');
+      document.getElementById('btn-vocab-think').classList.remove('active');
+      document.getElementById('vocab-think-box').style.display = 'none';
+      document.getElementById('vocab-think-text').innerHTML = item.thinkAloud;
+
+      document.getElementById('vocab-question-text').innerHTML =
+        item.question.replace(new RegExp('(' + escapeRegExp(item.word) + ')', 'i'), '<span class="new-word-badge">$1</span>');
+
+      const fb = document.getElementById('vocab-feedback');
+      fb.className = 'feedback-box';
+      fb.style.display = 'none';
+      document.getElementById('btn-next-vocab').style.display = 'none';
+
+      const choices = [item.answer, ...item.distractors];
+      shuffleArray(choices);
+
+      const container = document.getElementById('vocab-choices-container');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      choices.forEach((choiceText, i) => {
+        const card = document.createElement('div');
+        card.className = 'answer-card';
+        card.innerHTML = `
+          <div class="answer-letter">${letters[i]}</div>
+          <div class="answer-content">${choiceText}</div>
+          <button type="button" class="btn-speak-mini" title="Écouter ce choix">🔊</button>
+        `;
+        const miniBtn = card.querySelector('.btn-speak-mini');
+        if (miniBtn) {
+          miniBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            speakFrench(choiceText, miniBtn);
+          };
+        }
+        card.onclick = () => handleVocabAnswer(card, choiceText, item);
+        container.appendChild(card);
+      });
+
+      if (typeof isAutoTtsEnabled !== 'undefined' && isAutoTtsEnabled) {
+        speakFrench(item.story + ' ' + item.question, document.getElementById('btn-speak-vocab-story'));
+      }
+    }
+
+    function toggleVocabClues() {
+      showVocabClues = !showVocabClues;
+      const item = vocabOrder[currentVocabIndex];
+      document.getElementById('vocab-story-display').innerHTML = renderVocabStoryHtml(item, showVocabClues);
+      document.getElementById('btn-vocab-clues').classList.toggle('active', showVocabClues);
+    }
+
+    function toggleVocabThinkAloud() {
+      showVocabThink = !showVocabThink;
+      document.getElementById('vocab-think-box').style.display = showVocabThink ? 'block' : 'none';
+      document.getElementById('btn-vocab-think').classList.toggle('active', showVocabThink);
+      if (showVocabThink && !showVocabClues) {
+        showVocabClues = true;
+        const item = vocabOrder[currentVocabIndex];
+        document.getElementById('vocab-story-display').innerHTML = renderVocabStoryHtml(item, true);
+        document.getElementById('btn-vocab-clues').classList.add('active');
+      }
+    }
+
+    function handleVocabAnswer(card, selectedText, item) {
+      if (vocabAnswered) return;
+      if (card.classList.contains('disabled')) return;
+
+      const fb = document.getElementById('vocab-feedback');
+
+      if (selectedText === item.answer) {
+        vocabAnswered = true;
+        vocabStars++;
+        document.getElementById('vocab-score').textContent = `⭐ ${vocabStars} / ${vocabOrder.length}`;
+        card.classList.add('correct');
+
+        // Highlight the clues in the text so Philippe visually connects clues -> meaning!
+        showVocabClues = true;
+        document.getElementById('vocab-story-display').innerHTML = renderVocabStoryHtml(item, true);
+        document.getElementById('btn-vocab-clues').classList.add('active');
+
+        const compliment = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
+        fb.innerHTML = `<div>${compliment}</div><div style="margin-top:6px; font-weight:600; font-size: calc(16px * var(--font-scale));">${item.explanation}</div>`;
+        fb.className = 'feedback-box correct';
+        fb.style.display = 'block';
+
+        launchConfetti();
+        document.getElementById('btn-next-vocab').style.display = 'inline-flex';
+      } else {
+        card.classList.add('wrong');
+        card.classList.add('disabled');
+
+        // Automatically illuminate the clues to guide deduction on the retry!
+        if (!showVocabClues) {
+          showVocabClues = true;
+          document.getElementById('vocab-story-display').innerHTML = renderVocabStoryHtml(item, true);
+          document.getElementById('btn-vocab-clues').classList.add('active');
+        }
+
+        fb.innerHTML = `<div>Presque ! Regarde les <strong>indices surlignés en bleu</strong> autour du mot « <strong>${item.word}</strong> » et réfléchis à voix haute ! 🔍</div>`;
+        fb.className = 'feedback-box wrong';
+        fb.style.display = 'block';
+      }
+    }
+
+    function nextVocabQuestion() {
+      currentVocabIndex++;
+      if (currentVocabIndex < vocabOrder.length) {
+        loadVocabQuestion(currentVocabIndex);
+      } else {
+        document.getElementById('vocab-play-area').style.display = 'none';
+        document.getElementById('vocab-victory-area').style.display = 'block';
+        document.getElementById('vocab-victory-badge').textContent = `⭐⭐⭐⭐⭐ ${vocabStars} / ${vocabOrder.length} Mots Découverts !`;
+        launchConfetti();
+      }
+    }
+
+    /* =====================================================================
+       5. MATCHING PAIRS MODE (Avec Mini-Histoires en Contexte)
+       ===================================================================== */
+    let currentPairsStoryIdx = 0;
     let selectedQuestionCard = null;
     let selectedAnswerCard = null;
     let pairsMatchedCount = 0;
 
+    function selectPairsStory(storyIdx) {
+      currentPairsStoryIdx = storyIdx;
+      [0, 1, 2].forEach(i => {
+        const btn = document.getElementById('btn-pair-story-' + i);
+        if (btn) btn.classList.toggle('active', i === storyIdx);
+      });
+      initPairsMode();
+    }
+
+    function nextPairsStory() {
+      const nextIdx = (currentPairsStoryIdx + 1) % PAIRS_STORIES.length;
+      selectPairsStory(nextIdx);
+    }
+
     function initPairsMode() {
+      const storyObj = PAIRS_STORIES[currentPairsStoryIdx];
       pairsMatchedCount = 0;
-      document.getElementById('pairs-score').textContent = `Paires trouvées : 0 / ${GAME_ITEMS.length}`;
+      document.getElementById('pairs-story-title').textContent = storyObj.title;
+      document.getElementById('pairs-story-text').textContent = storyObj.story;
+      document.getElementById('pairs-score').textContent = `Paires : 0 / ${storyObj.pairs.length}`;
+      document.getElementById('btn-next-pairs-story').style.display = 'none';
+      const pFb = document.getElementById('pairs-feedback');
+      if (pFb) {
+        pFb.className = 'feedback-box';
+        pFb.style.display = 'none';
+      }
       selectedQuestionCard = null;
       selectedAnswerCard = null;
 
@@ -1852,9 +3033,8 @@
       qCol.innerHTML = '';
       aCol.innerHTML = '';
 
-      // Shuffle questions and answers independently
-      const shuffledQ = [...GAME_ITEMS];
-      const shuffledA = [...GAME_ITEMS];
+      const shuffledQ = [...storyObj.pairs];
+      const shuffledA = [...storyObj.pairs];
       shuffleArray(shuffledQ);
       shuffleArray(shuffledA);
 
@@ -1862,10 +3042,7 @@
         const card = document.createElement('div');
         card.className = 'pair-card';
         card.dataset.id = item.id;
-        card.innerHTML = `
-          <span>${formatQuestionWithKeywords(item.question)}</span>
-          
-        `;
+        card.innerHTML = `<span>${formatQuestionWithKeywords(item.question)}</span>`;
         card.onclick = () => selectPairQuestion(card);
         qCol.appendChild(card);
       });
@@ -1874,10 +3051,7 @@
         const card = document.createElement('div');
         card.className = 'pair-card';
         card.dataset.id = item.id;
-        card.innerHTML = `
-          <span>${item.answer}</span>
-          
-        `;
+        card.innerHTML = `<span>${item.answer}</span>`;
         card.onclick = () => selectPairAnswer(card);
         aCol.appendChild(card);
       });
@@ -1901,28 +3075,31 @@
 
     function checkPairMatch() {
       if (selectedQuestionCard && selectedAnswerCard) {
+        const storyObj = PAIRS_STORIES[currentPairsStoryIdx];
         const qId = selectedQuestionCard.dataset.id;
         const aId = selectedAnswerCard.dataset.id;
 
         if (qId === aId) {
-          // Matched!
           selectedQuestionCard.classList.remove('selected');
           selectedAnswerCard.classList.remove('selected');
           selectedQuestionCard.classList.add('matched');
           selectedAnswerCard.classList.add('matched');
           pairsMatchedCount++;
-          document.getElementById('pairs-score').textContent = `Paires trouvées : ${pairsMatchedCount} / ${GAME_ITEMS.length}`;
-          const bravo = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
+          document.getElementById('pairs-score').textContent = `Paires : ${pairsMatchedCount} / ${storyObj.pairs.length}`;
 
-          if (pairsMatchedCount === GAME_ITEMS.length) {
+          if (pairsMatchedCount === storyObj.pairs.length) {
             launchConfetti();
-            setTimeout(() => {
-            }, 600);
+            const pFb = document.getElementById('pairs-feedback');
+            if (pFb) {
+              pFb.textContent = "🌟 Bravo Philippe ! Tu as relié toutes les questions de cette petite histoire !";
+              pFb.className = 'feedback-box correct';
+              pFb.style.display = 'block';
+            }
+            document.getElementById('btn-next-pairs-story').style.display = 'inline-flex';
           }
           selectedQuestionCard = null;
           selectedAnswerCard = null;
         } else {
-          // Wrong pair
           selectedQuestionCard.classList.add('wrong');
           selectedAnswerCard.classList.add('wrong');
           
@@ -1945,6 +3122,8 @@
        ===================================================================== */
     function switchTab(tabName) {
       document.getElementById('tab-quiz').style.display = tabName === 'quiz' ? 'block' : 'none';
+      document.getElementById('tab-vocab').style.display = tabName === 'vocab' ? 'block' : 'none';
+      document.getElementById('tab-imparfait').style.display = tabName === 'imparfait' ? 'block' : 'none';
       document.getElementById('tab-detective').style.display = tabName === 'detective' ? 'block' : 'none';
       document.getElementById('tab-dessus').style.display = tabName === 'dessus' ? 'block' : 'none';
       document.getElementById('tab-pairs').style.display = tabName === 'pairs' ? 'block' : 'none';
@@ -1952,13 +3131,19 @@
       document.getElementById('tab-cheat').style.display = tabName === 'cheat' ? 'block' : 'none';
 
       document.getElementById('tab-quiz-btn').classList.toggle('active', tabName === 'quiz');
+      document.getElementById('tab-vocab-btn').classList.toggle('active', tabName === 'vocab');
+      document.getElementById('tab-imparfait-btn').classList.toggle('active', tabName === 'imparfait');
       document.getElementById('tab-detective-btn').classList.toggle('active', tabName === 'detective');
       document.getElementById('tab-dessus-btn').classList.toggle('active', tabName === 'dessus');
       document.getElementById('tab-pairs-btn').classList.toggle('active', tabName === 'pairs');
       document.getElementById('tab-science-btn').classList.toggle('active', tabName === 'science');
       document.getElementById('tab-cheat-btn').classList.toggle('active', tabName === 'cheat');
 
-      if (tabName === 'pairs') {
+      if (tabName === 'vocab') {
+        initVocabMode();
+      } else if (tabName === 'imparfait') {
+        initImparfaitSection();
+      } else if (tabName === 'pairs') {
         initPairsMode();
       } else if (tabName === 'detective') {
         initDetectiveMode();
@@ -3546,6 +4731,872 @@
         document.getElementById('sci-seasons-victory').style.display = 'block';
         launchConfetti();
       }
+    }
+
+    /* =====================================================================
+       11. L'IMPARFAIT DE L'INDICATIF — LES 17 VERBES À RELIER & EN CONTEXTE
+       Verbes : aimer, finir, avoir, aller, faire, être, pouvoir, vouloir,
+                devoir, savoir, dire, venir, voir, connaître, prendre, mettre, falloir
+       ===================================================================== */
+    const IMPARFAIT_ENDINGS = [
+      { key: "je", pronoun: "Je", pronounElided: "J'", ending: "ais" },
+      { key: "tu", pronoun: "Tu", pronounElided: "Tu", ending: "ais" },
+      { key: "il", pronoun: "Il / Elle / On", pronounElided: "Il / Elle / On", ending: "ait" },
+      { key: "nous", pronoun: "Nous", pronounElided: "Nous", ending: "ions" },
+      { key: "vous", pronoun: "Vous", pronounElided: "Vous", ending: "iez" },
+      { key: "ils", pronoun: "Ils / Elles", pronounElided: "Ils / Elles", ending: "aient" }
+    ];
+
+    const IMPARFAIT_VERBS = [
+      {
+        infinitive: "aimer",
+        stem: "aim",
+        elideJe: true,
+        tip: "💡 Astuce : Radical « aim- » (devant une voyelle, « Je » devient « J' » : j'aimais).",
+        context: "📖 En contexte : Quand j'étais petit, <strong>j'aimais</strong> écouter des histoires avant de dormir.",
+        quizBefore: "Tous les étés au chalet, nous",
+        quizAfter: "observer les étoiles autour du feu.",
+        quizSubjectKey: "nous",
+        quizSubjectLabel: "nous"
+      },
+      {
+        infinitive: "finir",
+        stem: "finiss",
+        elideJe: false,
+        tip: "💡 Astuce : Verbe en -ir (comme nous finissons) ➔ on entend et on écrit « -iss- » : finissais, finissions !",
+        context: "📖 En contexte : Chaque après-midi, Philippe <strong>finissait</strong> ses devoirs avant d'aller jouer dehors.",
+        quizBefore: "Après l'école, les élèves",
+        quizAfter: "toujours leur bricolage avec soin.",
+        quizSubjectKey: "ils",
+        quizSubjectLabel: "les élèves (ils)"
+      },
+      {
+        infinitive: "avoir",
+        stem: "av",
+        elideJe: true,
+        tip: "💡 Astuce : Radical court « av- » + terminaisons de l'imparfait (j'avais, nous avions).",
+        context: "📖 En contexte : Hier midi, <strong>tu avais</strong> très faim en rentrant de la patinoire.",
+        quizBefore: "En hiver, j'",
+        quizAfter: "toujours une paire de mitaines chaudes dans mon sac.",
+        quizSubjectKey: "je",
+        quizSubjectLabel: "j'"
+      },
+      {
+        infinitive: "aller",
+        stem: "all",
+        elideJe: true,
+        tip: "💡 Astuce : Très régulier à l'imparfait ! Radical « all- » avec deux « ll » (j'allais, nous allions).",
+        context: "📖 En contexte : Tous les samedis matins, <strong>nous allions</strong> à la bibliothèque du quartier.",
+        quizBefore: "Chaque dimanche matin, vous",
+        quizAfter: "au marché avec grand-maman.",
+        quizSubjectKey: "vous",
+        quizSubjectLabel: "vous"
+      },
+      {
+        infinitive: "faire",
+        stem: "fais",
+        elideJe: false,
+        tip: "💡 Astuce piège d'orthographe : On entend le son « e », mais on écrit toujours « fais- » (ai) !",
+        context: "📖 En contexte : Après la tempête, Philippe et papa <strong>faisaient</strong> un grand bonhomme de neige.",
+        quizBefore: "Pendant la récréation, nous",
+        quizAfter: "une grande cabane dans la neige.",
+        quizSubjectKey: "nous",
+        quizSubjectLabel: "nous"
+      },
+      {
+        infinitive: "être",
+        stem: "ét",
+        elideJe: true,
+        tip: "💡 Astuce : Radical « ét- » avec un accent aigu « é » partout (j'étais, nous étions, ils étaient).",
+        context: "📖 En contexte : L'an dernier, <strong>vous étiez</strong> dans la même équipe de soccer.",
+        quizBefore: "Après sa longue course au parc, le petit chien",
+        quizAfter: "tout joyeux !",
+        quizSubjectKey: "il",
+        quizSubjectLabel: "le petit chien (il)"
+      },
+      {
+        infinitive: "pouvoir",
+        stem: "pouv",
+        elideJe: false,
+        tip: "💡 Astuce : Radical « pouv- » (comme nous pouvons) + -ais, -ais, -ait, -ions, -iez, -aient.",
+        context: "📖 En contexte : Grâce à sa lampe de poche, Philippe <strong>pouvait</strong> bien voir dans la tente.",
+        quizBefore: "Depuis le sommet de la colline, tu",
+        quizAfter: "voir tout le village.",
+        quizSubjectKey: "tu",
+        quizSubjectLabel: "tu"
+      },
+      {
+        infinitive: "vouloir",
+        stem: "voul",
+        elideJe: false,
+        tip: "💡 Astuce : Radical « voul- » (comme nous voulons) + les terminaisons de l'imparfait.",
+        context: "📖 En contexte : Les deux amis <strong>voulaient</strong> construire un château de sable géant.",
+        quizBefore: "Pour l'anniversaire de maman, je",
+        quizAfter: "préparer un beau dessin surprise.",
+        quizSubjectKey: "je",
+        quizSubjectLabel: "je"
+      },
+      {
+        infinitive: "devoir",
+        stem: "dev",
+        elideJe: false,
+        tip: "💡 Astuce : Radical « dev- » (comme nous devons) : je devais, nous devions, ils devaient.",
+        context: "📖 En contexte : Avant de traverser la rue, <strong>nous devions</strong> regarder à gauche et à droite.",
+        quizBefore: "Avant de sortir sous la pluie, vous",
+        quizAfter: "enfiler vos bottes imperméables.",
+        quizSubjectKey: "vous",
+        quizSubjectLabel: "vous"
+      },
+      {
+        infinitive: "savoir",
+        stem: "sav",
+        elideJe: false,
+        tip: "💡 Astuce : Radical « sav- » (comme nous savons) : je savais, il savait, ils savaient.",
+        context: "📖 En contexte : À six ans, Philippe <strong>savait</strong> déjà très bien rouler à vélo sans petites roues.",
+        quizBefore: "Dès le début de l'énigme, elles",
+        quizAfter: "où se cachait le trésor !",
+        quizSubjectKey: "ils",
+        quizSubjectLabel: "elles"
+      },
+      {
+        infinitive: "dire",
+        stem: "dis",
+        elideJe: false,
+        tip: "💡 Astuce : Radical « dis- » avec un seul « s » (prononcé « z » : je disais, nous disions).",
+        context: "📖 En contexte : Le capitaine <strong>disait</strong> toujours bonjour aux marins sur le quai.",
+        quizBefore: "Chaque matin en arrivant en classe, tu",
+        quizAfter: "bonjour à tes amis.",
+        quizSubjectKey: "tu",
+        quizSubjectLabel: "tu"
+      },
+      {
+        infinitive: "venir",
+        stem: "ven",
+        elideJe: false,
+        tip: "💡 Astuce : Radical « ven- » avec un seul « n » (je venais, nous venions, ils venaient).",
+        context: "📖 En contexte : En hiver, les petits oiseaux <strong>venaient</strong> picorer des graines sur le balcon.",
+        quizBefore: "Tous les mercredis, mon cousin",
+        quizAfter: "jouer aux cartes chez nous.",
+        quizSubjectKey: "il",
+        quizSubjectLabel: "mon cousin (il)"
+      },
+      {
+        infinitive: "voir",
+        stem: "voy",
+        elideJe: false,
+        tip: "💡 Astuce importante : Radical « voy- ». Avec nous et vous, on garde le « y » ET le « i » : nous voyions, vous voyiez !",
+        context: "📖 En contexte : La nuit au camping, <strong>nous voyions</strong> la Lune briller au-dessus du lac.",
+        quizBefore: "Avec nos jumelles, nous",
+        quizAfter: "un grand bateau au loin sur le fleuve.",
+        quizSubjectKey: "nous",
+        quizSubjectLabel: "nous"
+      },
+      {
+        infinitive: "connaître",
+        stem: "connaiss",
+        elideJe: false,
+        tip: "💡 Astuce : Radical « connaiss- » avec deux « ss » partout (je connaissais, nous connaissions).",
+        context: "📖 En contexte : Grand-papa <strong>connaissait</strong> le nom de tous les arbres de la forêt.",
+        quizBefore: "Le guide du parc",
+        quizAfter: "tous les sentiers secrets de la montagne.",
+        quizSubjectKey: "il",
+        quizSubjectLabel: "Le guide (il)"
+      },
+      {
+        infinitive: "prendre",
+        stem: "pren",
+        elideJe: false,
+        tip: "💡 Astuce piège : Radical « pren- » avec UN SEUL « n » à toutes les personnes (je prenais, ils prenaient) !",
+        context: "📖 En contexte : Le matin, les élèves <strong>prenaient</strong> l'autobus jaune au coin de la rue.",
+        quizBefore: "Après le ski, les enfants",
+        quizAfter: "un bon chocolat chaud ensemble.",
+        quizSubjectKey: "ils",
+        quizSubjectLabel: "les enfants (ils)"
+      },
+      {
+        infinitive: "mettre",
+        stem: "mett",
+        elideJe: false,
+        tip: "💡 Astuce : Radical « mett- » avec DEUX « tt » partout (je mettais, nous mettions, ils mettaient).",
+        context: "📖 En contexte : Avant d'aller patiner, <strong>je mettais</strong> toujours mon casque protecteur.",
+        quizBefore: "Quand le vent soufflait fort, tu",
+        quizAfter: "ton foulard doux autour du cou.",
+        quizSubjectKey: "tu",
+        quizSubjectLabel: "tu"
+      },
+      {
+        infinitive: "falloir",
+        stem: "fall",
+        elideJe: false,
+        impersonal: true,
+        tip: "⚠️ Verbe impersonnel spécial : « falloir » se conjugue UNIQUEMENT avec « Il » ➔ il fallait ! (Jamais je, tu, nous, vous, ils !)",
+        context: "📖 En contexte : Hier matin, <strong>il fallait</strong> porter un parapluie car la pluie tombait fort.",
+        quizBefore: "Pour réussir la recette de crêpes, il",
+        quizAfter: "mélanger la farine et le lait doucement.",
+        quizSubjectKey: "il",
+        quizSubjectLabel: "il (impersonnel)"
+      }
+    ];
+
+    let impInitialized = false;
+    let currentImpVerbIdx = 0;
+    let masteredImpVerbs = new Set();
+    let selectedImpSubjCard = null;
+    let selectedImpVerbCard = null;
+    let impMatchedCount = 0;
+
+    function initImparfaitSection() {
+      if (!impInitialized) {
+        impInitialized = true;
+        renderImparfaitVerbPills();
+        loadImparfaitVerb(0);
+        restartImparfaitQuiz();
+        renderImparfaitStudyTable();
+      }
+    }
+
+    function switchImparfaitSubTab(sub) {
+      ['link', 'quiz', 'table'].forEach(key => {
+        document.getElementById('imp-sub-' + key).style.display = (key === sub) ? 'block' : 'none';
+        document.getElementById('imp-btn-' + key).classList.toggle('active', key === sub);
+      });
+    }
+
+    function renderImparfaitVerbPills() {
+      const container = document.getElementById('imp-verb-pills-container');
+      container.innerHTML = '';
+      IMPARFAIT_VERBS.forEach((v, idx) => {
+        const btn = document.createElement('button');
+        const isDone = masteredImpVerbs.has(idx);
+        const isActive = (idx === currentImpVerbIdx);
+        btn.className = 'imp-verb-pill' + (isDone ? ' done' : '') + (isActive ? ' active' : '');
+        btn.textContent = `${idx + 1}. ${v.infinitive}${isDone ? ' ✅' : ''}`;
+        btn.onclick = () => loadImparfaitVerb(idx);
+        container.appendChild(btn);
+      });
+
+      const pct = Math.max(6, (masteredImpVerbs.size / IMPARFAIT_VERBS.length) * 100);
+      document.getElementById('imp-link-progress').style.width = pct + '%';
+      document.getElementById('imp-mastered-badge').textContent = `⭐ Verbes réussis : ${masteredImpVerbs.size} / ${IMPARFAIT_VERBS.length}`;
+    }
+
+    function resetCurrentImparfaitVerb() {
+      loadImparfaitVerb(currentImpVerbIdx);
+    }
+
+    function nextImparfaitVerb() {
+      const nextIdx = (currentImpVerbIdx + 1) % IMPARFAIT_VERBS.length;
+      loadImparfaitVerb(nextIdx);
+    }
+
+    function loadImparfaitVerb(idx) {
+      currentImpVerbIdx = idx;
+      impMatchedCount = 0;
+      selectedImpSubjCard = null;
+      selectedImpVerbCard = null;
+
+      const v = IMPARFAIT_VERBS[idx];
+      renderImparfaitVerbPills();
+
+      document.getElementById('imp-verb-title').textContent = `Verbe ${idx + 1} / ${IMPARFAIT_VERBS.length} : ${v.infinitive.toUpperCase()}`;
+      document.getElementById('imp-verb-tip').textContent = v.tip;
+      document.getElementById('imp-verb-context').innerHTML = v.context;
+
+      const fb = document.getElementById('imp-link-feedback');
+      fb.className = 'feedback-box';
+      fb.style.display = 'none';
+      document.getElementById('btn-next-imp-verb').style.display = 'none';
+
+      const sCol = document.getElementById('imp-subjects-col');
+      const vCol = document.getElementById('imp-verbs-col');
+      sCol.innerHTML = '';
+      vCol.innerHTML = '';
+
+      if (v.impersonal) {
+        // Special impersonal board for FALLOIR (only Il -> fallait, plus 3 classic trap forms!)
+        document.getElementById('imp-pairs-counter').textContent = 'Lien : 0 / 1';
+        document.getElementById('imp-board-instruction').textContent =
+          '⚠️ Attention aux pièges ! « falloir » ne se conjugue qu\'avec « Il ». Relie « Il » à la seule vraie forme :';
+
+        const subjCard = document.createElement('div');
+        subjCard.className = 'pair-card';
+        subjCard.dataset.conj = 'fallait';
+        subjCard.dataset.pronoun = 'Il';
+        subjCard.dataset.stem = 'fall';
+        subjCard.dataset.ending = 'ait';
+        subjCard.innerHTML = `<span><strong>Il</strong> <em style="font-size:0.85em; color:#64748B;">(seul sujet possible !)</em></span>`;
+        subjCard.onclick = () => selectImpSubj(subjCard);
+        sCol.appendChild(subjCard);
+
+        const rightForms = [
+          { conj: 'fallait', isTrap: false },
+          { conj: 'fallais', isTrap: true },
+          { conj: 'fallions', isTrap: true },
+          { conj: 'fallaient', isTrap: true }
+        ];
+        shuffleArray(rightForms);
+
+        rightForms.forEach(rf => {
+          const vCard = document.createElement('div');
+          vCard.className = 'pair-card';
+          vCard.dataset.conj = rf.conj;
+          vCard.dataset.trap = rf.isTrap ? '1' : '0';
+          vCard.innerHTML = `<span>${rf.conj}</span>`;
+          vCard.onclick = () => selectImpVerb(vCard);
+          vCol.appendChild(vCard);
+        });
+      } else {
+        // Standard 6-pronoun linking board
+        document.getElementById('imp-pairs-counter').textContent = 'Liens : 0 / 6';
+        document.getElementById('imp-board-instruction').textContent =
+          'Clique sur un sujet à gauche, puis sur la bonne conjugaison à droite !';
+
+        const subjItems = IMPARFAIT_ENDINGS.map(e => ({
+          pronoun: v.elideJe ? e.pronounElided : e.pronoun,
+          conj: v.stem + e.ending,
+          stem: v.stem,
+          ending: e.ending
+        }));
+
+        const verbItems = subjItems.map(s => ({
+          conj: s.conj,
+          stem: s.stem,
+          ending: s.ending
+        }));
+        shuffleArray(verbItems);
+
+        subjItems.forEach(s => {
+          const card = document.createElement('div');
+          card.className = 'pair-card';
+          card.dataset.conj = s.conj;
+          card.dataset.pronoun = s.pronoun;
+          card.dataset.stem = s.stem;
+          card.dataset.ending = s.ending;
+          card.innerHTML = `<span><strong>${s.pronoun}</strong></span>`;
+          card.onclick = () => selectImpSubj(card);
+          sCol.appendChild(card);
+        });
+
+        verbItems.forEach(vi => {
+          const card = document.createElement('div');
+          card.className = 'pair-card';
+          card.dataset.conj = vi.conj;
+          card.dataset.stem = vi.stem;
+          card.dataset.ending = vi.ending;
+          card.innerHTML = `<span>${vi.conj}</span>`;
+          card.onclick = () => selectImpVerb(card);
+          vCol.appendChild(card);
+        });
+      }
+    }
+
+    function selectImpSubj(card) {
+      if (card.classList.contains('matched')) return;
+      if (selectedImpSubjCard) selectedImpSubjCard.classList.remove('selected');
+      selectedImpSubjCard = card;
+      card.classList.add('selected');
+      checkImparfaitMatch();
+    }
+
+    function selectImpVerb(card) {
+      if (card.classList.contains('matched') || card.classList.contains('imp-trap-eliminated')) return;
+      if (selectedImpVerbCard) selectedImpVerbCard.classList.remove('selected');
+      selectedImpVerbCard = card;
+      card.classList.add('selected');
+      checkImparfaitMatch();
+    }
+
+    function formatFullConjugatedPair(pronoun, stem, ending) {
+      const sep = pronoun.endsWith("'") ? '' : ' ';
+      return `<strong>${pronoun}</strong>${sep}${stem}<span class="imp-ending-hl">${ending}</span> ✅`;
+    }
+
+    function checkImparfaitMatch() {
+      if (!selectedImpSubjCard || !selectedImpVerbCard) return;
+
+      const v = IMPARFAIT_VERBS[currentImpVerbIdx];
+      const expectedConj = selectedImpSubjCard.dataset.conj;
+      const chosenConj = selectedImpVerbCard.dataset.conj;
+      const fb = document.getElementById('imp-link-feedback');
+
+      if (expectedConj === chosenConj) {
+        const sCard = selectedImpSubjCard;
+        const vCard = selectedImpVerbCard;
+        sCard.classList.remove('selected');
+        vCard.classList.remove('selected');
+        sCard.classList.add('matched');
+        vCard.classList.add('matched');
+
+        const pronoun = sCard.dataset.pronoun;
+        const stem = sCard.dataset.stem;
+        const ending = sCard.dataset.ending;
+        sCard.innerHTML = `<span>${formatFullConjugatedPair(pronoun, stem, ending)}</span>`;
+        vCard.innerHTML = `<span>${stem}<span class="imp-ending-hl">${ending}</span> ✅</span>`;
+
+        selectedImpSubjCard = null;
+        selectedImpVerbCard = null;
+        impMatchedCount++;
+
+        const totalRequired = v.impersonal ? 1 : 6;
+        document.getElementById('imp-pairs-counter').textContent =
+          (v.impersonal ? `Lien : ${impMatchedCount} / 1` : `Liens : ${impMatchedCount} / 6`);
+
+        if (v.impersonal) {
+          // Cross out the 3 trap cards on falloir!
+          document.querySelectorAll('#imp-verbs-col .pair-card').forEach(el => {
+            if (el.dataset.trap === '1') {
+              el.classList.add('imp-trap-eliminated');
+              el.innerHTML = `<span>${el.dataset.conj} (piège évité 🚫)</span>`;
+            }
+          });
+        }
+
+        if (impMatchedCount === totalRequired) {
+          masteredImpVerbs.add(currentImpVerbIdx);
+          renderImparfaitVerbPills();
+          launchConfetti();
+
+          const msg = v.impersonal
+            ? "🌟 Bravo Philippe ! Tu n'es pas tombé dans le piège : « falloir » ne se conjugue qu'avec « Il » ➔ il fallait !"
+            : `🌟 Bravo Philippe ! Tu as parfaitement conjugué tout le verbe « ${v.infinitive} » à l'imparfait !`;
+          fb.textContent = msg;
+          fb.className = 'feedback-box correct';
+          fb.style.display = 'block';
+          document.getElementById('btn-next-imp-verb').style.display = 'inline-flex';
+        }
+      } else {
+        const sCard = selectedImpSubjCard;
+        const vCard = selectedImpVerbCard;
+        sCard.classList.add('wrong');
+        vCard.classList.add('wrong');
+
+        const hintMsg = v.impersonal
+          ? "Attention au piège ! Avec « Il », la terminaison de l'imparfait est toujours « -ait » ! 🔍"
+          : `Regarde bien la terminaison pour « ${sCard.dataset.pronoun} » : elle finit par « -${sCard.dataset.ending} » ! 🔍`;
+        fb.textContent = hintMsg;
+        fb.className = 'feedback-box wrong';
+        fb.style.display = 'block';
+
+        selectedImpSubjCard = null;
+        selectedImpVerbCard = null;
+        setTimeout(() => {
+          sCard.classList.remove('selected', 'wrong');
+          vCard.classList.remove('selected', 'wrong');
+        }, 700);
+      }
+    }
+
+    /* --- 11.2 DÉFI EN CONTEXTE (17 PHRASES MÉLANGÉES SUR LES 17 VERBES) --- */
+    let impQuizOrder = [];
+    let impQuizIdx = 0;
+    let impQuizScore = 0;
+    let impQuizAnswered = false;
+
+    function restartImparfaitQuiz() {
+      impQuizOrder = [...IMPARFAIT_VERBS];
+      shuffleArray(impQuizOrder);
+      impQuizIdx = 0;
+      impQuizScore = 0;
+      document.getElementById('imp-quiz-play-area').style.display = 'block';
+      document.getElementById('imp-quiz-victory').style.display = 'none';
+      loadImparfaitQuizQuestion(0);
+    }
+
+    function loadImparfaitQuizQuestion(idx) {
+      impQuizAnswered = false;
+      impQuizIdx = idx;
+      const v = impQuizOrder[idx];
+
+      const pct = ((idx + 1) / impQuizOrder.length) * 100;
+      document.getElementById('imp-quiz-progress').style.width = pct + '%';
+      document.getElementById('imp-quiz-counter').textContent = `Phrase ${idx + 1} / ${impQuizOrder.length}`;
+      document.getElementById('imp-quiz-stars').textContent = `⭐ ${impQuizScore} / ${impQuizOrder.length}`;
+      document.getElementById('imp-quiz-verb-badge').textContent = `Verbe à l'imparfait : ${v.infinitive.toUpperCase()}`;
+
+      const spaceBefore = v.quizBefore.endsWith("'") ? '' : ' ';
+      document.getElementById('imp-quiz-sentence').innerHTML =
+        `${v.quizBefore}${spaceBefore}<span id="imp-active-gap" class="gap-slot">(${v.infinitive}) ______</span> ${v.quizAfter}`;
+
+      const fb = document.getElementById('imp-quiz-feedback');
+      fb.className = 'feedback-box';
+      fb.style.display = 'none';
+      document.getElementById('btn-next-imp-quiz').style.display = 'none';
+
+      const targetEndingObj = IMPARFAIT_ENDINGS.find(e => e.key === v.quizSubjectKey);
+      const correctForm = v.stem + targetEndingObj.ending;
+
+      // Build 3 unique distractors with other endings (or spelling traps for falloir/voir/prendre/faire)
+      const distractorPool = v.impersonal
+        ? ['fallais', 'fallions', 'fallaient']
+        : ['ais', 'ait', 'ions', 'iez', 'aient']
+            .filter(end => end !== targetEndingObj.ending)
+            .map(end => v.stem + end);
+
+      const uniqueDistractors = [];
+      distractorPool.forEach(d => {
+        if (d !== correctForm && !uniqueDistractors.includes(d) && uniqueDistractors.length < 3) {
+          uniqueDistractors.push(d);
+        }
+      });
+
+      const choices = [correctForm, ...uniqueDistractors];
+      shuffleArray(choices);
+
+      const container = document.getElementById('imp-quiz-choices');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      choices.forEach((choiceText, i) => {
+        const card = document.createElement('div');
+        card.className = 'answer-card';
+        card.innerHTML = `
+          <div class="answer-letter">${letters[i]}</div>
+          <div class="answer-content" style="font-size: calc(21px * var(--font-scale)); font-weight: 700;">${choiceText}</div>
+        `;
+        card.onclick = () => handleImparfaitQuizClick(card, choiceText, correctForm, v, targetEndingObj.ending);
+        container.appendChild(card);
+      });
+    }
+
+    function handleImparfaitQuizClick(card, selected, correctForm, v, ending) {
+      if (impQuizAnswered || card.classList.contains('disabled')) return;
+      const fb = document.getElementById('imp-quiz-feedback');
+      const gap = document.getElementById('imp-active-gap');
+
+      if (selected === correctForm) {
+        impQuizAnswered = true;
+        impQuizScore++;
+        document.getElementById('imp-quiz-stars').textContent = `⭐ ${impQuizScore} / ${impQuizOrder.length}`;
+        card.classList.add('correct');
+
+        if (gap) {
+          gap.innerHTML = `${v.stem}<span class="imp-ending-hl">${ending}</span>`;
+          gap.className = 'gap-slot filled-audessus';
+        }
+
+        const compliment = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
+        fb.innerHTML = `<div>${compliment}</div><div style="margin-top:6px; font-weight:600; font-size: calc(16px * var(--font-scale));">Avec le sujet « <strong>${v.quizSubjectLabel}</strong> », le verbe <em>${v.infinitive}</em> s'écrit « <strong>${correctForm}</strong> » !</div>`;
+        fb.className = 'feedback-box correct';
+        fb.style.display = 'block';
+
+        launchConfetti();
+        document.getElementById('btn-next-imp-quiz').style.display = 'inline-flex';
+      } else {
+        card.classList.add('wrong');
+        card.classList.add('disabled');
+        fb.innerHTML = `<div>Presque ! Regarde bien le sujet « <strong>${v.quizSubjectLabel}</strong> » : la terminaison doit être « <strong>-${ending}</strong> » ! 🔍</div>`;
+        fb.className = 'feedback-box wrong';
+        fb.style.display = 'block';
+      }
+    }
+
+    function nextImparfaitQuiz() {
+      impQuizIdx++;
+      if (impQuizIdx < impQuizOrder.length) {
+        loadImparfaitQuizQuestion(impQuizIdx);
+      } else {
+        document.getElementById('imp-quiz-play-area').style.display = 'none';
+        document.getElementById('imp-quiz-victory').style.display = 'block';
+        document.getElementById('imp-quiz-victory-badge').textContent = `⭐⭐⭐⭐⭐ ${impQuizScore} / ${impQuizOrder.length} !`;
+        launchConfetti();
+      }
+    }
+
+    /* --- 11.3 TABLEAU VISUEL D'ÉTUDE DES 17 VERBES --- */
+    function renderImparfaitStudyTable() {
+      const container = document.getElementById('imp-study-cards-container');
+      container.innerHTML = '';
+
+      IMPARFAIT_VERBS.forEach((v, idx) => {
+        const card = document.createElement('div');
+        card.className = 'imp-study-card';
+        let linesHtml = '';
+
+        if (v.impersonal) {
+          linesHtml = `
+            <li style="margin: 6px 0; font-size: calc(17px * var(--font-scale));">
+              👉 <strong>Il</strong> ${v.stem}<span class="imp-ending-hl">ait</span>
+              <span style="color:#64748B; font-size:0.88em;">(verbe impersonnel — unique forme !)</span>
+            </li>
+          `;
+        } else {
+          IMPARFAIT_ENDINGS.forEach(e => {
+            const p = v.elideJe ? e.pronounElided : e.pronoun;
+            const sep = p.endsWith("'") ? '' : ' ';
+            linesHtml += `
+              <li style="margin: 4px 0; font-size: calc(16px * var(--font-scale));">
+                <strong>${p}</strong>${sep}${v.stem}<span class="imp-ending-hl">${e.ending}</span>
+              </li>
+            `;
+          });
+        }
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="color:#312E81; font-size:calc(20px * var(--font-scale)); font-weight:800;">${idx + 1}. ${v.infinitive}</h3>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-speak" onclick="speakImparfaitVerbByIndex(${idx}, this)" style="padding:4px 10px; font-size:13px;">🔊</button>
+              <button class="btn-tool" onclick="switchImparfaitSubTab('link'); loadImparfaitVerb(${idx});" style="padding:4px 10px; font-size:13px;">🔗 S'entraîner</button>
+            </div>
+          </div>
+          <div style="font-size:calc(14px * var(--font-scale)); color:#4338CA; font-weight:600; margin-bottom:8px;">${v.tip}</div>
+          <ul style="list-style:none; background:#F8FAFF; border-radius:12px; padding:10px 14px; border:1.5px solid #E0E7FF;">
+            ${linesHtml}
+          </ul>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       12. GOOGLE FEMALE FRENCH VOICE ENGINE (Local MP3 + Live Fallback)
+       ===================================================================== */
+    let currentTtsAudio = null;
+    let activeTtsBtn = null;
+    let isAutoTtsEnabled = false;
+    let ttsPlaybackRate = 1.0; // 1.0 = exact Google native cadence; 0.90 = gentle slower cadence
+    let ttsStreamQueue = [];
+
+    function cleanSpeechText(raw) {
+      if (!raw) return '';
+      let s = String(raw);
+      // Remove HTML tags
+      s = s.replace(/<[^>]+>/g, ' ');
+      // Replace gap blanks / underscores with natural pause
+      s = s.replace(/_+/g, ' ... ');
+      // Remove emojis & variation selectors so TTS never reads emoji names
+      s = s.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]+/gu, '');
+      // Remove leading helper prefixes like "En contexte :" if present
+      s = s.replace(/^\s*En contexte\s*:\s*/i, '');
+      // Normalize whitespace
+      s = s.replace(/\s+/g, ' ').trim();
+      return s;
+    }
+
+    function hashSpeechKey(raw) {
+      const clean = cleanSpeechText(raw);
+      let h = 2166136261;
+      for (let i = 0; i < clean.length; i++) {
+        h ^= clean.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function toggleAutoTts() {
+      isAutoTtsEnabled = !isAutoTtsEnabled;
+      const btn = document.getElementById('btn-auto-tts');
+      if (btn) {
+        btn.textContent = isAutoTtsEnabled ? '🔊 Lecture auto : ON' : '🔊 Lecture auto : OFF';
+        btn.classList.toggle('active', isAutoTtsEnabled);
+      }
+    }
+
+    function toggleTtsCadence() {
+      ttsPlaybackRate = (ttsPlaybackRate === 1.0) ? 0.90 : 1.0;
+      const btn = document.getElementById('btn-tts-cadence');
+      if (btn) {
+        btn.textContent = (ttsPlaybackRate === 1.0)
+          ? '🚶 Cadence : Normale (1.0x)'
+          : '🐢 Cadence : Douce (0.9x)';
+        btn.classList.toggle('active', ttsPlaybackRate !== 1.0);
+      }
+      if (currentTtsAudio) {
+        currentTtsAudio.playbackRate = ttsPlaybackRate;
+      }
+    }
+
+    function setSpeakingUiState(isPlaying, btn) {
+      if (activeTtsBtn && activeTtsBtn.classList) {
+        activeTtsBtn.classList.remove('speaking');
+      }
+      activeTtsBtn = isPlaying ? btn : null;
+      if (activeTtsBtn && activeTtsBtn.classList) {
+        activeTtsBtn.classList.add('speaking');
+      }
+      const stopBtn = document.getElementById('btn-tts-stop');
+      if (stopBtn) {
+        stopBtn.style.display = isPlaying ? 'inline-flex' : 'none';
+      }
+    }
+
+    function stopSpeaking() {
+      ttsStreamQueue = [];
+      if (currentTtsAudio) {
+        try {
+          currentTtsAudio.pause();
+          currentTtsAudio.currentTime = 0;
+        } catch (e) {}
+        currentTtsAudio = null;
+      }
+      if (typeof window !== 'undefined' && window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      setSpeakingUiState(false, null);
+    }
+
+    function applyAudioCadence(audioEl) {
+      audioEl.playbackRate = ttsPlaybackRate;
+      if ('preservesPitch' in audioEl) audioEl.preservesPitch = true;
+      if ('mozPreservesPitch' in audioEl) audioEl.mozPreservesPitch = true;
+      if ('webkitPreservesPitch' in audioEl) audioEl.webkitPreservesPitch = true;
+    }
+
+    function splitIntoTtsChunks(text, maxLen = 180) {
+      const sentences = text.match(/[^.!?]+[.!?]*/g) || [text];
+      const chunks = [];
+      let current = '';
+      sentences.forEach(sent => {
+        const trimmed = sent.trim();
+        if (!trimmed) return;
+        if ((current + ' ' + trimmed).trim().length <= maxLen) {
+          current = (current + ' ' + trimmed).trim();
+        } else {
+          if (current) chunks.push(current);
+          if (trimmed.length <= maxLen) {
+            current = trimmed;
+          } else {
+            const words = trimmed.split(' ');
+            let sub = '';
+            words.forEach(w => {
+              if ((sub + ' ' + w).trim().length <= maxLen) {
+                sub = (sub + ' ' + w).trim();
+              } else {
+                if (sub) chunks.push(sub);
+                sub = w;
+              }
+            });
+            current = sub;
+          }
+        }
+      });
+      if (current) chunks.push(current);
+      return chunks;
+    }
+
+    function fallbackWebSpeech(cleanText, btn) {
+      if (typeof window === 'undefined' || !window.speechSynthesis) {
+        setSpeakingUiState(false, null);
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = 'fr-FR';
+      utter.rate = ttsPlaybackRate === 1.0 ? 0.96 : 0.86;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const googleFr = voices.find(v => /google/i.test(v.name) && /^fr/i.test(v.lang))
+        || voices.find(v => /(am[eé]lie|marie|hortense|julie|audrey|denise)/i.test(v.name) && /^fr/i.test(v.lang))
+        || voices.find(v => /^fr/i.test(v.lang));
+      if (googleFr) utter.voice = googleFr;
+      utter.onend = () => setSpeakingUiState(false, null);
+      utter.onerror = () => setSpeakingUiState(false, null);
+      setSpeakingUiState(true, btn);
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playStreamQueueNext(cleanFullText, btn) {
+      if (ttsStreamQueue.length === 0) {
+        currentTtsAudio = null;
+        setSpeakingUiState(false, null);
+        return;
+      }
+      const nextChunk = ttsStreamQueue.shift();
+      const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=fr&q=' + encodeURIComponent(nextChunk);
+      const audio = new Audio();
+      audio.referrerPolicy = 'no-referrer';
+      audio.src = url;
+      currentTtsAudio = audio;
+      applyAudioCadence(audio);
+      audio.onended = () => playStreamQueueNext(cleanFullText, btn);
+      audio.onerror = () => {
+        ttsStreamQueue = [];
+        currentTtsAudio = null;
+        fallbackWebSpeech(cleanFullText, btn);
+      };
+      audio.play().catch(() => {
+        ttsStreamQueue = [];
+        currentTtsAudio = null;
+        fallbackWebSpeech(cleanFullText, btn);
+      });
+    }
+
+    function speakFrench(rawText, btn) {
+      // Clicking the same button while it is already speaking toggles stop!
+      if (btn && activeTtsBtn === btn) {
+        stopSpeaking();
+        return;
+      }
+      stopSpeaking();
+
+      const clean = cleanSpeechText(rawText);
+      if (!clean) return;
+
+      const key = hashSpeechKey(clean);
+      const manifest = (typeof window !== 'undefined' && window.LIPPE_AUDIO_MANIFEST) ? window.LIPPE_AUDIO_MANIFEST : {};
+
+      if (manifest[key]) {
+        const audio = new Audio('audio/' + manifest[key]);
+        currentTtsAudio = audio;
+        applyAudioCadence(audio);
+        setSpeakingUiState(true, btn);
+        audio.onended = () => {
+          currentTtsAudio = null;
+          setSpeakingUiState(false, null);
+        };
+        audio.onerror = () => {
+          currentTtsAudio = null;
+          ttsStreamQueue = splitIntoTtsChunks(clean);
+          playStreamQueueNext(clean, btn);
+        };
+        audio.play().catch(() => {
+          currentTtsAudio = null;
+          setSpeakingUiState(false, null);
+        });
+      } else {
+        setSpeakingUiState(true, btn);
+        ttsStreamQueue = splitIntoTtsChunks(clean);
+        playStreamQueueNext(clean, btn);
+      }
+    }
+
+    function speakElementById(elId, btn) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      speakFrench(el.textContent || el.innerHTML, btn);
+    }
+
+    function speakCurrentVocabStory(btn) {
+      const item = vocabOrder[currentVocabIndex];
+      if (item) speakFrench(item.story, btn);
+    }
+
+    function speakCurrentDetectivePhrase(btn) {
+      const phrase = ADVANCED_PHRASES[currentDetectivePhraseIndex];
+      if (phrase) speakFrench(phrase.fullText, btn);
+    }
+
+    function buildImparfaitVerbRecitation(v) {
+      if (v.impersonal) {
+        return `Verbe ${v.infinitive} à l'imparfait : il fallait.`;
+      }
+      const parts = [
+        v.elideJe ? `j'${v.stem}ais` : `je ${v.stem}ais`,
+        `tu ${v.stem}ais`,
+        `il ${v.stem}ait`,
+        `nous ${v.stem}ions`,
+        `vous ${v.stem}iez`,
+        `ils ${v.stem}aient`
+      ];
+      return `Verbe ${v.infinitive} à l'imparfait : ` + parts.join(', ') + '.';
+    }
+
+    function speakCurrentImparfaitVerbTable(btn) {
+      const v = IMPARFAIT_VERBS[currentImpVerbIdx];
+      if (v) speakFrench(buildImparfaitVerbRecitation(v), btn);
+    }
+
+    function speakImparfaitVerbByIndex(idx, btn) {
+      const v = IMPARFAIT_VERBS[idx];
+      if (v) speakFrench(buildImparfaitVerbRecitation(v), btn);
     }
 
   </script>

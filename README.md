@@ -1,35 +1,43 @@
-# Le Jeu des Questions de Lippe 🌟
+# Le Jeu de Lecture de Lippe (Philippe) 🌟
 
-Jeu interactif de questions et réponses spécialement conçu et adapté pour les enfants ayant une dyslexie (apprentissage du français, compréhension de texte, et repérage des mots interrogatifs).
+Jeu interactif de compréhension de lecture spécialement conçu et adapté pour Philippe (dyslexie, repérage des mots interrogatifs en contexte, et inférence lexicale par les indices du texte), enrichi selon les recommandations de son orthophoniste.
 
 ---
 
 ## 🎨 Code Couleur des Mots-Clés
 Chaque mot-clé interrogatif est mis en valeur avec une couleur et une bordure distinctive :
-* 🟢 **Qui** = **Vert** *(une personne ou un animal)*
-* 🟣 **Où / Ou** = **Violet** *(un lieu ou un endroit, avec ou sans accent)*
-* 🟤 **Quand** = **Brun** *(un moment ou un repère temporel)*
-* 🔴 **Pourquoi** = **Rouge** *(une explication / « Parce que... »)*
+* 🟢 **Qui** = **Vert** *(une personne ou un personnage dans le texte)*
+* 🟣 **Où / Ou** = **Violet** *(un lieu ou un endroit dans le texte)*
+* 🟤 **Quand** = **Brun** *(un moment ou un repère temporel dans le texte)*
+* 🔴 **Pourquoi** = **Rouge** *(une explication / « Parce que... », « Car... », « Pour... »)*
+* 🟡 **Mot nouveau** = **Ambre / Jaune** *(à déduire grâce aux indices du contexte)*
 
 ---
 
-## 🧠 Adaptations pour la Dyslexie
-* **Typographie claire :** Police clinique **Lexend** par défaut (et option pour **Comic Neue**), avec espacement élargi des lettres et interlignes aérés (`2.0`).
-* **Fonds doux anti-reflets :** Sélection entre fond crème doux, bleu ciel apaisant, menthe fraîche ou blanc pur pour réduire le stress visuel (syndrome de Meares-Irlen).
-* **Règle de lecture interactive (📏) :** Guide visuel translucide qui suit le curseur pour guider le regard ligne par ligne.
-* **Environnement calme et sans bruit :** Feedback visuel riche (étoiles, confettis, cartes animées) et messages d'encouragement positifs en français sans bruitages stressants.
-* **Bouton 🔄 Recommencer :** Accessible à tout moment pour relancer la partie sans friction.
+## 🧠 Adaptations Cliniques & Orthophoniques
+* **100 % des questions rattachées à un contexte écrit :** Toutes les questions portent désormais sur un petit texte de 2 à 3 phrases ou une phrase complète (plus aucune question hors contexte).
+* **Déduction de mots nouveaux par le contexte :** Exercices ciblés avec un vocabulaire concret et accessible où Philippe s'appuie sur les indices autour du mot pour en déduire le sens.
+* **Modèle « Réfléchir à voix haute » (Parent & Philippe) :** Bulles d'accompagnement interactives permettant au parent de verbaliser sa démarche de réflexion étape par étape à côté de Philippe.
+* **Voix féminine Google (Français) intégrée (🔊) :** Boutons « 🔊 Écouter » sur tous les petits textes, questions, choix de réponses, phrases détectives et conjugaisons, utilisant la vraie voix féminine française de Google avec sa cadence naturelle (`1.0x`) ou douce (`0.9x`), pré-générée localement dans `audio/` pour fonctionner **100 % hors-ligne** sans latence.
+* **Typographie adaptée à la dyslexie :** Police **Lexend** par défaut (et option **Comic Neue**), espacement élargi des lettres, fonds anti-reflets (crème, bleu ciel, menthe, blanc) et **règle de lecture interactive (📏)**.
 
 ---
 
 ## 🎮 Modes de Jeu
 
-1. **🎮 Le Grand Quiz :** 10 questions issues de la feuille d'exercice de Lippe. Chaque question met en évidence son mot-clé en couleur et propose 4 grands choix de réponse.
-2. **🕵️ Mode Détective (Niveau Avancé) :** 10 grandes phrases riches contenant chacune un sujet, un lieu, un moment et une cause. Lippe doit analyser la phrase pour trouver successivement *Qui*, *Où*, *Quand* et *Pourquoi* parmi des distracteurs plausibles de même catégorie grammaticale.
-3. **🧩 Relier les Paires :** Associer directement chaque question à sa réponse en cliquant sur les cartes.
-4. **💡 Aide-Mémoire Magique :** Fiche récapitulative visuelle avec astuces et exemples pour retenir les 4 mots interrogatifs.
+1. **📖 Petits Textes & Quiz (12 mini-textes) :** Philippe lit d'abord un court texte de 2–3 phrases, puis répond à une question de compréhension (*Qui*, *Où*, *Quand* ou *Pourquoi*) directement ancrée dans ce texte, avec option « 🗣️ Réfléchir à voix haute ».
+2. **🔎 Mots Nouveaux en Contexte (14 petits textes) :** Découverte de 14 mots accessibles (*épuisé, affamé, glacial, minuscule, trempé, prudent, ravi, fragile, abri, vacarme, escalader, généreux, paisible, apercevoir*) avec surlignage interactif des indices du texte (`🔍`) et modèle de réflexion à voix haute (`🗣️`).
+3. **⏳ L'Imparfait — Les 17 Verbes (`aimer, finir, avoir, aller, faire, être, pouvoir, vouloir, devoir, savoir, dire, venir, voir, connaître, prendre, mettre, falloir`) :**
+   * **🔗 Relier Sujet ↔ Verbe :** Associer chaque pronom sujet à sa conjugaison exacte à l'imparfait (avec gestion du verbe impersonnel *falloir* et astuces orthographiques).
+   * **🎯 Défi en Contexte (17 phrases) :** Compléter une phrase en contexte pour chacun des 17 verbes.
+   * **📘 Tableau Visuel des 17 Verbes :** Fiches de révision mettant en couleur le radical et les terminaisons (*-ais, -ais, -ait, -ions, -iez, -aient*).
+4. **🕵️ Mode Détective (Niveau 1 Junior & Niveau 2 Expert) :** Analyse complète d'une phrase riche pour identifier successivement *Qui*, *Où*, *Quand* et *Pourquoi*.
+5. **⬆️ Au-dessus ou Dessus :** 12 phrases à trou pour maîtriser la différence entre *au-dessus (de/du/des)* et *dessus*.
+6. **🧩 Relier en Contexte (3 mini-histoires) :** Association des questions et réponses autour de 3 courtes histoires thématiques (camping, espace, finale de soccer).
+7. **🌳 Sciences : L'Arbre et la Feuille :** Module complet de révision (quiz, schémas interactifs, les 4 saisons, aide-mémoire).
+8. **💡 Aide-Mémoire Magique :** Fiche récapitulative visuelle des 4 mots interrogatifs et de la méthode en 3 étapes pour deviner un mot nouveau avec le contexte.
 
 ---
 
 ## 🚀 Utilisation
-Aucune installation requise ! Ouvrez simplement le fichier `index.html` dans n'importe quel navigateur web (Chrome, Firefox, Safari, Edge). Le jeu fonctionne **100% hors-ligne**.
+Aucune installation requise ! Ouvrez simplement `index.html` dans n'importe quel navigateur web (Chrome, Firefox, Safari, Edge). Le jeu fonctionne **100 % hors-ligne**.
