@@ -1102,11 +1102,47 @@
       padding: 3px 10px;
     }
 
+    .imp-word-split {
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .imp-stem-hl {
+      background: #CCFBF1;
+      color: #0F766E;
+      font-weight: 800;
+      padding: 2px 3px 2px 8px;
+      border-radius: 8px 0 0 8px;
+      border-bottom: 3px solid #0D9488;
+    }
+
     .imp-ending-hl {
+      background: #FFEDD5;
       color: #C2410C;
       font-weight: 800;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      padding: 2px 8px 2px 3px;
+      border-radius: 0 8px 8px 0;
+      border-bottom: 3px solid #EA580C;
+    }
+
+    .imp-stem-pill {
+      background: #CCFBF1;
+      color: #0F766E;
+      border: 2px solid #5EEAD4;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 9px;
+      display: inline-block;
+    }
+
+    .imp-ending-pill {
+      background: #FFEDD5;
+      color: #C2410C;
+      border: 2px solid #FDBA74;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 9px;
+      display: inline-block;
     }
 
     .imp-trap-eliminated {
@@ -1197,6 +1233,121 @@
       color: #FFFFFF;
       border-color: #1D4ED8;
     }
+
+    /* =====================================================================
+       GÉOGRAPHIE, HISTOIRE ET ÉDUCATION À LA CITOYENNETÉ (IROQUOIENS 1500)
+       ===================================================================== */
+    .tab-btn-geo {
+      border-color: #E09F67;
+      background: #FFF6ED;
+      color: #8C3B0B;
+    }
+
+    .tab-btn-geo.active {
+      background: #B45309 !important;
+      color: #FFFFFF !important;
+      border-color: #78350F !important;
+      box-shadow: 0 6px 14px rgba(180, 83, 9, 0.28);
+    }
+
+    .geo-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .geo-summary-card {
+      background: #FFFDF9;
+      border: 3px solid #F3D9B1;
+      border-left: 9px solid #B45309;
+      border-radius: 20px;
+      padding: 20px 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .geo-summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed #F3E5AB;
+    }
+
+    .geo-summary-title {
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 800;
+      color: #78350F;
+    }
+
+    .geo-summary-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .geo-summary-list li {
+      margin: 10px 0;
+      font-size: calc(18px * var(--font-scale));
+      line-height: 1.95;
+      color: #1E293B;
+    }
+
+    .geo-kw {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1.5px solid #F59E0B;
+      padding: 1px 8px;
+      border-radius: 8px;
+      font-weight: 800;
+      display: inline-block;
+    }
+
+    .geo-sort-buckets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .geo-bucket-btn {
+      background: #FFFFFF;
+      border: 3px solid #D97706;
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: all 0.18s ease;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+    }
+
+    .geo-bucket-btn:hover {
+      background: #FFFBEB;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.16);
+    }
+
+    .geo-step-slot {
+      background: #F8FAFC;
+      border: 2.5px dashed #CBD5E1;
+      border-radius: 16px;
+      padding: 12px 18px;
+      margin-bottom: 10px;
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .geo-step-slot.filled {
+      background: #E8F8F0;
+      border: 2.5px solid #27AE60;
+      color: #1B5E20;
+    }
   </style>
 </head>
 <body>
@@ -1209,57 +1360,54 @@
 
   <div class="container">
     
-    <!-- Dyslexia Accessibility Toolbar -->
+    <!-- Dyslexia Accessibility Toolbar — Clean & Compact -->
     <div class="toolbar">
       <div class="toolbar-group">
-        <span style="font-weight: 700; font-size: 14px; color: #666;">Aide à la lecture :</span>
-        <button class="btn-tool" id="btn-ruler" onclick="toggleRuler()">📏 Règle de lecture</button>
-        <button class="btn-tool" onclick="changeFont('Lexend')">Police Lexend</button>
-        <button class="btn-tool" onclick="changeFont('Comic')">Police Comic</button>
+        <button class="btn-tool" id="btn-ruler" onclick="toggleRuler()">📏 Règle</button>
+        <button class="btn-tool" onclick="changeFont('Lexend')">Lexend</button>
+        <button class="btn-tool" onclick="changeFont('Comic')">Comic</button>
         <button class="btn-tool" onclick="adjustFontSize(-0.1)">A-</button>
         <button class="btn-tool" onclick="adjustFontSize(0.1)">A+</button>
       </div>
 
       <div class="toolbar-group">
-        <span style="font-weight: 700; font-size: 14px; color: #666;">Voix Google (Femme) :</span>
-        <button class="btn-tool" id="btn-auto-tts" onclick="toggleAutoTts()" title="Lire automatiquement chaque nouveau texte">🔊 Lecture auto : OFF</button>
-        <button class="btn-tool" id="btn-tts-cadence" onclick="toggleTtsCadence()" title="Changer la cadence de lecture">🚶 Cadence : Normale (1.0x)</button>
+        <button class="btn-tool" id="btn-auto-tts" onclick="toggleAutoTts()" title="Lire automatiquement">🔊 Auto : OFF</button>
+        <button class="btn-tool" id="btn-tts-cadence" onclick="toggleTtsCadence()" title="Vitesse de la voix">🚶 1.0x</button>
         <button class="btn-tool" id="btn-tts-stop" onclick="stopSpeaking()" style="display:none; background:#FEE2E2; border-color:#FCA5A5; color:#991B1B;">⏹️ Stop</button>
       </div>
 
       <div class="toolbar-group">
-        <span style="font-weight: 700; font-size: 14px; color: #666;">Fond doux :</span>
-        <span class="color-swatch active" style="background:#FAF5E9;" onclick="setThemeBg('#FAF5E9', this)" title="Crème doux (recommandé)"></span>
-        <span class="color-swatch" style="background:#EDF5FC;" onclick="setThemeBg('#EDF5FC', this)" title="Bleu ciel apaisant"></span>
-        <span class="color-swatch" style="background:#EDF7ED;" onclick="setThemeBg('#EDF7ED', this)" title="Menthe douce"></span>
-        <span class="color-swatch" style="background:#FFFFFF;" onclick="setThemeBg('#FFFFFF', this)" title="Blanc pur"></span>
+        <span class="color-swatch active" style="background:#FAF5E9;" onclick="setThemeBg('#FAF5E9', this)" title="Crème doux"></span>
+        <span class="color-swatch" style="background:#EDF5FC;" onclick="setThemeBg('#EDF5FC', this)" title="Bleu doux"></span>
+        <span class="color-swatch" style="background:#EDF7ED;" onclick="setThemeBg('#EDF7ED', this)" title="Vert doux"></span>
+        <span class="color-swatch" style="background:#FFFFFF;" onclick="setThemeBg('#FFFFFF', this)" title="Blanc"></span>
       </div>
     </div>
 
-    <!-- Header -->
-    <header>
-      <h1>Le Jeu des Questions de Lippe 🌟</h1>
-      <p>Lis attentivement la question et clique sur la bonne réponse !</p>
+    <!-- Clean Minimal Header -->
+    <header style="margin-bottom: 14px;">
+      <h1>Le Jeu de Lippe 🌟</h1>
       
-      <!-- User Specified Color Legend -->
-      <div class="legend-bar">
-        <span class="legend-item kw-qui">👤 Qui = Vert</span>
-        <span class="legend-item kw-ou">🏠 Où / Ou = Violet</span>
-        <span class="legend-item kw-quand">⏰ Quand = Brun</span>
-        <span class="legend-item kw-pourquoi">❓ Pourquoi = Rouge</span>
+      <!-- Keyword Color Legend (Shown only on Qui/Où/Quand/Pourquoi tabs) -->
+      <div class="legend-bar" id="keyword-legend-bar" style="margin: 10px 0 14px 0;">
+        <span class="legend-item kw-qui">👤 Qui</span>
+        <span class="legend-item kw-ou">🏠 Où</span>
+        <span class="legend-item kw-quand">⏰ Quand</span>
+        <span class="legend-item kw-pourquoi">❓ Pourquoi</span>
       </div>
     </header>
 
-    <!-- Navigation Tabs -->
-    <div class="tabs">
-      <button class="tab-btn active" id="tab-quiz-btn" onclick="switchTab('quiz')">📖 Petits Textes &amp; Quiz</button>
-      <button class="tab-btn tab-btn-vocab" id="tab-vocab-btn" onclick="switchTab('vocab')">🔎 Mots Nouveaux (Contexte)</button>
-      <button class="tab-btn tab-btn-imparfait" id="tab-imparfait-btn" onclick="switchTab('imparfait')">⏳ L'Imparfait (17 Verbes)</button>
-      <button class="tab-btn" id="tab-detective-btn" onclick="switchTab('detective')">🕵️ Mode Détective (Avancé)</button>
-      <button class="tab-btn" id="tab-dessus-btn" onclick="switchTab('dessus')">⬆️ Au-dessus ou Dessus</button>
-      <button class="tab-btn" id="tab-pairs-btn" onclick="switchTab('pairs')">🧩 Relier en Contexte</button>
-      <button class="tab-btn tab-btn-science" id="tab-science-btn" onclick="switchTab('science')">🌳 Sciences : L'Arbre</button>
-      <button class="tab-btn" id="tab-cheat-btn" onclick="switchTab('cheat')">💡 Aide-Mémoire Magique</button>
+    <!-- Navigation Tabs — Direct & Uncluttered -->
+    <div class="tabs" style="gap: 8px; margin-bottom: 18px;">
+      <button class="tab-btn active" id="tab-quiz-btn" onclick="switchTab('quiz')">📖 Textes</button>
+      <button class="tab-btn tab-btn-vocab" id="tab-vocab-btn" onclick="switchTab('vocab')">🔎 Mots Nouveaux</button>
+      <button class="tab-btn tab-btn-imparfait" id="tab-imparfait-btn" onclick="switchTab('imparfait')">⏳ L'Imparfait</button>
+      <button class="tab-btn" id="tab-detective-btn" onclick="switchTab('detective')">🕵️ Détective</button>
+      <button class="tab-btn" id="tab-dessus-btn" onclick="switchTab('dessus')">⬆️ Au-dessus / Dessus</button>
+      <button class="tab-btn" id="tab-pairs-btn" onclick="switchTab('pairs')">🧩 Relier</button>
+      <button class="tab-btn tab-btn-geo" id="tab-geo-btn" onclick="switchTab('geo')">🌎 Géographie, histoire et éducation à la citoyenneté</button>
+      <button class="tab-btn tab-btn-science" id="tab-science-btn" onclick="switchTab('science')">🌳 Sciences</button>
+      <button class="tab-btn" id="tab-cheat-btn" onclick="switchTab('cheat')">💡 Aide</button>
     </div>
 
     <!-- TAB 1: QUIZ INTERACTIF AVEC PETITS TEXTES EN CONTEXTE -->
@@ -1276,36 +1424,36 @@
           <button class="btn-tool" onclick="restartQuiz()" style="font-weight: 700; background: #FFF8E1; border-color: #FFE082; color: #9A6700;" title="Recommencer le jeu depuis le début">🔄 Recommencer</button>
         </div>
 
-        <!-- Petit Texte de Contexte (Recommandation Orthophoniste #1) -->
+        <!-- Petit Texte de Contexte -->
         <div class="context-story-box">
           <div class="context-story-header">
-            <span id="q-story-title">📖 Étape 1 — Lis d'abord le petit texte :</span>
+            <span id="q-story-title">📖 Petit texte :</span>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button class="btn-speak" id="btn-speak-quiz-story" onclick="speakElementById('q-story-text', this)">
-                🔊 Écouter le texte
+                🔊 Texte
               </button>
               <button class="btn-helper-think" id="btn-quiz-think" onclick="toggleQuizThinkAloud()" style="padding: 4px 12px; font-size: calc(13px * var(--font-scale));">
-                🗣️ Réfléchir à voix haute
+                🗣️ Aide
               </button>
             </div>
           </div>
           <div class="context-story-text" id="q-story-text">
-            Chargement du petit texte...
+            Chargement...
           </div>
         </div>
 
         <div id="quiz-think-box" class="think-aloud-box">
           <div class="think-aloud-title" style="justify-content: space-between;">
-            <span>🗣️ Modèle de réflexion à voix haute (Parent &amp; Philippe) :</span>
+            <span>🗣️ Indice pour réfléchir :</span>
             <button class="btn-speak" onclick="speakElementById('quiz-think-text', this)">🔊 Écouter</button>
           </div>
           <div id="quiz-think-text"></div>
         </div>
 
         <div class="question-box">
-          <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
-            <span class="question-badge" id="q-category" style="margin-bottom: 0;">Étape 2 — Réponds à la question sur le texte</span>
-            <button class="btn-speak" onclick="speakElementById('q-text', this)">🔊 Écouter la question</button>
+          <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px;">
+            <span class="question-badge" id="q-category" style="margin-bottom: 0;">Question</span>
+            <button class="btn-speak" onclick="speakElementById('q-text', this)">🔊 Question</button>
           </div>
           <div class="question-text" id="q-text">
             Chargement...
@@ -1356,52 +1504,47 @@
           <button class="btn-tool" onclick="restartVocabMode()" style="font-weight: 700; background: #FFF8E1; border-color: #FFE082; color: #9A6700;" title="Recommencer les mots nouveaux">🔄 Recommencer</button>
         </div>
 
-        <!-- Parent + Child Think-Aloud Reminder Banner -->
-        <div style="background: #FFFBEB; border: 2px solid #FDE68A; border-radius: 16px; padding: 12px 18px; margin-bottom: 18px; text-align: center; color: #92400E; font-weight: 700; font-size: calc(15px * var(--font-scale));">
-          🤝 <strong>Astuce Parent &amp; Philippe :</strong> Lisez le petit texte ensemble et <strong>réfléchissez à voix haute</strong> en cherchant les indices autour du <span class="new-word-badge" style="padding: 0 8px;">mot nouveau</span> !
-        </div>
-
         <!-- Context Passage with Highlighted New Word -->
         <div class="context-story-box" style="border-left-color: #D97706;">
           <div class="context-story-header" style="color: #B45309;">
-            <span id="vocab-story-title">📖 Petit texte — Cherche les indices autour du mot en jaune :</span>
+            <span id="vocab-story-title">📖 Petit texte :</span>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <button class="btn-speak" id="btn-speak-vocab-story" onclick="speakCurrentVocabStory(this)">🔊 Écouter le texte</button>
-              <span id="vocab-word-type" style="background: #FEF3C7; color: #92400E; padding: 3px 10px; border-radius: 10px;">Mot mystère</span>
+              <button class="btn-speak" id="btn-speak-vocab-story" onclick="speakCurrentVocabStory(this)">🔊 Texte</button>
+              <span id="vocab-word-type" style="background: #FEF3C7; color: #92400E; padding: 3px 10px; border-radius: 10px;">Mot</span>
             </div>
           </div>
           <div class="context-story-text" id="vocab-story-display">
-            Chargement du petit texte...
+            Chargement...
           </div>
         </div>
 
         <!-- Interactive Clues & Think-Aloud Buttons -->
         <div class="think-aloud-bar">
           <button class="btn-helper-clue" id="btn-vocab-clues" onclick="toggleVocabClues()">
-            🔍 Surligner les indices dans le texte
+            🔍 Indices
           </button>
           <button class="btn-helper-think" id="btn-vocab-think" onclick="toggleVocabThinkAloud()">
-            🗣️ Modèle « Réfléchir à voix haute » (Parent &amp; Philippe)
+            🗣️ Aide
           </button>
         </div>
 
         <!-- Expandable Think-Aloud Coaching Bubble -->
         <div id="vocab-think-box" class="think-aloud-box">
           <div class="think-aloud-title" style="justify-content: space-between;">
-            <span>🗣️ Exemple pour réfléchir à voix haute ensemble :</span>
+            <span>🗣️ Comment trouver le sens :</span>
             <button class="btn-speak" onclick="speakElementById('vocab-think-text', this)">🔊 Écouter</button>
           </div>
           <div id="vocab-think-text"></div>
         </div>
 
         <!-- Deduction Question -->
-        <div class="question-box" style="background: #FFFDF9; border-color: #FDE68A; padding: 20px; margin-bottom: 22px;">
-          <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
-            <span class="question-badge" style="background: #D97706; margin-bottom: 0;">🔎 Déduire le sens grâce au contexte</span>
-            <button class="btn-speak" onclick="speakElementById('vocab-question-text', this)">🔊 Écouter la question</button>
+        <div class="question-box" style="background: #FFFDF9; border-color: #FDE68A; padding: 18px; margin-bottom: 20px;">
+          <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px;">
+            <span class="question-badge" style="background: #D97706; margin-bottom: 0;">🔎 Sens du mot</span>
+            <button class="btn-speak" onclick="speakElementById('vocab-question-text', this)">🔊 Question</button>
           </div>
           <div class="question-text" id="vocab-question-text">
-            Chargement de la question...
+            Chargement...
           </div>
         </div>
 
@@ -1437,12 +1580,12 @@
     <div id="tab-detective" class="game-card" style="display: none;">
       
       <!-- Level Selector -->
-      <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
-        <button id="btn-level-1" class="btn-tool" onclick="setDetectiveLevel(1)" style="font-size: 16px; padding: 8px 18px; border-radius: 14px;">
-          🌱 Niveau 1 : Détective Junior (10 phrases)
+      <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;">
+        <button id="btn-level-1" class="btn-tool" onclick="setDetectiveLevel(1)">
+          🌱 Niveau 1 : Facile
         </button>
-        <button id="btn-level-2" class="btn-tool active" onclick="setDetectiveLevel(2)" style="font-size: 16px; padding: 8px 18px; border-radius: 14px;">
-          🚀 Niveau 2 : Super Détective Expert (12 phrases complexes)
+        <button id="btn-level-2" class="btn-tool active" onclick="setDetectiveLevel(2)">
+          🚀 Niveau 2 : Avancé
         </button>
       </div>
 
@@ -1451,24 +1594,20 @@
           <div class="progress-bar-container">
             <div class="progress-bar-fill" id="detective-progress-fill" style="width: 10%;"></div>
           </div>
-          <div class="score-badge" id="detective-phrase-counter">Phrase 1 / 12</div>
-          <div class="score-badge" id="detective-clues-counter">🔍 0 / 4 indices</div>
-          <button class="btn-tool" onclick="restartDetective()" style="font-weight: 700; background: #FFF8E1; border-color: #FFE082; color: #9A6700;" title="Recommencer depuis la première phrase">🔄 Recommencer</button>
+          <div class="score-badge" id="detective-phrase-counter">1 / 12</div>
+          <div class="score-badge" id="detective-clues-counter">🔍 0 / 4</div>
+          <button class="btn-tool" onclick="restartDetective()" style="font-weight: 700; background: #FFF8E1; border-color: #FFE082; color: #9A6700;" title="Recommencer">🔄</button>
         </div>
 
-        <div style="text-align: center; margin-bottom: 8px;">
-          <span id="detective-level-banner" style="font-size: 14px; font-weight: 800; color: #64748B; text-transform: uppercase; letter-spacing: 0.1em;">
-            📖 Niveau Expert — Lis attentivement la grande phrase complexe :
-          </span>
-        </div>
+        <span id="detective-level-banner" style="display: none;"></span>
 
         <!-- Sentence Display Box -->
-        <div class="question-box" style="background: #FFFFFF; border: 3px solid #CBD5E1; padding: 24px; min-height: 100px;">
-          <div style="margin-bottom: 10px;">
-            <button class="btn-speak" onclick="speakCurrentDetectivePhrase(this)">🔊 Écouter la phrase</button>
+        <div class="question-box" style="background: #FFFFFF; border: 3px solid #CBD5E1; padding: 20px; min-height: 90px;">
+          <div style="margin-bottom: 8px;">
+            <button class="btn-speak" onclick="speakCurrentDetectivePhrase(this)">🔊 Phrase</button>
           </div>
-          <div id="detective-sentence-display" style="font-size: calc(22px * var(--font-scale)); font-weight: 700; color: #1E293B; line-height: 2.1;">
-            Chargement de la phrase...
+          <div id="detective-sentence-display" style="font-size: calc(22px * var(--font-scale)); font-weight: 700; color: #1E293B; line-height: 2.0;">
+            Chargement...
           </div>
         </div>
 
@@ -1533,28 +1672,22 @@
           <button class="btn-tool" onclick="restartDessusMode()" style="font-weight: 700; background: #FFF8E1; border-color: #FFE082; color: #9A6700;" title="Recommencer depuis le début">🔄 Recommencer</button>
         </div>
 
-        <!-- Visual Rule Helper Banner -->
-        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
+        <!-- Visual Rule Helper Banner (Short & Simple) -->
+        <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;">
           <div class="rule-pill-audessus">
-            🌤️ <strong>au-dessus</strong> + <em>de / du / de la / des</em> + un nom (plus haut, sans toucher)
+            🌤️ <strong>au-dessus</strong> + <em>de / du / des</em>
           </div>
           <div class="rule-pill-dessus">
-            📦 <strong>dessus</strong> (tout seul, posé sur l'objet déjà nommé)
+            📦 <strong>dessus</strong> (tout seul)
           </div>
-        </div>
-
-        <div style="text-align: center; margin-bottom: 8px;">
-          <span style="font-size: 14px; font-weight: 800; color: #64748B; text-transform: uppercase; letter-spacing: 0.1em;">
-            ✏️ Choisis le bon mot pour remplir le trou dans la phrase :
-          </span>
         </div>
 
         <!-- Gap-Fill Sentence Display Box -->
-        <div class="question-box" style="background: #FFFFFF; border: 3px solid #CBD5E1; padding: 26px; min-height: 110px;">
-          <div style="margin-bottom: 10px;">
-            <button class="btn-speak" onclick="speakElementById('dessus-sentence-display', this)">🔊 Écouter la phrase</button>
+        <div class="question-box" style="background: #FFFFFF; border: 3px solid #CBD5E1; padding: 22px; min-height: 100px;">
+          <div style="margin-bottom: 8px;">
+            <button class="btn-speak" onclick="speakElementById('dessus-sentence-display', this)">🔊 Phrase</button>
           </div>
-          <div id="dessus-sentence-display" style="font-size: calc(23px * var(--font-scale)); font-weight: 700; color: #1E293B; line-height: 2.1;">
+          <div id="dessus-sentence-display" style="font-size: calc(23px * var(--font-scale)); font-weight: 700; color: #1E293B; line-height: 2.0;">
             Chargement...
           </div>
         </div>
@@ -2072,15 +2205,19 @@
         <!-- 17 Clickable Verb Pills -->
         <div class="imp-verb-pills" id="imp-verb-pills-container"></div>
 
-        <!-- Magic Endings Strip -->
+        <!-- Two-Color Visual Key + Magic Endings Strip -->
         <div class="imp-endings-bar">
-          <span>✨ Terminaisons de l'imparfait :</span>
-          <span class="imp-ending-chip">je / j' ➔ <span class="imp-ending-hl">-ais</span></span>
-          <span class="imp-ending-chip">tu ➔ <span class="imp-ending-hl">-ais</span></span>
-          <span class="imp-ending-chip">il / elle / on ➔ <span class="imp-ending-hl">-ait</span></span>
-          <span class="imp-ending-chip">nous ➔ <span class="imp-ending-hl">-ions</span></span>
-          <span class="imp-ending-chip">vous ➔ <span class="imp-ending-hl">-iez</span></span>
-          <span class="imp-ending-chip">ils / elles ➔ <span class="imp-ending-hl">-aient</span></span>
+          <div style="width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
+            <span class="imp-stem-pill">🟩 Partie qui reste pareille</span>
+            <span>+</span>
+            <span class="imp-ending-pill">🟧 Terminaison (selon le sujet)</span>
+          </div>
+          <span class="imp-ending-chip">je / j' ➔ <span class="imp-ending-pill" style="padding: 1px 7px;">-ais</span></span>
+          <span class="imp-ending-chip">tu ➔ <span class="imp-ending-pill" style="padding: 1px 7px;">-ais</span></span>
+          <span class="imp-ending-chip">il / elle / on ➔ <span class="imp-ending-pill" style="padding: 1px 7px;">-ait</span></span>
+          <span class="imp-ending-chip">nous ➔ <span class="imp-ending-pill" style="padding: 1px 7px;">-ions</span></span>
+          <span class="imp-ending-chip">vous ➔ <span class="imp-ending-pill" style="padding: 1px 7px;">-iez</span></span>
+          <span class="imp-ending-chip">ils / elles ➔ <span class="imp-ending-pill" style="padding: 1px 7px;">-aient</span></span>
         </div>
 
         <!-- Active Verb Context Card -->
@@ -2170,6 +2307,183 @@
 
     </div>
 
+    <!-- =================================================================
+         TAB: GÉOGRAPHIE, HISTOIRE ET ÉDUCATION À LA CITOYENNETÉ
+              Les Iroquoiens vers 1500 (Pages 26 à 33) — Version simple & aérée
+         ================================================================= -->
+    <div id="tab-geo" class="game-card" style="display: none;">
+      <div style="text-align: center; margin-bottom: 14px;">
+        <h2 style="font-size: calc(23px * var(--font-scale)); color: #78350F; font-weight: 800;">
+          🌎 Les Iroquoiens vers 1500 🛶
+        </h2>
+      </div>
+
+      <!-- 5 Clean Single-Task Sub-Modes (Never two games on one screen!) -->
+      <div class="sci-subtabs">
+        <button class="sci-subtab-btn active" id="geo-btn-summary" onclick="switchGeoSubTab('summary')" style="border-color: #F59E0B;">
+          📘 1. Résumé
+        </button>
+        <button class="sci-subtab-btn" id="geo-btn-quiz" onclick="switchGeoSubTab('quiz')" style="border-color: #F59E0B;">
+          🎯 2. Quiz
+        </button>
+        <button class="sci-subtab-btn" id="geo-btn-sort" onclick="switchGeoSubTab('sort')" style="border-color: #F59E0B;">
+          🗂️ 3. Classer
+        </button>
+        <button class="sci-subtab-btn" id="geo-btn-order" onclick="switchGeoSubTab('order')" style="border-color: #F59E0B;">
+          🌱 4. Les 4 Étapes
+        </button>
+        <button class="sci-subtab-btn" id="geo-btn-pairs" onclick="switchGeoSubTab('pairs')" style="border-color: #F59E0B;">
+          🔗 5. Relier
+        </button>
+      </div>
+
+      <!-- SUB-MODE 1: ONE CLEAN SUMMARY CARD AT A TIME (1 TO 6) -->
+      <div id="geo-sub-summary">
+        <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;" id="geo-summary-pills"></div>
+        <div id="geo-summary-container"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap;">
+          <button class="btn-tool" id="btn-geo-prev-card" onclick="stepGeoSummary(-1)" style="font-size: 16px; padding: 10px 18px;">⬅️ Fiche précédente</button>
+          <span class="score-badge" id="geo-summary-counter">Fiche 1 / 6</span>
+          <button class="btn-next" id="btn-geo-next-card" onclick="stepGeoSummary(1)" style="margin-top: 0; padding: 10px 22px;">Fiche suivante ➜</button>
+        </div>
+      </div>
+
+      <!-- SUB-MODE 2: SHORT DIRECT QUIZ (18 QUESTIONS) -->
+      <div id="geo-sub-quiz" style="display: none;">
+        <div id="geo-quiz-play-area">
+          <div class="progress-section">
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="geo-quiz-progress" style="width: 6%; background: linear-gradient(90deg, #D97706, #27AE60);"></div>
+            </div>
+            <div class="score-badge" id="geo-quiz-counter">1 / 18</div>
+            <div class="score-badge" id="geo-quiz-stars">⭐ 0 / 18</div>
+            <button class="btn-tool" onclick="restartGeoQuiz()" style="font-weight: 700; background: #FFF8E1; border-color: #FFE082; color: #9A6700;">🔄</button>
+          </div>
+
+          <div class="context-story-box" style="border-left-color: #B45309; padding: 16px 20px; margin-bottom: 16px;">
+            <div class="context-story-header" style="color: #92400E; margin-bottom: 6px;">
+              <span id="geo-quiz-page-badge">📖 Page 26</span>
+              <button class="btn-speak" onclick="speakElementById('geo-quiz-context', this)">🔊 Texte</button>
+            </div>
+            <div class="context-story-text" id="geo-quiz-context">Chargement...</div>
+          </div>
+
+          <div class="question-box" style="background: #FFFDF9; border-color: #F3D9B1; padding: 18px 20px; margin-bottom: 18px;">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 6px;">
+              <button class="btn-speak" onclick="speakElementById('geo-quiz-question', this)">🔊 Question</button>
+            </div>
+            <div class="question-text" id="geo-quiz-question">Chargement...</div>
+          </div>
+
+          <div class="answers-grid" id="geo-quiz-choices"></div>
+
+          <div class="feedback-box" id="geo-quiz-feedback"></div>
+
+          <div style="text-align: center;">
+            <button class="btn-next" id="btn-next-geo-quiz" style="display: none;" onclick="nextGeoQuizQuestion()">
+              Suivant ➜
+            </button>
+          </div>
+        </div>
+
+        <div id="geo-quiz-victory" class="victory-card">
+          <div class="victory-icon">🛶 🏆 🌽</div>
+          <h2>Bravo Philippe !</h2>
+          <p>Tu as réussi les 18 questions !</p>
+          <div style="margin-bottom: 24px;">
+            <span class="score-badge" id="geo-quiz-victory-badge" style="display: inline-flex; font-size: 22px; padding: 10px 24px;">
+              ⭐⭐⭐⭐⭐ 18 / 18 !
+            </span>
+          </div>
+          <button class="btn-next" onclick="restartGeoQuiz()">
+            🔄 Rejouer
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-MODE 3: CLEAN SORTING WORKSHOPS (NO WRITING, NO CLUTTER) -->
+      <div id="geo-sub-sort" style="display: none;">
+        <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;">
+          <button class="btn-tool active" id="btn-geosort-0" onclick="selectGeoSortWorkshop(0)">👑 Les 2 Chefs</button>
+          <button class="btn-tool" id="btn-geosort-1" onclick="selectGeoSortWorkshop(1)">🏹 La Chasse</button>
+          <button class="btn-tool" id="btn-geosort-2" onclick="selectGeoSortWorkshop(2)">🧺 Les Activités</button>
+        </div>
+
+        <div id="geo-sort-play-area">
+          <div class="progress-section">
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="geo-sort-progress" style="width: 10%; background: linear-gradient(90deg, #D97706, #27AE60);"></div>
+            </div>
+            <div class="score-badge" id="geo-sort-counter">1 / 10</div>
+            <div class="score-badge" id="geo-sort-score">⭐ 0</div>
+            <button class="btn-tool" onclick="restartCurrentGeoSort()" style="font-weight: 700; background: #FFF8E1; border-color: #FFE082; color: #9A6700;">🔄</button>
+          </div>
+
+          <div class="question-box" style="background: #FFFDF9; border: 3px solid #F59E0B; padding: 20px; margin-bottom: 18px;">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 6px;">
+              <span class="question-badge" id="geo-sort-badge" style="background: #B45309; margin-bottom: 0;">Classer</span>
+              <button class="btn-speak" onclick="speakElementById('geo-sort-card-text', this)">🔊 Écouter</button>
+            </div>
+            <div class="question-text" id="geo-sort-card-text" style="font-size: calc(25px * var(--font-scale));">Chargement...</div>
+            <div id="geo-sort-prompt" style="font-size: calc(15px * var(--font-scale)); color: #64748B; font-weight: 600; margin-top: 4px;"></div>
+          </div>
+
+          <div class="geo-sort-buckets" id="geo-sort-buckets-container"></div>
+
+          <div class="feedback-box" id="geo-sort-feedback"></div>
+
+          <div style="text-align: center;">
+            <button class="btn-next" id="btn-next-geosort" style="display: none;" onclick="nextGeoSortCard()">
+              Suivant ➜
+            </button>
+          </div>
+        </div>
+
+        <div id="geo-sort-victory" class="victory-card">
+          <div class="victory-icon">🗂️ 🌟 🏆</div>
+          <h2>Super classement !</h2>
+          <p id="geo-sort-victory-text">Toutes les cartes sont bien placées !</p>
+          <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <button class="btn-next" onclick="restartCurrentGeoSort()">🔄 Rejouer</button>
+            <button class="btn-next" style="background: #B45309;" onclick="nextGeoSortWorkshop()">Jeu suivant ➜</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-MODE 4: ONLY THE 4 FARM SEASONS IN ORDER (1 TO 4) -->
+      <div id="geo-sub-order" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <h3 style="font-size: calc(20px * var(--font-scale)); color: #1B5E20; font-weight: 800;">
+            🌽 Place les 4 étapes dans l'ordre (1 à 4) :
+          </h3>
+          <button class="btn-tool" onclick="initGeoOrderGame()">🔄 Recommencer</button>
+        </div>
+
+        <div id="geo-order-slots" style="margin-bottom: 16px;"></div>
+        <div class="answers-grid" id="geo-order-choices"></div>
+        <div class="feedback-box" id="geo-order-feedback"></div>
+      </div>
+
+      <!-- SUB-MODE 5: ONLY MATCHING KEY WORDS (SIMPLE & DIRECT) -->
+      <div id="geo-sub-pairs" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-tool active" id="btn-geopair-0" onclick="selectGeoPairSeries(0)">🌽 1. Aliments &amp; Outils</button>
+            <button class="btn-tool" id="btn-geopair-1" onclick="selectGeoPairSeries(1)">🏛️ 2. Société &amp; Conseils</button>
+          </div>
+          <span class="score-badge" id="geo-pairs-score">0 / 5</span>
+        </div>
+
+        <div class="pairs-container">
+          <div class="pair-column" id="geo-pairs-left"></div>
+          <div class="pair-column" id="geo-pairs-right"></div>
+        </div>
+
+        <div class="feedback-box" id="geo-pairs-feedback"></div>
+      </div>
+
+    </div>
+
   </div>
 
   <!-- Local Pre-Generated Google Female French Voice Manifest (Offline-Ready) -->
@@ -2182,464 +2496,462 @@
     const GAME_ITEMS = [
       {
         id: 1,
-        storyTitle: "❄️ Petit texte 1 — Un matin d'hiver",
-        story: "Ce matin à huit heures, une grosse neige tombe devant la maison. Dans l'entrée, papa Rafael aide Philippe à mettre son gros manteau d'hiver parce qu'il fait très froid dehors.",
-        question: "Pourquoi Philippe met-il son gros manteau d'hiver ?",
+        storyTitle: "❄️ Texte 1 — Matin d'hiver",
+        story: "Ce matin, la neige tombe devant la maison. Philippe met son gros manteau parce qu'il fait très froid.",
+        question: "Pourquoi Philippe met-il son manteau ?",
         keyword: "pourquoi",
-        answer: "Parce qu'il neige dehors et qu'il fait très froid.",
+        answer: "Parce qu'il fait très froid.",
         distractors: [
-          "Parce qu'il veut aller nager dans la piscine.",
-          "Dans l'entrée, juste devant la porte de la maison.",
-          "C'est son papa Rafael qui l'aide à s'habiller."
+          "Pour aller à la piscine.",
+          "Devant la maison.",
+          "Avec son papa."
         ],
-        thinkAloud: "« Je vois le mot rouge <strong>Pourquoi</strong> : je cherche donc une <strong>raison</strong> dans le petit texte. Relisons la fin : <em>parce qu'il fait très froid dehors</em> et qu'une grosse neige tombe ! »",
-        explanation: "Dans le texte : il met son gros manteau « parce qu'il fait très froid dehors » sous la neige ! ❄️"
+        thinkAloud: "« Je vois <strong>Pourquoi</strong> : je cherche la raison après <em>parce que</em> ! »",
+        explanation: "Parce qu'il fait très froid dehors ! ❄️"
       },
       {
         id: 2,
-        storyTitle: "🚌 Petit texte 2 — En route vers l'école",
-        story: "Tous les matins à sept heures et demie, le grand autobus jaune s'arrête au coin de la rue. Monsieur Karim, le chauffeur souriant, conduit les élèves jusqu'à la grille de l'école parce que l'école est loin.",
-        question: "Qui conduit le grand autobus jaune jusqu'à l'école ?",
+        storyTitle: "🚌 Texte 2 — L'autobus",
+        story: "À huit heures, l'autobus jaune s'arrête dans la rue. Monsieur Karim conduit les élèves à l'école.",
+        question: "Qui conduit l'autobus jaune ?",
         keyword: "qui",
-        answer: "Monsieur Karim, le chauffeur souriant.",
+        answer: "Monsieur Karim.",
         distractors: [
-          "Devant la grande grille de l'école.",
-          "Tous les matins à sept heures et demie.",
-          "Parce que l'école est trop loin pour marcher."
+          "Devant l'école.",
+          "À huit heures.",
+          "Parce que c'est loin."
         ],
-        thinkAloud: "« Le mot vert <strong>Qui</strong> me demande de trouver une <strong>personne</strong> dans l'histoire. Qui est au volant de l'autobus dans le texte ? »",
-        explanation: "Dans le texte, la personne qui conduit l'autobus est « Monsieur Karim, le chauffeur souriant » ! 🚌"
+        thinkAloud: "« Je vois <strong>Qui</strong> : je cherche une personne ! »",
+        explanation: "C'est Monsieur Karim ! 🚌"
       },
       {
         id: 3,
-        storyTitle: "🏴‍☠️ Petit texte 3 — Le secret des pirates",
-        story: "Pendant une nuit sans lune, le vieux capitaine et ses pirates ont débarqué sur une île. Pour protéger leurs pièces d'or, ils ont caché le coffre au fond d'une grotte secrète derrière la cascade.",
-        question: "Où les pirates ont-ils caché le coffre rempli de pièces d'or ?",
+        storyTitle: "🏴‍☠️ Texte 3 — Les pirates",
+        story: "La nuit, les pirates arrivent sur une île. Ils cachent leur coffre d'or dans une grotte derrière l'eau.",
+        question: "Où les pirates cachent-ils le coffre ?",
         keyword: "ou",
-        answer: "Au fond d'une grotte secrète derrière la cascade.",
+        answer: "Dans une grotte derrière l'eau.",
         distractors: [
-          "Au sommet d'un grand palmier sur la plage.",
-          "Le vieux capitaine et son équipage de pirates.",
-          "Pour protéger leurs pièces d'or des autres marins."
+          "En haut d'un arbre.",
+          "Les pirates.",
+          "Pendant la nuit."
         ],
-        thinkAloud: "« Le mot violet <strong>Où</strong> cherche un <strong>endroit</strong> précis dans le texte. Cherchons l'endroit où se trouve le coffre : sur la plage ou derrière la cascade ? »",
-        explanation: "Le texte précise bien le lieu : « au fond d'une grotte secrète derrière la cascade » ! 🏴‍☠️"
+        thinkAloud: "« Je vois <strong>Où</strong> : je cherche un endroit ! »",
+        explanation: "Dans une grotte derrière l'eau ! 🏴‍☠️"
       },
       {
         id: 4,
-        storyTitle: "🦉 Petit texte 4 — Les oiseaux de la forêt",
-        story: "Toute la journée, les grands hiboux blancs dorment en haut d'un vieux chêne. Dès que la nuit tombe et que la lune brille, ils sortent de leur nid pour chasser car ils voient très bien dans le noir.",
-        question: "Quand les hiboux sortent-ils de leur nid pour chasser ?",
+        storyTitle: "🦉 Texte 4 — Les hiboux",
+        story: "Le jour, les hiboux dorment dans un grand arbre. Quand la nuit tombe, ils sortent pour chasser.",
+        question: "Quand les hiboux sortent-ils chasser ?",
         keyword: "quand",
-        answer: "Dès que la nuit tombe et que la lune brille.",
+        answer: "Quand la nuit tombe.",
         distractors: [
-          "À midi, quand le soleil chauffe la forêt.",
-          "En haut des branches d'un vieux chêne.",
-          "Car ils voient très bien dans le noir."
+          "À midi au soleil.",
+          "Dans un grand arbre.",
+          "Les hiboux blancs."
         ],
-        thinkAloud: "« Le mot brun <strong>Quand</strong> me demande le <strong>moment</strong> où les hiboux sortent. Attention : le jour ils dorment, alors à quel moment sortent-ils chasser ? »",
-        explanation: "Dans le texte : le jour ils dorment, et ils sortent « dès que la nuit tombe et que la lune brille » ! 🦉"
+        thinkAloud: "« Je vois <strong>Quand</strong> : je cherche le moment ! »",
+        explanation: "Quand la nuit tombe ! 🦉"
       },
       {
         id: 5,
-        storyTitle: "🍅 Petit texte 5 — Le potager de grand-maman",
-        story: "À la fin de l'après-midi, le soleil d'été a séché la terre du jardin derrière la maison. Grand-maman remplit son arrosoir et arrose les plants du potager pour aider les tomates et les fraises à bien pousser.",
-        question: "Pourquoi grand-maman arrose-t-elle les plants du potager ?",
+        storyTitle: "🍅 Texte 5 — Le jardin",
+        story: "La terre du jardin est très sèche. Grand-maman arrose les plants pour aider les tomates à pousser.",
+        question: "Pourquoi grand-maman arrose-t-elle le jardin ?",
         keyword: "pourquoi",
-        answer: "Pour aider les tomates et les fraises à bien pousser.",
+        answer: "Pour aider les tomates à pousser.",
         distractors: [
-          "Pour laver la voiture dans l'entrée.",
-          "Dans le grand jardin derrière la maison.",
-          "À la fin de l'après-midi en été."
+          "Pour laver l'auto.",
+          "Dans le jardin.",
+          "En été."
         ],
-        thinkAloud: "« Le mot rouge <strong>Pourquoi</strong> cherche le <strong>but</strong> (« Pour... » ou « Parce que... »). Regardons la dernière phrase du petit texte ! »",
-        explanation: "Dans le texte, grand-maman arrose le potager « pour aider les tomates et les fraises à bien pousser » ! 🌱"
+        thinkAloud: "« Je vois <strong>Pourquoi</strong> : je regarde après le mot <em>pour</em> ! »",
+        explanation: "Pour aider les tomates à pousser ! 🌱"
       },
       {
         id: 6,
-        storyTitle: "⛺ Petit texte 6 — Vacances en nature",
-        story: "Au début des vacances, avant le coucher du soleil, Rafael et Philippe arrivent au parc national. Ils installent leur grande tente sur l'herbe verte tout près du lac tranquille parce qu'ils adorent dormir en nature.",
-        question: "Où Rafael et Philippe installent-ils la grande tente ?",
+        storyTitle: "⛺ Texte 6 — Le camping",
+        story: "En vacances, Rafael et Philippe arrivent au parc. Ils posent leur tente sur l'herbe près du lac.",
+        question: "Où posent-ils la tente ?",
         keyword: "ou",
-        answer: "Sur l'herbe verte, tout près du lac tranquille.",
+        answer: "Sur l'herbe près du lac.",
         distractors: [
-          "Au milieu du stationnement en pierre.",
-          "Au début des vacances, avant le coucher du soleil.",
-          "Parce qu'ils adorent dormir en nature."
+          "Dans la rue.",
+          "En vacances.",
+          "Rafael et Philippe."
         ],
-        thinkAloud: "« Le mot violet <strong>Où</strong> cherche un <strong>lieu</strong>. Relisons la deuxième phrase pour voir à quel endroit exact ils posent la tente ! »",
-        explanation: "Le petit texte indique l'endroit exact : « sur l'herbe verte tout près du lac tranquille » ! ⛺"
+        thinkAloud: "« Je vois <strong>Où</strong> : je cherche le lieu de la tente ! »",
+        explanation: "Sur l'herbe près du lac ! ⛺"
       },
       {
         id: 7,
-        storyTitle: "🐶 Petit texte 7 — Bobo à la patte",
-        story: "Hier après-midi au parc, le petit chien Biscuit a marché sur une petite épine pointue. À la clinique vétérinaire, la docteure Julie a nettoyé sa patte et lui a posé un joli bandage bleu.",
-        question: "Qui a soigné la patte blessée du petit chien Biscuit ?",
+        storyTitle: "🐶 Texte 7 — Le petit chien",
+        story: "Hier au parc, le chien Biscuit s'est blessé à la patte. La docteure Julie soigne sa patte avec un bandage.",
+        question: "Qui soigne la patte de Biscuit ?",
         keyword: "qui",
-        answer: "La docteure Julie, à la clinique vétérinaire.",
+        answer: "La docteure Julie.",
         distractors: [
-          "Hier après-midi, pendant sa promenade.",
-          "À côté du parc municipal.",
-          "Parce qu'il a marché sur une petite épine pointue."
+          "Hier au parc.",
+          "Avec un bandage.",
+          "Sur une épine."
         ],
-        thinkAloud: "« Le mot vert <strong>Qui</strong> cherche la <strong>personne</strong> qui a soigné Biscuit. Cherchons le nom de cette personne dans la deuxième phrase ! »",
-        explanation: "C'est « la docteure Julie » qui a nettoyé sa patte et posé le bandage ! 🐶"
+        thinkAloud: "« Je vois <strong>Qui</strong> : je cherche le nom de la personne ! »",
+        explanation: "C'est la docteure Julie ! 🐶"
       },
       {
         id: 8,
-        storyTitle: "🎂 Petit texte 8 — Joyeux anniversaire !",
-        story: "Toute la famille est réunie autour de la table du salon pour célébrer la fête de Philippe. Dès qu'il a soufflé toutes les bougies de son gâteau au chocolat, Philippe ouvre enfin ses cadeaux emballés !",
-        question: "Quand Philippe ouvre-t-il ses cadeaux emballés ?",
+        storyTitle: "🎂 Texte 8 — La fête",
+        story: "La famille fête Philippe dans le salon. Après avoir soufflé ses bougies, Philippe ouvre ses cadeaux !",
+        question: "Quand Philippe ouvre-t-il ses cadeaux ?",
         keyword: "quand",
-        answer: "Dès qu'il a soufflé toutes les bougies de son gâteau.",
+        answer: "Après avoir soufflé ses bougies.",
         distractors: [
-          "Le matin avant le déjeuner, tout seul.",
-          "Autour de la grande table du salon.",
-          "Parce que toute la famille célèbre sa fête."
+          "Le matin au lit.",
+          "Dans le salon.",
+          "Avec sa famille."
         ],
-        thinkAloud: "« Le mot brun <strong>Quand</strong> cherche le <strong>moment précis</strong>. Est-ce qu'il ouvre ses cadeaux le matin, ou juste après avoir soufflé ses bougies ? »",
-        explanation: "Le texte raconte que Philippe les ouvre « dès qu'il a soufflé toutes les bougies de son gâteau » ! 🎂"
+        thinkAloud: "« Je vois <strong>Quand</strong> : je cherche à quel moment il les ouvre ! »",
+        explanation: "Après avoir soufflé ses bougies ! 🎂"
       },
       {
         id: 9,
-        storyTitle: "👩‍🚀 Petit texte 9 — Sortie dans l'espace",
-        story: "Ce matin, la commandante Thomas sort à l'extérieur de la station spatiale pour réparer une antenne. Comme il n'y a pas d'air autour de la Terre, elle porte un casque spatial car elle a besoin d'oxygène pour respirer.",
-        question: "Pourquoi l'astronaute porte-t-elle un casque spatial ?",
+        storyTitle: "👩‍🚀 Texte 9 — Dans l'espace",
+        story: "Dans l'espace, il n'y a pas d'air. L'astronaute porte un casque car elle a besoin d'air pour respirer.",
+        question: "Pourquoi porte-t-elle un casque ?",
         keyword: "pourquoi",
-        answer: "Car elle a besoin d'oxygène pour respirer dans l'espace.",
+        answer: "Car elle a besoin d'air pour respirer.",
         distractors: [
-          "Car elle veut écouter de la musique très fort.",
-          "À l'extérieur de la station spatiale.",
-          "Ce matin, pendant qu'elle répare l'antenne."
+          "Pour écouter de la musique.",
+          "Dans l'espace.",
+          "Ce matin."
         ],
-        thinkAloud: "« Le mot rouge <strong>Pourquoi</strong> demande la <strong>cause</strong>. Regardons après le petit mot <em>car</em> à la fin du texte ! »",
-        explanation: "Dans l'espace il n'y a pas d'air : elle porte son casque « car elle a besoin d'oxygène pour respirer » ! 🚀"
+        thinkAloud: "« Je vois <strong>Pourquoi</strong> : je regarde après le mot <em>car</em> ! »",
+        explanation: "Car elle a besoin d'air pour respirer ! 🚀"
       },
       {
         id: 10,
-        storyTitle: "🐿️ Petit texte 10 — Les provisions d'automne",
-        story: "À la fin de l'automne, avant la première neige, le petit écureuil roux ramasse beaucoup de noisettes. Pour ne pas manquer de nourriture en hiver, il les cache dans le creux d'un grand chêne au milieu du bois.",
-        question: "Où l'écureuil roux cache-t-il ses provisions de noisettes ?",
+        storyTitle: "🐿️ Texte 10 — L'écureuil",
+        story: "Avant l'hiver, l'écureuil ramasse plein de noix. Il les cache dans le trou d'un vieil arbre.",
+        question: "Où l'écureuil cache-t-il ses noix ?",
         keyword: "ou",
-        answer: "Dans le creux d'un grand chêne au milieu du bois.",
+        answer: "Dans le trou d'un vieil arbre.",
         distractors: [
-          "Sous le tapis de l'entrée de la maison.",
-          "À la fin de l'automne, avant la première neige.",
-          "Pour ne pas manquer de nourriture en hiver."
+          "Dans la maison.",
+          "Avant l'hiver.",
+          "Pour manger l'hiver."
         ],
-        thinkAloud: "« Le mot violet <strong>Où</strong> cherche la <strong>cachette</strong> (un lieu). Lisons bien la fin de la deuxième phrase ! »",
-        explanation: "Le texte dit qu'il les cache « dans le creux d'un grand chêne au milieu du bois » ! 🐿️"
+        thinkAloud: "« Je vois <strong>Où</strong> : je cherche sa cachette ! »",
+        explanation: "Dans le trou d'un vieil arbre ! 🐿️"
       },
       {
         id: 11,
-        storyTitle: "⚽ Petit texte 11 — Le but de la victoire",
-        story: "Sur le terrain du quartier, le match de soccer est à égalité à la dernière minute. Soudain, Léo, le capitaine de l'équipe bleue, tire fort dans le filet et marque le dernier but pour gagner la médaille d'or !",
-        question: "Qui a marqué le dernier but pendant le match de soccer ?",
+        storyTitle: "⚽ Texte 11 — Le but",
+        story: "C'est la fin du match de soccer. Léo tire fort dans le ballon et marque le but gagnant !",
+        question: "Qui marque le but gagnant ?",
         keyword: "qui",
-        answer: "Léo, le capitaine de l'équipe bleue.",
+        answer: "Léo.",
         distractors: [
-          "Sur le grand terrain de soccer du quartier.",
-          "À la toute dernière minute du match.",
-          "Pour faire gagner la médaille d'or à son équipe."
+          "Sur le terrain.",
+          "À la fin du match.",
+          "Dans le ballon."
         ],
-        thinkAloud: "« Le mot vert <strong>Qui</strong> cherche le <strong>joueur</strong> qui a tiré dans le filet. Trouvons son prénom dans la deuxième phrase ! »",
-        explanation: "Dans le petit texte, c'est « Léo, le capitaine de l'équipe bleue » qui marque le but gagnant ! ⚽"
+        thinkAloud: "« Je vois <strong>Qui</strong> : je cherche le prénom du joueur ! »",
+        explanation: "C'est Léo ! ⚽"
       },
       {
         id: 12,
-        storyTitle: "🚗 Petit texte 12 — Retour en voiture",
-        story: "Maman conduit prudemment sur la route de la montagne en revenant du chalet. Dès que le soleil se couche et qu'il commence à faire noir, elle allume les phares de la voiture pour bien voir le chemin.",
-        question: "Quand maman allume-t-elle les phares de la voiture ?",
+        storyTitle: "🚗 Texte 12 — En auto",
+        story: "Maman conduit sur la route du chalet. Dès qu'il fait noir, elle allume les lumières de l'auto.",
+        question: "Quand maman allume-t-elle les lumières ?",
         keyword: "quand",
-        answer: "Dès que le soleil se couche et qu'il commence à faire noir.",
+        answer: "Dès qu'il fait noir.",
         distractors: [
-          "En plein midi sous le grand soleil.",
-          "Sur la longue route de la montagne.",
-          "Pour bien voir le chemin devant la voiture."
+          "En plein midi.",
+          "Sur la route.",
+          "Pour bien voir."
         ],
-        thinkAloud: "« Le mot brun <strong>Quand</strong> demande à quel <strong>moment</strong> elle allume les phares. Regardons le début de la deuxième phrase ! »",
-        explanation: "Elle allume les phares « dès que le soleil se couche et qu'il commence à faire noir » ! 🚗"
+        thinkAloud: "« Je vois <strong>Quand</strong> : je cherche le moment ! »",
+        explanation: "Dès qu'il fait noir ! 🚗"
       }
     ];
 
     /* =====================================================================
-       1B. MOTS NOUVEAUX EN CONTEXTE (Recommandation Orthophoniste #2)
-       Vocabulaire accessible et concret, déductible par les indices du texte,
-       avec modèle « Réfléchir à voix haute » pour Parent + Philippe !
+       1B. MOTS NOUVEAUX EN CONTEXTE (Version simple, phrases courtes)
        ===================================================================== */
     const VOCAB_CONTEXT_ITEMS = [
       {
         id: 1,
-        storyTitle: "⚽ Petit texte 1 — Après le grand match",
+        storyTitle: "⚽ Mot 1 — Après le sport",
         word: "épuisé",
         wordType: "Adjectif",
-        story: "Philippe a couru pendant tout le match de soccer sans jamais s'arrêter. En rentrant à la maison, il est épuisé : il bâille très fort et s'endort tout de suite sur le divan.",
-        clues: ["couru pendant tout le match", "bâille très fort", "s'endort tout de suite"],
-        thinkAloud: "« Je vois le mot nouveau <strong>épuisé</strong>. Regardons les indices autour : Philippe a <em>couru pendant tout le match</em>, ensuite il <em>bâille très fort</em> et il <em>s'endort tout de suite</em>. Quand mon corps bâille et s'endort après le sport, comment je me sens ? Je suis très fatigué ! »",
-        question: "Grâce aux indices du texte, que veut dire le mot « épuisé » ?",
-        answer: "Très fatigué, sans énergie.",
+        story: "Philippe a couru tout le match. À la maison, il est épuisé : il bâille et s'endort vite.",
+        clues: ["couru tout le match", "bâille", "s'endort vite"],
+        thinkAloud: "« Il a couru, il bâille et il dort ➔ il est très fatigué ! »",
+        question: "Que veut dire « épuisé » ?",
+        answer: "Très fatigué.",
         distractors: [
-          "Plein d'énergie pour courir encore.",
-          "Très fâché contre l'arbitre.",
-          "Prêt à manger un gros dessert."
+          "Plein d'énergie.",
+          "Très fâché.",
+          "Prêt à courir."
         ],
-        explanation: "Bravo ! Les indices « couru tout le match », « bâille fort » et « s'endort » montrent que « épuisé » veut dire très fatigué ! 💪"
+        explanation: "Épuisé = très fatigué ! 💪"
       },
       {
         id: 2,
-        storyTitle: "🍝 Petit texte 2 — L'heure du dîner",
+        storyTitle: "🍝 Mot 2 — Midi",
         word: "affamé",
         wordType: "Adjectif",
-        story: "Il est presque midi et Lucas n'a rien mangé depuis son réveil. Son ventre gargouille très fort : il est affamé et rêve d'une grosse assiette de pâtes chaudes.",
-        clues: ["n'a rien mangé", "Son ventre gargouille très fort", "rêve d'une grosse assiette de pâtes"],
-        thinkAloud: "« Cherchons ce que veut dire <strong>affamé</strong> ! Le texte dit que Lucas <em>n'a rien mangé</em>, que <em>son ventre gargouille très fort</em> et qu'il <em>rêve de pâtes chaudes</em>. Quand mon ventre gargouille avant midi, qu'est-ce que je ressens ? »",
-        question: "Dans cette histoire, que veut dire être « affamé » ?",
+        story: "Lucas n'a rien mangé ce matin. Son ventre fait du bruit : il est affamé et veut des pâtes.",
+        clues: ["n'a rien mangé", "Son ventre fait du bruit", "veut des pâtes"],
+        thinkAloud: "« Il n'a rien mangé et veut des pâtes ➔ il a très faim ! »",
+        question: "Que veut dire « affamé » ?",
         answer: "Avoir très faim.",
         distractors: [
-          "Avoir très sommeil.",
-          "Avoir trop mangé de bonbons.",
-          "Avoir très froid aux mains."
+          "Avoir sommeil.",
+          "Avoir trop mangé.",
+          "Avoir froid."
         ],
-        explanation: "Exactement ! Le ventre qui gargouille parce qu'on n'a rien mangé nous fait deviner que « affamé » veut dire avoir très faim ! 🍝"
+        explanation: "Affamé = avoir très faim ! 🍝"
       },
       {
         id: 3,
-        storyTitle: "🥶 Petit texte 3 — Une journée de janvier",
+        storyTitle: "🥶 Mot 3 — En hiver",
         word: "glacial",
         wordType: "Adjectif",
-        story: "En plein mois de janvier, un vent glacial souffle dans la cour d'école. Même avec sa grosse tuque et ses mitaines épaisses, le bout du nez de Philippe gèle en quelques secondes !",
-        clues: ["En plein mois de janvier", "grosse tuque et ses mitaines", "le bout du nez de Philippe gèle"],
-        thinkAloud: "« On lit un <em>vent</em> <strong>glacial</strong>. Quels indices nous aident ? C'est en <em>janvier</em>, Philippe porte sa <em>tuque et ses mitaines</em>, et <em>le bout de son nez gèle</em> ! Alors comment est ce vent ? »",
-        question: "D'après le petit texte, que veut dire un vent « glacial » ?",
-        answer: "Un vent extrêmement froid.",
+        story: "En janvier, un vent glacial souffle dehors. Même avec sa tuque, le nez de Philippe gèle !",
+        clues: ["En janvier", "tuque", "le nez de Philippe gèle"],
+        thinkAloud: "« C'est en janvier et son nez gèle ➔ il fait très froid ! »",
+        question: "Que veut dire un vent « glacial » ?",
+        answer: "Très froid.",
         distractors: [
-          "Un vent chaud comme en été.",
-          "Un vent doux qui sent les fleurs.",
-          "Une journée sans aucun vent."
+          "Chaud comme l'été.",
+          "Sans aucun vent.",
+          "Qui sent les fleurs."
         ],
-        explanation: "Super déduction ! « Glacial » vient de « glace » : avec janvier, les mitaines et le nez qui gèle, on comprend que c'est extrêmement froid ! ❄️"
+        explanation: "Glacial = très froid (comme la glace) ! ❄️"
       },
       {
         id: 4,
-        storyTitle: "🐞 Petit texte 4 — Dans l'herbe du jardin",
+        storyTitle: "🐞 Mot 4 — Sur une feuille",
         word: "minuscule",
         wordType: "Adjectif",
-        story: "Sur une feuille verte, Clara découvre un insecte minuscule. Il est si petit qu'elle doit prendre une loupe pour réussir à le voir !",
-        clues: ["Il est si petit", "prendre une loupe pour réussir à le voir"],
-        thinkAloud: "« Que veut dire <strong>minuscule</strong> ? Regardons la phrase juste après : <em>il est si petit qu'elle doit prendre une loupe pour le voir</em> ! La phrase suivante nous donne presque la définition ! »",
-        question: "Grâce au contexte, que signifie le mot « minuscule » ?",
-        answer: "Tout petit, vraiment très petit.",
+        story: "Clara voit un insecte minuscule. Il est si petit qu'elle prend une loupe pour le voir !",
+        clues: ["si petit", "prend une loupe pour le voir"],
+        thinkAloud: "« Il est si petit qu'il faut une loupe ➔ tout petit ! »",
+        question: "Que veut dire « minuscule » ?",
+        answer: "Tout petit.",
         distractors: [
-          "Immense comme un éléphant.",
-          "Qui vole très vite dans le ciel.",
-          "Qui fait beaucoup de bruit."
+          "Très gros.",
+          "Très rapide.",
+          "Très bruyant."
         ],
-        explanation: "Génial ! L'indice « si petit qu'elle doit prendre une loupe » prouve que « minuscule » veut dire tout petit ! 🔍"
+        explanation: "Minuscule = tout petit ! 🔍"
       },
       {
         id: 5,
-        storyTitle: "🌧️ Petit texte 5 — Sous la grosse pluie",
+        storyTitle: "🌧️ Mot 5 — Sous la pluie",
         word: "trempé",
         wordType: "Adjectif",
-        story: "Le petit chien a couru dehors sous la grosse pluie d'orage sans abri. En entrant dans la maison, son poil est trempé et laisse des flaques d'eau partout sur le plancher.",
-        clues: ["sous la grosse pluie d'orage", "laisse des flaques d'eau partout"],
-        thinkAloud: "« Le poil du chien est <strong>trempé</strong>. Pourquoi ? Parce qu'il a couru <em>sous la grosse pluie</em> et qu'il fait <em>des flaques d'eau partout sur le plancher</em> ! Comment est son poil s'il coule plein d'eau ? »",
-        question: "D'après les indices de l'histoire, que veut dire « trempé » ?",
-        answer: "Complètement mouillé.",
+        story: "Le chien a couru sous la grosse pluie. Son poil est trempé et fait des flaques d'eau par terre.",
+        clues: ["grosse pluie", "flaques d'eau par terre"],
+        thinkAloud: "« Il sort de la pluie et coule d'eau ➔ tout mouillé ! »",
+        question: "Que veut dire « trempé » ?",
+        answer: "Tout mouillé.",
         distractors: [
-          "Complètement sec et tout chaud.",
-          "Tout propre et bien brossé.",
-          "Caché sous la table du salon."
+          "Bien sec.",
+          "Tout propre.",
+          "Caché sous le lit."
         ],
-        explanation: "Bravo ! La grosse pluie et les flaques d'eau sur le plancher nous montrent que « trempé » veut dire complètement mouillé ! 🌧️"
+        explanation: "Trempé = tout mouillé ! 🌧️"
       },
       {
         id: 6,
-        storyTitle: "🚲 Petit texte 6 — À vélo au coin de la rue",
+        storyTitle: "🚲 Mot 6 — À vélo",
         word: "prudent",
         wordType: "Adjectif",
-        story: "Avant de traverser la rue avec son vélo, Philippe met son casque, s'arrête au coin du trottoir et regarde bien des deux côtés. Il est prudent pour éviter tout accident.",
-        clues: ["met son casque", "s'arrête au coin du trottoir", "regarde bien des deux côtés", "éviter tout accident"],
-        thinkAloud: "« Philippe est <strong>prudent</strong>. Regardons tout ce qu'il fait : il <em>met son casque</em>, il <em>s'arrête</em>, et il <em>regarde bien des deux côtés pour éviter un accident</em>. Comment appelle-t-on quelqu'un qui agit comme ça ? »",
-        question: "Dans ce petit texte, que veut dire être « prudent » ?",
-        answer: "Faire bien attention pour rester en sécurité.",
+        story: "Philippe met son casque et regarde des deux côtés avant de traverser. Il est prudent.",
+        clues: ["met son casque", "regarde des deux côtés"],
+        thinkAloud: "« Il met son casque et regarde bien ➔ il fait attention ! »",
+        question: "Que veut dire « prudent » ?",
+        answer: "Qui fait bien attention.",
         distractors: [
-          "Rouler le plus vite possible sans regarder.",
-          "Avoir peur de monter sur un vélo.",
-          "Oublier son casque à la maison."
+          "Qui roule sans regarder.",
+          "Qui a peur du vélo.",
+          "Qui oublie son casque."
         ],
-        explanation: "Exactement ! S'arrêter et regarder des deux côtés montre qu'être « prudent », c'est faire bien attention au danger ! 🚲"
+        explanation: "Prudent = faire bien attention ! 🚲"
       },
       {
         id: 7,
-        storyTitle: "🎢 Petit texte 7 — Une belle surprise",
+        storyTitle: "🎢 Mot 7 — Les manèges",
         word: "ravi",
         wordType: "Adjectif",
-        story: "Papa annonce à Philippe qu'ils vont passer la journée au parc de manèges samedi. Philippe saute de joie dans le salon avec un immense sourire : il est ravi !",
-        clues: ["parc de manèges", "saute de joie", "immense sourire"],
-        thinkAloud: "« Philippe est <strong>ravi</strong> ! Regardons comment il réagit : il <em>saute de joie</em> et il a un <em>immense sourire</em> parce qu'il va aux manèges. Quelle émotion ressent-il ? »",
-        question: "Grâce aux indices du texte, que veut dire être « ravi » ?",
-        answer: "Être très content et plein de joie.",
+        story: "Papa amène Philippe aux manèges samedi. Philippe saute de joie avec un grand sourire : il est ravi !",
+        clues: ["manèges", "saute de joie", "grand sourire"],
+        thinkAloud: "« Il saute de joie et sourit ➔ il est très content ! »",
+        question: "Que veut dire « ravi » ?",
+        answer: "Très content.",
         distractors: [
-          "Être triste et avoir envie de pleurer.",
-          "Être très ennuyé de rester à la maison.",
-          "Être surpris par un gros bruit."
+          "Triste.",
+          "Fatigué.",
+          "En colère."
         ],
-        explanation: "Super ! « Saute de joie » et « immense sourire » nous font deviner tout de suite que « ravi » veut dire très content ! 🌟"
+        explanation: "Ravi = très content ! 🌟"
       },
       {
         id: 8,
-        storyTitle: "🏺 Petit texte 8 — Attention en marchant !",
+        storyTitle: "🏺 Mot 8 — Le vase",
         word: "fragile",
         wordType: "Adjectif",
-        story: "Maman transporte le vase en verre fin très doucement avec ses deux mains. Elle marche lentement car ce vase est fragile et pourrait se casser en mille morceaux s'il tombe.",
-        clues: ["vase en verre fin", "très doucement avec ses deux mains", "se casser en mille morceaux"],
-        thinkAloud: "« Le vase est <strong>fragile</strong>. Pourquoi maman le tient-elle à deux mains ? Le texte explique : il est <em>en verre fin</em> et il pourrait <em>se casser en mille morceaux s'il tombe</em> ! »",
-        question: "Que veut dire le mot « fragile » dans cette histoire ?",
-        answer: "Qui peut se casser facilement.",
+        story: "Maman tient le vase en verre doucement à deux mains. Ce vase est fragile : il peut vite se casser.",
+        clues: ["vase en verre", "doucement à deux mains", "peut vite se casser"],
+        thinkAloud: "« C'est en verre et ça peut vite se casser ! »",
+        question: "Que veut dire « fragile » ?",
+        answer: "Qui se casse facilement.",
         distractors: [
-          "Qui est très lourd comme une grosse roche.",
-          "Qui est solide et impossible à briser.",
-          "Qui est rempli de jolies fleurs rouges."
+          "Très lourd.",
+          "Très solide.",
+          "Plein d'eau."
         ],
-        explanation: "Parfait ! L'indice « pourrait se casser en mille morceaux » explique clairement le sens de « fragile » ! 🏺"
+        explanation: "Fragile = qui se casse facilement ! 🏺"
       },
       {
         id: 9,
-        storyTitle: "⛈️ Petit texte 9 — L'averse au parc",
+        storyTitle: "⛈️ Mot 9 — L'orage",
         word: "abri",
         wordType: "Nom",
-        story: "Tout à coup, une grosse pluie se met à tomber sur le terrain de jeu. Les enfants courent vite sous un petit toit en bois : cet abri les garde bien au sec en attendant le soleil.",
-        clues: ["grosse pluie", "courent vite sous un petit toit en bois", "les garde bien au sec"],
-        thinkAloud: "« Cherchons ce qu'est un <strong>abri</strong>. Il pleut fort, les enfants vont <em>sous un petit toit en bois</em>, et <em>cet abri les garde bien au sec</em>. Alors, à quoi sert un abri ? »",
-        question: "D'après le petit texte, qu'est-ce qu'un « abri » ?",
-        answer: "Un endroit où l'on se met pour se protéger (de la pluie ou du froid).",
+        story: "Il pleut fort au parc. Les enfants vont sous un petit toit : cet abri les garde au sec.",
+        clues: ["Il pleut fort", "sous un petit toit", "les garde au sec"],
+        thinkAloud: "« Le petit toit les garde au sec ➔ un endroit qui protège ! »",
+        question: "Qu'est-ce qu'un « abri » ?",
+        answer: "Un endroit pour se protéger.",
         distractors: [
-          "Un jeu de glissade au milieu du parc.",
-          "Un gros nuage gris rempli de pluie.",
-          "Une paire de bottes en caoutchouc."
+          "Une glissade.",
+          "Un gros nuage.",
+          "Des bottes de pluie."
         ],
-        explanation: "Bravo ! Le petit toit en bois qui « garde bien au sec » montre qu'un « abri » est un endroit pour se protéger ! ⛺"
+        explanation: "Un abri = un endroit pour se protéger ! ⛺"
       },
       {
         id: 10,
-        storyTitle: "🚧 Petit texte 10 — Travaux dans la rue",
+        storyTitle: "🚧 Mot 10 — Dans la rue",
         word: "vacarme",
         wordType: "Nom",
-        story: "Devant la maison, deux gros camions klaxonnent pendant qu'une machine perce l'asphalte. Philippe se bouche vite les deux oreilles à cause de ce vacarme !",
-        clues: ["deux gros camions klaxonnent", "machine perce l'asphalte", "se bouche vite les deux oreilles"],
-        thinkAloud: "« Pourquoi Philippe <em>se bouche-t-il vite les deux oreilles</em> ? Parce que les <em>camions klaxonnent</em> et qu'une <em>machine perce l'asphalte</em> ! Alors que veut dire ce <strong>vacarme</strong> ? »",
-        question: "Grâce aux indices du texte, qu'est-ce qu'un « vacarme » ?",
-        answer: "Un bruit très fort et désagréable.",
+        story: "Deux gros camions font du bruit devant la maison. Philippe se bouche les oreilles à cause de ce vacarme !",
+        clues: ["gros camions font du bruit", "se bouche les oreilles"],
+        thinkAloud: "« Il se bouche les oreilles ➔ c'est un très gros bruit ! »",
+        question: "Qu'est-ce qu'un « vacarme » ?",
+        answer: "Un bruit très fort.",
         distractors: [
-          "Un silence complet dans la rue.",
-          "Une douce chanson à la radio.",
-          "Une odeur de pain chaud."
+          "Un grand silence.",
+          "Une chanson douce.",
+          "Une bonne odeur."
         ],
-        explanation: "Exact ! Les klaxons et le geste de se boucher les oreilles prouvent qu'un « vacarme » est un très grand bruit ! 🔊"
+        explanation: "Un vacarme = un bruit très fort ! 🔊"
       },
       {
         id: 11,
-        storyTitle: "🧗 Petit texte 11 — Au mur de roche",
+        storyTitle: "🧗 Mot 11 — Le grand mur",
         word: "escalader",
         wordType: "Verbe",
-        story: "Au gymnase, Philippe attache son harnais de sécurité au pied du grand mur. En s'aidant de ses mains et de ses pieds sur les prises colorées, il réussit à escalader le mur jusqu'en haut !",
-        clues: ["au pied du grand mur", "En s'aidant de ses mains et de ses pieds", "jusqu'en haut"],
-        thinkAloud: "« Que fait Philippe quand il va <strong>escalader</strong> le mur ? Le texte dit qu'il part du bas et qu'en <em>s'aidant de ses mains et de ses pieds</em>, il va <em>jusqu'en haut</em> ! Quel mot simple veut dire la même chose ? »",
-        question: "Dans cette histoire, que veut dire « escalader » ?",
-        answer: "Grimper tout en haut à l'aide de ses mains et de ses pieds.",
+        story: "Avec ses mains et ses pieds, Philippe réussit à escalader le mur jusqu'en haut !",
+        clues: ["Avec ses mains et ses pieds", "jusqu'en haut"],
+        thinkAloud: "« Il monte avec ses mains et ses pieds jusqu'en haut ➔ grimper ! »",
+        question: "Que veut dire « escalader » ?",
+        answer: "Grimper tout en haut.",
         distractors: [
-          "Peindre un mur avec des couleurs vives.",
-          "Descendre rapidement un escalier en courant.",
-          "S'asseoir par terre pour se reposer."
+          "Peindre un mur.",
+          "Descendre vite.",
+          "S'asseoir par terre."
         ],
-        explanation: "Magnifique ! Les indices « mains et pieds » et « jusqu'en haut » montrent qu'« escalader » veut dire grimper ! 🧗"
+        explanation: "Escalader = grimper ! 🧗"
       },
       {
         id: 12,
-        storyTitle: "🍎 Petit texte 12 — À l'heure de la collation",
+        storyTitle: "🍎 Mot 12 — La pomme",
         word: "généreux",
         wordType: "Adjectif",
-        story: "À la récréation, Sam réalise tristement qu'il a oublié sa boîte à lunch. Comme son ami Léo est généreux, il coupe sa grande pomme rouge en deux et lui offre la moitié avec le sourire.",
-        clues: ["oublié sa boîte à lunch", "coupe sa grande pomme rouge en deux", "lui offre la moitié avec le sourire"],
-        thinkAloud: "« Pourquoi le texte dit-il que Léo est <strong>généreux</strong> ? Regardons ce qu'il fait : Sam n'a rien à manger, alors Léo <em>coupe sa pomme en deux et lui offre la moitié avec le sourire</em> ! »",
-        question: "D'après le texte, que veut dire être « généreux » ?",
-        answer: "Aimer partager et donner aux autres avec plaisir.",
+        story: "Sam a oublié sa collation. Léo est généreux : il coupe sa pomme en deux et lui en donne la moitié.",
+        clues: ["coupe sa pomme en deux", "lui en donne la moitié"],
+        thinkAloud: "« Il donne la moitié de sa pomme ➔ il aime partager ! »",
+        question: "Que veut dire « généreux » ?",
+        answer: "Qui aime partager et donner.",
         distractors: [
-          "Garder tous ses jouets et sa collation pour soi.",
-          "Avoir oublié son sac d'école à la maison.",
-          "Manger très vite avant la cloche."
+          "Qui garde tout pour lui.",
+          "Qui a oublié son sac.",
+          "Qui mange trop vite."
         ],
-        explanation: "Très bien vu ! Partager sa pomme avec le sourire montre qu'être « généreux », c'est aimer donner et partager ! 🍎"
+        explanation: "Généreux = qui aime partager ! 🍎"
       },
       {
         id: 13,
-        storyTitle: "🛶 Petit texte 13 — Matin au bord de l'eau",
+        storyTitle: "🛶 Mot 13 — Au bord du lac",
         word: "paisible",
         wordType: "Adjectif",
-        story: "Tôt le matin au chalet, il n'y a aucun bruit dans la forêt et aucune vague sur le lac. Tout est doux et paisible pendant que le village dort encore.",
-        clues: ["aucun bruit", "aucune vague sur le lac", "Tout est doux", "dort encore"],
-        thinkAloud: "« Tout est doux et <strong>paisible</strong>. Quels indices décrivent l'endroit ? Il n'y a <em>aucun bruit</em>, <em>aucune vague</em>, et le village <em>dort encore</em>. Comment est un endroit sans bruit ni agitation ? »",
-        question: "Grâce au contexte, que veut dire un endroit « paisible » ?",
-        answer: "Un endroit calme et tranquille, sans bruit.",
+        story: "Ce matin au lac, il n'y a aucun bruit et pas de vent. L'endroit est calme et paisible.",
+        clues: ["aucun bruit", "pas de vent", "calme"],
+        thinkAloud: "« Pas de bruit et calme ➔ tranquille ! »",
+        question: "Que veut dire « paisible » ?",
+        answer: "Calme et tranquille.",
         distractors: [
-          "Un endroit rempli de foule et de musique forte.",
-          "Un endroit dangereux pendant une tempête.",
-          "Un endroit très sombre où l'on ne voit rien."
+          "Plein de bruit.",
+          "Dangereux.",
+          "Tout noir."
         ],
-        explanation: "Bravo ! « Aucun bruit », « aucune vague » et « dort encore » nous font comprendre que « paisible » veut dire calme et tranquille ! 🛶"
+        explanation: "Paisible = calme et tranquille ! 🛶"
       },
       {
         id: 14,
-        storyTitle: "🦌 Petit texte 14 — Promenade en forêt",
+        storyTitle: "🦌 Mot 14 — En forêt",
         word: "apercevoir",
         wordType: "Verbe",
-        story: "En marchant doucement sur le sentier, Rafael regarde au loin entre les sapins. Soudain, il réussit à apercevoir les oreilles d'un chevreuil caché derrière un buisson !",
-        clues: ["regarde au loin entre les sapins", "les oreilles d'un chevreuil caché"],
-        thinkAloud: "« Rafael regarde au loin entre les sapins et réussit soudain à <strong>apercevoir</strong> les oreilles d'un chevreuil. Est-ce qu'il utilise ses oreilles, ses mains ou ses yeux pour faire ça ? »",
-        question: "Dans cette histoire, que veut dire le verbe « apercevoir » ?",
-        answer: "Réussir à voir quelque chose rapidement ou au loin.",
+        story: "Rafael regarde au loin entre les sapins. Il réussit à apercevoir les oreilles d'un chevreuil !",
+        clues: ["regarde au loin", "les oreilles d'un chevreuil"],
+        thinkAloud: "« Il regarde avec ses yeux au loin ➔ il réussit à voir ! »",
+        question: "Que veut dire « apercevoir » ?",
+        answer: "Réussir à voir.",
         distractors: [
-          "Nourrir un animal sauvage avec sa main.",
-          "Appeler quelqu'un en criant très fort.",
-          "Courir vite pour rentrer au chalet."
+          "Nourrir un animal.",
+          "Crier très fort.",
+          "Courir vite."
         ],
-        explanation: "Champion ! L'indice « regarde au loin entre les sapins » montre bien qu'« apercevoir » veut dire voir au loin ! 🦌"
+        explanation: "Apercevoir = réussir à voir ! 🦌"
       }
     ];
 
     /* =====================================================================
-       1C. MINI-HISTOIRES POUR « RELIER EN CONTEXTE » (Recommandation #1)
+       1C. MINI-HISTOIRES COURTES POUR « RELIER »
        ===================================================================== */
     const PAIRS_STORIES = [
       {
-        title: "🏕️ Histoire 1 — Le camping au bord du lac",
-        story: "Vendredi soir avant la nuit, papa Rafael et Philippe arrivent au terrain de camping. Ils montent la tente bleue tout près du lac tranquille. Ensuite, ils allument un petit feu de bois parce qu'ils veulent faire griller des guimauves sucrées !",
+        title: "🏕️ Histoire 1 — Le camping",
+        story: "Vendredi soir, papa Rafael et Philippe arrivent au camping. Ils posent la tente près du lac. Ils font un feu pour griller des guimauves !",
         pairs: [
-          { id: 1, question: "Qui arrive au terrain de camping ?", answer: "Papa Rafael et Philippe." },
-          { id: 2, question: "Où montent-ils la tente bleue ?", answer: "Tout près du lac tranquille." },
-          { id: 3, question: "Quand arrivent-ils au terrain de camping ?", answer: "Vendredi soir, avant la nuit." },
-          { id: 4, question: "Pourquoi allument-ils un petit feu de bois ?", answer: "Parce qu'ils veulent faire griller des guimauves." }
+          { id: 1, question: "Qui arrive au camping ?", answer: "Papa Rafael et Philippe." },
+          { id: 2, question: "Où posent-ils la tente ?", answer: "Près du lac." },
+          { id: 3, question: "Quand arrivent-ils ?", answer: "Vendredi soir." },
+          { id: 4, question: "Pourquoi font-ils un feu ?", answer: "Pour griller des guimauves." }
         ]
       },
       {
-        title: "🚀 Histoire 2 — Mission autour de la Lune",
-        story: "Ce matin à neuf heures, l'astronaute Julie flotte doucement dans le laboratoire de la fusée. Elle prend des photos par le grand hublot rond car la Lune brille juste devant elle !",
+        title: "🚀 Histoire 2 — Dans la fusée",
+        story: "Ce matin, l'astronaute Julie flotte dans la fusée. Elle prend des photos car la Lune brille devant elle !",
         pairs: [
-          { id: 1, question: "Qui flotte doucement dans la fusée ?", answer: "L'astronaute Julie." },
-          { id: 2, question: "Où l'astronaute flotte-t-elle ?", answer: "Dans le laboratoire de la fusée." },
-          { id: 3, question: "Quand prend-elle des photos ?", answer: "Ce matin à neuf heures." },
-          { id: 4, question: "Pourquoi prend-elle des photos par le hublot ?", answer: "Car la Lune brille juste devant elle." }
+          { id: 1, question: "Qui flotte dans la fusée ?", answer: "L'astronaute Julie." },
+          { id: 2, question: "Où flotte-t-elle ?", answer: "Dans la fusée." },
+          { id: 3, question: "Quand prend-elle des photos ?", answer: "Ce matin." },
+          { id: 4, question: "Pourquoi prend-elle des photos ?", answer: "Car la Lune brille." }
         ]
       },
       {
-        title: "⚽ Histoire 3 — La finale de soccer",
-        story: "Samedi après-midi, les joueurs de l'équipe verte courent vite sur le grand terrain de l'école. À la fin du match, ils sautent dans les bras de leur entraîneur pour fêter leur belle coupe dorée !",
+        title: "⚽ Histoire 3 — Le soccer",
+        story: "Samedi, l'équipe verte joue sur le terrain de l'école. À la fin, les joueurs sautent de joie pour fêter leur coupe !",
         pairs: [
-          { id: 1, question: "Qui court vite pendant la finale ?", answer: "Les joueurs de l'équipe verte." },
-          { id: 2, question: "Où les joueurs courent-ils ?", answer: "Sur le grand terrain de l'école." },
-          { id: 3, question: "Quand ce match a-t-il lieu ?", answer: "Samedi après-midi." },
-          { id: 4, question: "Pourquoi sautent-ils dans les bras de l'entraîneur ?", answer: "Pour fêter leur belle coupe dorée." }
+          { id: 1, question: "Qui joue au soccer ?", answer: "L'équipe verte." },
+          { id: 2, question: "Où jouent-ils ?", answer: "Sur le terrain de l'école." },
+          { id: 3, question: "Quand jouent-ils ?", answer: "Samedi." },
+          { id: 4, question: "Pourquoi sautent-ils de joie ?", answer: "Pour fêter leur coupe." }
         ]
       }
     ];
@@ -3121,12 +3433,14 @@
        6. TABS & DYSLEXIA TOOLBAR HELPERS
        ===================================================================== */
     function switchTab(tabName) {
+      stopSpeaking();
       document.getElementById('tab-quiz').style.display = tabName === 'quiz' ? 'block' : 'none';
       document.getElementById('tab-vocab').style.display = tabName === 'vocab' ? 'block' : 'none';
       document.getElementById('tab-imparfait').style.display = tabName === 'imparfait' ? 'block' : 'none';
       document.getElementById('tab-detective').style.display = tabName === 'detective' ? 'block' : 'none';
       document.getElementById('tab-dessus').style.display = tabName === 'dessus' ? 'block' : 'none';
       document.getElementById('tab-pairs').style.display = tabName === 'pairs' ? 'block' : 'none';
+      document.getElementById('tab-geo').style.display = tabName === 'geo' ? 'block' : 'none';
       document.getElementById('tab-science').style.display = tabName === 'science' ? 'block' : 'none';
       document.getElementById('tab-cheat').style.display = tabName === 'cheat' ? 'block' : 'none';
 
@@ -3136,8 +3450,15 @@
       document.getElementById('tab-detective-btn').classList.toggle('active', tabName === 'detective');
       document.getElementById('tab-dessus-btn').classList.toggle('active', tabName === 'dessus');
       document.getElementById('tab-pairs-btn').classList.toggle('active', tabName === 'pairs');
+      document.getElementById('tab-geo-btn').classList.toggle('active', tabName === 'geo');
       document.getElementById('tab-science-btn').classList.toggle('active', tabName === 'science');
       document.getElementById('tab-cheat-btn').classList.toggle('active', tabName === 'cheat');
+
+      const legendBar = document.getElementById('keyword-legend-bar');
+      if (legendBar) {
+        const usesKeywords = ['quiz', 'detective', 'pairs', 'cheat'].includes(tabName);
+        legendBar.style.display = usesKeywords ? 'flex' : 'none';
+      }
 
       if (tabName === 'vocab') {
         initVocabMode();
@@ -3149,6 +3470,8 @@
         initDetectiveMode();
       } else if (tabName === 'dessus') {
         initDessusMode();
+      } else if (tabName === 'geo') {
+        initGeoSection();
       } else if (tabName === 'science') {
         initScienceSection();
       }
@@ -4998,7 +5321,8 @@
       const v = IMPARFAIT_VERBS[idx];
       renderImparfaitVerbPills();
 
-      document.getElementById('imp-verb-title').textContent = `Verbe ${idx + 1} / ${IMPARFAIT_VERBS.length} : ${v.infinitive.toUpperCase()}`;
+      document.getElementById('imp-verb-title').innerHTML =
+        `Verbe ${idx + 1} / ${IMPARFAIT_VERBS.length} : <strong>${v.infinitive.toUpperCase()}</strong> <span class="imp-stem-pill" style="margin-left: 6px; font-size: calc(15px * var(--font-scale));">Reste pareil : ${v.stem}-</span>`;
       document.getElementById('imp-verb-tip').textContent = v.tip;
       document.getElementById('imp-verb-context').innerHTML = v.context;
 
@@ -5016,7 +5340,7 @@
         // Special impersonal board for FALLOIR (only Il -> fallait, plus 3 classic trap forms!)
         document.getElementById('imp-pairs-counter').textContent = 'Lien : 0 / 1';
         document.getElementById('imp-board-instruction').textContent =
-          '⚠️ Attention aux pièges ! « falloir » ne se conjugue qu\'avec « Il ». Relie « Il » à la seule vraie forme :';
+          '⚠️ « falloir » ne se conjugue qu\'avec « Il ». Relie « Il » à la bonne forme :';
 
         const subjCard = document.createElement('div');
         subjCard.className = 'pair-card';
@@ -5024,15 +5348,15 @@
         subjCard.dataset.pronoun = 'Il';
         subjCard.dataset.stem = 'fall';
         subjCard.dataset.ending = 'ait';
-        subjCard.innerHTML = `<span><strong>Il</strong> <em style="font-size:0.85em; color:#64748B;">(seul sujet possible !)</em></span>`;
+        subjCard.innerHTML = `<span><strong>Il</strong> <em style="font-size:0.85em; color:#64748B;">(seul sujet)</em></span>`;
         subjCard.onclick = () => selectImpSubj(subjCard);
         sCol.appendChild(subjCard);
 
         const rightForms = [
-          { conj: 'fallait', isTrap: false },
-          { conj: 'fallais', isTrap: true },
-          { conj: 'fallions', isTrap: true },
-          { conj: 'fallaient', isTrap: true }
+          { conj: 'fallait', stem: 'fall', ending: 'ait', isTrap: false },
+          { conj: 'fallais', stem: 'fall', ending: 'ais', isTrap: true },
+          { conj: 'fallions', stem: 'fall', ending: 'ions', isTrap: true },
+          { conj: 'fallaient', stem: 'fall', ending: 'aient', isTrap: true }
         ];
         shuffleArray(rightForms);
 
@@ -5040,8 +5364,10 @@
           const vCard = document.createElement('div');
           vCard.className = 'pair-card';
           vCard.dataset.conj = rf.conj;
+          vCard.dataset.stem = rf.stem;
+          vCard.dataset.ending = rf.ending;
           vCard.dataset.trap = rf.isTrap ? '1' : '0';
-          vCard.innerHTML = `<span>${rf.conj}</span>`;
+          vCard.innerHTML = `<span>${formatStemAndEnding(rf.stem, rf.ending)}</span>`;
           vCard.onclick = () => selectImpVerb(vCard);
           vCol.appendChild(vCard);
         });
@@ -5083,7 +5409,7 @@
           card.dataset.conj = vi.conj;
           card.dataset.stem = vi.stem;
           card.dataset.ending = vi.ending;
-          card.innerHTML = `<span>${vi.conj}</span>`;
+          card.innerHTML = `<span>${formatStemAndEnding(vi.stem, vi.ending)}</span>`;
           card.onclick = () => selectImpVerb(card);
           vCol.appendChild(card);
         });
@@ -5106,9 +5432,13 @@
       checkImparfaitMatch();
     }
 
+    function formatStemAndEnding(stem, ending) {
+      return `<span class="imp-word-split"><span class="imp-stem-hl">${stem}</span><span class="imp-ending-hl">${ending}</span></span>`;
+    }
+
     function formatFullConjugatedPair(pronoun, stem, ending) {
       const sep = pronoun.endsWith("'") ? '' : ' ';
-      return `<strong>${pronoun}</strong>${sep}${stem}<span class="imp-ending-hl">${ending}</span> ✅`;
+      return `<strong>${pronoun}</strong>${sep}${formatStemAndEnding(stem, ending)} ✅`;
     }
 
     function checkImparfaitMatch() {
@@ -5131,7 +5461,7 @@
         const stem = sCard.dataset.stem;
         const ending = sCard.dataset.ending;
         sCard.innerHTML = `<span>${formatFullConjugatedPair(pronoun, stem, ending)}</span>`;
-        vCard.innerHTML = `<span>${stem}<span class="imp-ending-hl">${ending}</span> ✅</span>`;
+        vCard.innerHTML = `<span>${formatStemAndEnding(stem, ending)} ✅</span>`;
 
         selectedImpSubjCard = null;
         selectedImpVerbCard = null;
@@ -5249,9 +5579,10 @@
       choices.forEach((choiceText, i) => {
         const card = document.createElement('div');
         card.className = 'answer-card';
+        const choiceEnding = choiceText.slice(v.stem.length);
         card.innerHTML = `
           <div class="answer-letter">${letters[i]}</div>
-          <div class="answer-content" style="font-size: calc(21px * var(--font-scale)); font-weight: 700;">${choiceText}</div>
+          <div class="answer-content" style="font-size: calc(21px * var(--font-scale)); font-weight: 700;">${formatStemAndEnding(v.stem, choiceEnding)}</div>
         `;
         card.onclick = () => handleImparfaitQuizClick(card, choiceText, correctForm, v, targetEndingObj.ending);
         container.appendChild(card);
@@ -5270,7 +5601,7 @@
         card.classList.add('correct');
 
         if (gap) {
-          gap.innerHTML = `${v.stem}<span class="imp-ending-hl">${ending}</span>`;
+          gap.innerHTML = formatStemAndEnding(v.stem, ending);
           gap.className = 'gap-slot filled-audessus';
         }
 
@@ -5315,8 +5646,8 @@
         if (v.impersonal) {
           linesHtml = `
             <li style="margin: 6px 0; font-size: calc(17px * var(--font-scale));">
-              👉 <strong>Il</strong> ${v.stem}<span class="imp-ending-hl">ait</span>
-              <span style="color:#64748B; font-size:0.88em;">(verbe impersonnel — unique forme !)</span>
+              👉 <strong>Il</strong> ${formatStemAndEnding(v.stem, 'ait')}
+              <span style="color:#64748B; font-size:0.88em;">(seule forme !)</span>
             </li>
           `;
         } else {
@@ -5324,8 +5655,8 @@
             const p = v.elideJe ? e.pronounElided : e.pronoun;
             const sep = p.endsWith("'") ? '' : ' ';
             linesHtml += `
-              <li style="margin: 4px 0; font-size: calc(16px * var(--font-scale));">
-                <strong>${p}</strong>${sep}${v.stem}<span class="imp-ending-hl">${e.ending}</span>
+              <li style="margin: 6px 0; font-size: calc(16px * var(--font-scale));">
+                <strong>${p}</strong>${sep}${formatStemAndEnding(v.stem, e.ending)}
               </li>
             `;
           });
@@ -5387,7 +5718,7 @@
       isAutoTtsEnabled = !isAutoTtsEnabled;
       const btn = document.getElementById('btn-auto-tts');
       if (btn) {
-        btn.textContent = isAutoTtsEnabled ? '🔊 Lecture auto : ON' : '🔊 Lecture auto : OFF';
+        btn.textContent = isAutoTtsEnabled ? '🔊 Auto : ON' : '🔊 Auto : OFF';
         btn.classList.toggle('active', isAutoTtsEnabled);
       }
     }
@@ -5397,8 +5728,8 @@
       const btn = document.getElementById('btn-tts-cadence');
       if (btn) {
         btn.textContent = (ttsPlaybackRate === 1.0)
-          ? '🚶 Cadence : Normale (1.0x)'
-          : '🐢 Cadence : Douce (0.9x)';
+          ? '🚶 1.0x'
+          : '🐢 0.9x';
         btn.classList.toggle('active', ttsPlaybackRate !== 1.0);
       }
       if (currentTtsAudio) {
@@ -5597,6 +5928,894 @@
     function speakImparfaitVerbByIndex(idx, btn) {
       const v = IMPARFAIT_VERBS[idx];
       if (v) speakFrench(buildImparfaitVerbRecitation(v), btn);
+    }
+
+    /* =====================================================================
+       13. GÉOGRAPHIE, HISTOIRE ET ÉDUCATION À LA CITOYENNETÉ
+           Les Iroquoiens vers 1500 (Pages 26 à 33 — Séquence 01, 02, 1, 2, 3, 4, 5, 6)
+           Adapté TDL / Dyslexie : phrases courtes, mots simples, 1 fiche à la fois !
+       ===================================================================== */
+    const GEO_SUMMARY_CARDS = [
+      {
+        id: "01",
+        pill: "1. Page 26",
+        title: "🏠 Fiche 1 (Page 26) — Les femmes et le clan",
+        spokenText: "Page 26. Chez les Iroquoiens, tout le monde est libre et égal. Personne n'est riche. Il faut être autonome et responsable. C'est une société matriarcale : les femmes décident beaucoup. Les mères de clan sont les plus vieilles femmes. Elles dirigent la maison longue. Elles sont âgées, expérimentées et respectées.",
+        bullets: [
+          "⚖️ Tout le monde est <strong>libre et égal</strong> (pas de riches).",
+          "💪 Deux valeurs : être <span class=\"geo-kw\">autonome</span> et <span class=\"geo-kw\">responsable</span>.",
+          "👩 Société <span class=\"geo-kw\">matriarcale</span> = <strong>les femmes décident beaucoup</strong>.",
+          "👵 Les <span class=\"geo-kw\">mères de clan</span> dirigent la <strong>maison longue</strong>. Elles sont <strong>âgées, expérimentées et respectées</strong>."
+        ]
+      },
+      {
+        id: "02-1",
+        pill: "2. Pages 27–28",
+        title: "👑 Fiche 2 (Pages 27–28) — Les 2 chefs",
+        spokenText: "Pages 27 et 28. Chaque clan a deux chefs : un chef civil et un chef de guerre. Attention au piège : les mères de clan choisissent le chef civil, mais seuls les hommes deviennent chefs. Les deux chefs sont intelligents et éloquents, ça veut dire qu'ils parlent bien pour convaincre. Le chef civil est sage et généreux : il s'occupe des fêtes, de la paix et du commerce. Le chef de guerre est courageux et bon guerrier : il dirige les combats.",
+        bullets: [
+          "⚠️ <strong>Piège :</strong> les <strong>mères de clan choisissent</strong> le chef civil, mais <strong>seuls les hommes deviennent chefs</strong> !",
+          "🗣️ Les 2 chefs sont <strong>intelligents</strong> et <span class=\"geo-kw\">éloquents</span> (= <strong>ils parlent bien</strong>).",
+          "🕊️ <strong>Chef civil</strong> (sage, généreux) = <strong>fêtes, coutumes et commerce</strong>.",
+          "🏹 <strong>Chef de guerre</strong> (courageux, bon guerrier) = <strong>prépare et dirige les combats</strong>."
+        ]
+      },
+      {
+        id: "2",
+        pill: "3. Page 29",
+        title: "🏛️ Fiche 3 (Page 29) — Les 3 conseils",
+        spokenText: "Page 29. Dans les conseils, tout le monde discute avant de décider. Un : le conseil de clan réunit les chefs et tous les adultes du clan. Deux : le conseil de village réunit seulement les chefs civils du village. Trois : le conseil de nation réunit seulement les chefs civils de tous les villages.",
+        bullets: [
+          "🗣️ Dans un conseil, <strong>on discute ensemble</strong> pour décider.",
+          "1️⃣ <strong>Conseil de clan</strong> = chefs + <strong>tous les adultes du clan</strong>.",
+          "2️⃣ <strong>Conseil de village</strong> = seulement les <span class=\"geo-kw\">chefs civils</span> du village.",
+          "3️⃣ <strong>Conseil de nation</strong> = seulement les <span class=\"geo-kw\">chefs civils</span> des villages."
+        ]
+      },
+      {
+        id: "3",
+        pill: "4. Page 30",
+        title: "🌱 Fiche 4 (Page 30) — Les champs (ordre 1 à 4)",
+        spokenText: "Page 30. Cultiver la terre donne le plus de nourriture, surtout grâce aux femmes. Voici les 4 étapes dans l'ordre. Étape 1, au printemps : défricher les champs, ça veut dire nettoyer la terre avec le feu, par les hommes. Étape 2, au printemps : semer les graines, par les femmes. Étape 3, en été : s'occuper des champs, par les femmes et les enfants. Étape 4, en automne : faire les récoltes, tout le monde aide !",
+        bullets: [
+          "1️⃣ <strong>Printemps :</strong> <span class=\"geo-kw\">Défricher</span> = nettoyer la terre par le feu (<strong>brûlis</strong>, les hommes).",
+          "2️⃣ <strong>Printemps :</strong> <strong>Semer les graines</strong> (les femmes).",
+          "3️⃣ <strong>Été :</strong> <strong>S'occuper des champs</strong> (les femmes et les enfants).",
+          "4️⃣ <strong>Automne :</strong> <strong>Faire les récoltes</strong> (tout le monde)."
+        ]
+      },
+      {
+        id: "4",
+        pill: "5. Page 31",
+        title: "🌽 Fiche 5 (Page 31) — Les 3 sœurs et le maïs",
+        spokenText: "Page 31. Les trois sœurs sont le maïs, les haricots et les courges : elles poussent ensemble et s'aident. Pour l'hiver, on enterre les courges et on fait sécher le maïs et les haricots. Avec le maïs écrasé en farine, on fait un pain appelé la bannique, et une soupe appelée la sagamité.",
+        bullets: [
+          "🌽🫘🎃 <strong>Les trois sœurs</strong> = <span class=\"geo-kw\">maïs</span>, <span class=\"geo-kw\">haricots</span> et <span class=\"geo-kw\">courges</span>.",
+          "❄️ <strong>Hiver :</strong> courges <strong>enterrées</strong>, maïs et haricots <strong>séchés</strong>.",
+          "🍞 <span class=\"geo-kw\">Bannique</span> = <strong>pain</strong> de maïs.",
+          "🍲 <span class=\"geo-kw\">Sagamité</span> = <strong>soupe</strong> de maïs."
+        ]
+      },
+      {
+        id: "5-6",
+        pill: "6. Pages 32–33",
+        title: "🏹 Fiche 6 (Pages 32–33) — Chasse, pêche et cueillette",
+        spokenText: "Pages 32 et 33. En automne et en hiver, les hommes chassent le gros gibier comme l'ours et le cerf avec l'arc, la lance et la massue. En été, les femmes chassent le petit gibier comme le lièvre avec un collet au cou ou une trappe dans le sol. On fait sécher la viande. L'été, on pêche au harpon ou au filet, puis on sèche et fume le poisson. Enfin, les femmes et les enfants cueillent des petits fruits, des noix, et font bouillir l'eau d'érable au printemps pour faire du sirop d'érable !",
+        bullets: [
+          "🦌 <strong>Hommes</strong> = <span class=\"geo-kw\">gros gibier</span> (automne/hiver) avec <strong>arc, lance, massue</strong> (gros bâton).",
+          "🐇 <strong>Femmes</strong> = <span class=\"geo-kw\">petit gibier</span> (été) avec <span class=\"geo-kw\">collet</span> (au cou) et <span class=\"geo-kw\">trappe</span> (trou caché).",
+          "🐟 <strong>Pêche (été)</strong> = avec un <span class=\"geo-kw\">harpon</span> (lance à crochet) ou un filet. Poisson <strong>séché et fumé</strong>.",
+          "🫐🍁 <strong>Cueillette</strong> = petits fruits, noix, et <strong>eau d'érable bouillie = sirop d'érable</strong> !"
+        ]
+      }
+    ];
+
+    const GEO_QUIZ_ITEMS = [
+      {
+        page: "📖 Page 26",
+        context: "Chez les Iroquoiens, personne n'est riche. Les femmes ont beaucoup de pouvoir.",
+        question: "Comment appelle-t-on cette société ?",
+        answer: "Une société matriarcale (personnes libres et égales).",
+        distractors: [
+          "Une société avec un roi.",
+          "Une société de personnes riches.",
+          "Une société sans femmes."
+        ],
+        explanation: "Bravo ! Matriarcale = les femmes ont beaucoup d'influence !"
+      },
+      {
+        page: "📖 Page 26",
+        context: "Les plus vieilles femmes dirigent la maison longue. On les écoute beaucoup.",
+        question: "Comment sont les mères de clan ?",
+        answer: "Âgées, expérimentées et respectées.",
+        distractors: [
+          "Jeunes, riches et guerrières.",
+          "Chef de guerre en hiver.",
+          "Seules dans la forêt."
+        ],
+        explanation: "Exact ! Elles sont âgées, expérimentées et respectées."
+      },
+      {
+        page: "📖 Page 26",
+        context: "Chaque personne aide son clan et sait se débrouiller.",
+        question: "Quelles sont les 2 grandes valeurs ?",
+        answer: "Être autonome et responsable.",
+        distractors: [
+          "Être riche et commander.",
+          "Garder tout pour soi.",
+          "Obéir à un roi."
+        ],
+        explanation: "Super ! Autonome et responsable."
+      },
+      {
+        page: "📖 Page 27",
+        context: "Chaque clan a un chef civil. Si ce chef travaille mal, on le change.",
+        question: "Qui choisit le chef civil ?",
+        answer: "Les mères de clan.",
+        distractors: [
+          "Les enfants.",
+          "Les ennemis.",
+          "Le chef de guerre seul."
+        ],
+        explanation: "Bravo ! Les mères de clan choisissent le chef civil."
+      },
+      {
+        page: "📖 Page 27",
+        context: "Un chef ne force jamais les autres. Il discute au conseil.",
+        question: "Que veut dire un chef « éloquent » ?",
+        answer: "Il parle bien pour convaincre.",
+        distractors: [
+          "Il court très vite.",
+          "Il crie très fort.",
+          "Il fabrique des canots."
+        ],
+        explanation: "Exact ! Éloquent = bien parler pour convaincre."
+      },
+      {
+        page: "📖 Page 28",
+        context: "Le chef civil garde la paix. Le chef de guerre dirige les combats.",
+        question: "Quelles sont les 2 qualités des DEUX chefs ?",
+        answer: "Éloquent et intelligent.",
+        distractors: [
+          "Sage et bon guerrier.",
+          "Courageux et généreux.",
+          "Riche et sévère."
+        ],
+        explanation: "Bien vu ! Les 2 chefs sont intelligents et éloquents."
+      },
+      {
+        page: "📖 Page 28 (Piège !)",
+        context: "Les mères de clan choisissent le chef civil, mais ce sont des hommes qui deviennent chefs.",
+        question: "Vrai ou Faux : « Une femme peut devenir chef. »",
+        answer: "Faux ! Seuls les hommes deviennent chefs.",
+        distractors: [
+          "Vrai ! Elles sont chefs de guerre.",
+          "Vrai ! En été seulement.",
+          "Vrai ! Les enfants aussi."
+        ],
+        explanation: "Super ! C'est le piège de la page 28 : c'est FAUX !"
+      },
+      {
+        page: "📖 Page 29",
+        context: "Dans la maison longue, la grande famille discute ensemble.",
+        question: "Qui va au « conseil de clan » ?",
+        answer: "Les chefs et tous les adultes du clan.",
+        distractors: [
+          "Seulement le chef de guerre.",
+          "Les autres villages.",
+          "Seulement les enfants."
+        ],
+        explanation: "Exact ! Les chefs + tous les adultes du clan."
+      },
+      {
+        page: "📖 Page 29",
+        context: "Pour tout le village ou toute la nation, les chefs de guerre ne votent pas.",
+        question: "Qui va au conseil de village et de nation ?",
+        answer: "Seulement les chefs civils.",
+        distractors: [
+          "Tous les adultes.",
+          "Les chefs de guerre.",
+          "Seulement les pêcheurs."
+        ],
+        explanation: "Bravo ! Uniquement les chefs civils."
+      },
+      {
+        page: "📖 Page 30",
+        context: "Les femmes sèment les graines et s'occupent des champs.",
+        question: "Quelle activité donne le plus de nourriture ?",
+        answer: "L'agriculture (cultiver les champs).",
+        distractors: [
+          "La chasse à l'ours.",
+          "La pêche en hiver.",
+          "Vendre de l'or."
+        ],
+        explanation: "Exact ! L'agriculture est la base de leur nourriture."
+      },
+      {
+        page: "📖 Page 30",
+        context: "Au printemps, les hommes brûlent le bas des arbres et enlèvent les souches.",
+        question: "Que veut dire « défricher » (par le brûlis) ?",
+        answer: "Nettoyer une terre pour la cultiver.",
+        distractors: [
+          "Arroser les fleurs.",
+          "Pêcher avec un filet.",
+          "Faire du pain."
+        ],
+        explanation: "Parfait ! Défricher = nettoyer la terre avec le feu."
+      },
+      {
+        page: "📖 Page 31",
+        context: "Trois plantes poussent ensemble dans les champs et s'entraident.",
+        question: "Qui sont « les trois sœurs » ?",
+        answer: "Le maïs, les haricots et les courges.",
+        distractors: [
+          "Fraises, bleuets et noix.",
+          "Tomates, carottes et patates.",
+          "Blé, pommes et érable."
+        ],
+        explanation: "Génial ! Maïs, haricots et courges !"
+      },
+      {
+        page: "📖 Page 31",
+        context: "Il fait très froid l'hiver. Il faut bien garder les récoltes.",
+        question: "Comment garde-t-on les récoltes pour l'hiver ?",
+        answer: "Courges enterrées ; maïs et haricots séchés.",
+        distractors: [
+          "Laissées dehors dans la neige.",
+          "Cachées au fond du lac.",
+          "Tout est mangé en un jour."
+        ],
+        explanation: "Bravo ! Courges dans la terre, maïs et haricots séchés."
+      },
+      {
+        page: "📖 Page 31",
+        context: "Les femmes écrasent le maïs pour cuisiner deux plats connus.",
+        question: "C'est quoi la « bannique » et la « sagamité » ?",
+        answer: "Bannique = pain de maïs ; sagamité = soupe de maïs.",
+        distractors: [
+          "Deux pièges de chasse.",
+          "Deux chefs du village.",
+          "Deux gros poissons."
+        ],
+        explanation: "Super ! Bannique = pain 🍞 | Sagamité = soupe 🍲."
+      },
+      {
+        page: "📖 Page 32",
+        context: "En automne et en hiver, les hommes chassent l'ours, l'orignal et le cerf.",
+        question: "Quelles sont les 3 armes des hommes ?",
+        answer: "L'arc, la lance et la massue.",
+        distractors: [
+          "Le collet et la trappe.",
+          "Le pilon et le mortier.",
+          "La canne à pêche."
+        ],
+        explanation: "Exact ! Arc, lance et massue (gros bâton)."
+      },
+      {
+        page: "📖 Page 32",
+        context: "En été, les femmes attrapent le lièvre et le castor près du village.",
+        question: "Quels pièges utilisent les femmes ?",
+        answer: "Le collet (au cou) et la trappe (trou caché).",
+        distractors: [
+          "L'arc et le harpon.",
+          "La lance et la massue.",
+          "Les filets d'eau."
+        ],
+        explanation: "Champion ! Collet et trappe, puis viande séchée."
+      },
+      {
+        page: "📖 Page 33",
+        context: "En été, on pêche le saumon, la truite, le brochet et l'anguille.",
+        question: "Qu'est-ce qu'un « harpon » ?",
+        answer: "Une lance avec un gros crochet.",
+        distractors: [
+          "Un trou dans la terre.",
+          "Un panier de bleuets.",
+          "Un pain de maïs."
+        ],
+        explanation: "Exact ! Une lance à crochet (et poisson séché et fumé)."
+      },
+      {
+        page: "📖 Page 33",
+        context: "Au printemps, les femmes ramassent l'eau des érables.",
+        question: "Que font-elles en faisant bouillir cette eau ?",
+        answer: "Du sirop d'érable !",
+        distractors: [
+          "De la soupe de poisson.",
+          "Du pain de maïs.",
+          "Des paniers."
+        ],
+        explanation: "Miam ! De l'eau d'érable bouillie = du sirop d'érable ! 🍁"
+      }
+    ];
+
+    const GEO_SORT_WORKSHOPS = [
+      {
+        title: "👑 Les 2 Chefs (p. 27–28)",
+        prompt: "Clique sur le bon chef :",
+        buckets: [
+          { key: "civil", label: "🕊️ Chef civil", sub: "Paix, fêtes, commerce", bg: "#E3F2FD", border: "#64B5F6", color: "#0D47A1" },
+          { key: "guerre", label: "🏹 Chef de guerre", sub: "Guerre et combats", bg: "#E8F5E9", border: "#81C784", color: "#1B5E20" },
+          { key: "deux", label: "🤝 Les 2 chefs", sub: "Tous les deux !", bg: "#FFF3E0", border: "#FFB74D", color: "#BF360C" }
+        ],
+        cards: [
+          { text: "Sage", bucket: "civil", exp: "Chef civil !" },
+          { text: "Généreux", bucket: "civil", exp: "Chef civil !" },
+          { text: "Courageux", bucket: "guerre", exp: "Chef de guerre !" },
+          { text: "Bon guerrier", bucket: "guerre", exp: "Chef de guerre !" },
+          { text: "Éloquent (parle bien)", bucket: "deux", exp: "Les 2 chefs parlent bien !" },
+          { text: "Intelligent", bucket: "deux", exp: "Les 2 chefs sont intelligents !" },
+          { text: "J'organise les fêtes", bucket: "civil", exp: "Chef civil !" },
+          { text: "Je garde les coutumes", bucket: "civil", exp: "Chef civil !" },
+          { text: "Je prépare la guerre", bucket: "guerre", exp: "Chef de guerre !" },
+          { text: "Je dirige les combats", bucket: "guerre", exp: "Chef de guerre !" }
+        ]
+      },
+      {
+        title: "🏹 La Chasse (p. 32)",
+        prompt: "Chasse des HOMMES ou des FEMMES ?",
+        buckets: [
+          { key: "homme", label: "🦌 Homme", sub: "Gros gibier (automne/hiver)", bg: "#EFEBE9", border: "#A1887F", color: "#4E342E" },
+          { key: "femme", label: "🐇 Femme", sub: "Petit gibier (été)", bg: "#FCE4EC", border: "#F48FB1", color: "#880E4F" }
+        ],
+        cards: [
+          { text: "Gros gibier (ours, cerf)", bucket: "homme", exp: "Hommes = gros gibier !" },
+          { text: "Petit gibier (lièvre, castor)", bucket: "femme", exp: "Femmes = petit gibier !" },
+          { text: "Un arc", bucket: "homme", exp: "Arme des hommes !" },
+          { text: "Une lance", bucket: "homme", exp: "Arme des hommes !" },
+          { text: "Une massue (gros bâton)", bucket: "homme", exp: "Arme des hommes !" },
+          { text: "Un collet (piège au cou)", bucket: "femme", exp: "Piège des femmes !" },
+          { text: "Une trappe (trou caché)", bucket: "femme", exp: "Piège des femmes !" },
+          { text: "En automne et en hiver", bucket: "homme", exp: "Hommes = automne et hiver !" },
+          { text: "En été", bucket: "femme", exp: "Femmes = en été !" }
+        ]
+      },
+      {
+        title: "🧺 Chasse, Pêche ou Cueillette (p. 33)",
+        prompt: "Clique sur la bonne activité :",
+        buckets: [
+          { key: "chasse", label: "🦌 Chasse", sub: "Animaux des bois", bg: "#FFF3E0", border: "#FFB74D", color: "#BF360C" },
+          { key: "peche", label: "🐟 Pêche", sub: "Poissons", bg: "#E1F5FE", border: "#4FC3F7", color: "#01579B" },
+          { key: "cueillette", label: "🫐 Cueillette", sub: "Fruits, noix, érable", bg: "#F1F8E9", border: "#AED581", color: "#33691E" }
+        ],
+        cards: [
+          { text: "chevreuil", bucket: "chasse", exp: "Animal des bois ➔ Chasse !" },
+          { text: "lièvre", bucket: "chasse", exp: "Petit animal ➔ Chasse !" },
+          { text: "ours", bucket: "chasse", exp: "Gros animal ➔ Chasse !" },
+          { text: "achigan", bucket: "peche", exp: "Poisson ➔ Pêche !" },
+          { text: "anguille", bucket: "peche", exp: "Poisson ➔ Pêche !" },
+          { text: "brochet", bucket: "peche", exp: "Poisson ➔ Pêche !" },
+          { text: "saumon et truite", bucket: "peche", exp: "Poissons ➔ Pêche !" },
+          { text: "bleuet", bucket: "cueillette", exp: "Petit fruit ➔ Cueillette !" },
+          { text: "canneberge", bucket: "cueillette", exp: "Petit fruit ➔ Cueillette !" },
+          { text: "fraise", bucket: "cueillette", exp: "Petit fruit ➔ Cueillette !" },
+          { text: "eau d'érable et noix", bucket: "cueillette", exp: "Dans la forêt ➔ Cueillette !" }
+        ]
+      }
+    ];
+
+    const GEO_AGRI_STEPS = [
+      { step: 1, season: "🌱 Printemps (début)", text: "Défricher les champs (les hommes)" },
+      { step: 2, season: "🌱 Printemps (ensuite)", text: "Semer les graines (les femmes)" },
+      { step: 3, season: "☀️ Été", text: "S'occuper des champs (femmes et enfants)" },
+      { step: 4, season: "🍁 Automne", text: "Faire les récoltes (tout le monde)" }
+    ];
+
+    const GEO_PAIR_SERIES = [
+      [
+        { id: 1, term: "🌽 Le maïs", def: "L'aliment numéro 1 des Iroquoiens." },
+        { id: 2, term: "🍞 La bannique", def: "Un pain de maïs." },
+        { id: 3, term: "🍲 La sagamité", def: "Une soupe de maïs." },
+        { id: 4, term: "🔥 Défricher", def: "Nettoyer la terre par le feu." },
+        { id: 5, term: "🐟 Un harpon", def: "Une lance avec un crochet." }
+      ],
+      [
+        { id: 1, term: "👩 Matriarcale", def: "Les femmes décident beaucoup." },
+        { id: 2, term: "🗣️ Éloquent", def: "Parler bien pour convaincre." },
+        { id: 3, term: "🏘️ Conseil de village", def: "Les chefs civils du village." },
+        { id: 4, term: "🪢 Un collet", def: "Un piège par le cou." },
+        { id: 5, term: "🕳️ Une trappe", def: "Un trou caché sous des branches." }
+      ]
+    ];
+
+    let geoInitialized = false;
+    let currentGeoSummaryIdx = 0;
+    let geoQuizOrder = [];
+    let geoQuizIdx = 0;
+    let geoQuizScore = 0;
+    let geoQuizAnswered = false;
+
+    let currentGeoSortWorkshopIdx = 0;
+    let geoSortCardsOrder = [];
+    let geoSortCardIdx = 0;
+    let geoSortScore = 0;
+    let geoSortAnswered = false;
+    let geoPlacedByBucket = {};
+
+    let geoExpectedNextStep = 1;
+    let currentGeoPairSeriesIdx = 0;
+    let selectedGeoLeft = null;
+    let selectedGeoRight = null;
+    let geoPairsMatched = 0;
+
+    function initGeoSection() {
+      if (!geoInitialized) {
+        geoInitialized = true;
+        renderGeoSummaryCards();
+        restartGeoQuiz();
+        selectGeoSortWorkshop(0);
+        initGeoOrderGame();
+        selectGeoPairSeries(0);
+      }
+    }
+
+    function switchGeoSubTab(sub) {
+      stopSpeaking();
+      ['summary', 'quiz', 'sort', 'order', 'pairs'].forEach(k => {
+        const panel = document.getElementById('geo-sub-' + k);
+        const btn = document.getElementById('geo-btn-' + k);
+        if (panel) panel.style.display = (k === sub) ? 'block' : 'none';
+        if (btn) btn.classList.toggle('active', k === sub);
+      });
+    }
+
+    /* --- 13.1 RÉSUMÉ VISUEL : UNE SEULE FICHE À LA FOIS (ZÉRO SURCHARGE) --- */
+    function selectGeoSummaryCard(idx) {
+      stopSpeaking();
+      currentGeoSummaryIdx = Math.max(0, Math.min(GEO_SUMMARY_CARDS.length - 1, idx));
+      renderGeoSummaryCards();
+    }
+
+    function stepGeoSummary(delta) {
+      selectGeoSummaryCard(currentGeoSummaryIdx + delta);
+    }
+
+    function renderGeoSummaryCards() {
+      const pillsEl = document.getElementById('geo-summary-pills');
+      const container = document.getElementById('geo-summary-container');
+      const counterEl = document.getElementById('geo-summary-counter');
+      const prevBtn = document.getElementById('btn-geo-prev-card');
+      const nextBtn = document.getElementById('btn-geo-next-card');
+
+      if (pillsEl) {
+        pillsEl.innerHTML = '';
+        GEO_SUMMARY_CARDS.forEach((cardObj, i) => {
+          const b = document.createElement('button');
+          b.className = 'btn-tool' + (i === currentGeoSummaryIdx ? ' active' : '');
+          b.textContent = cardObj.pill;
+          b.onclick = () => selectGeoSummaryCard(i);
+          pillsEl.appendChild(b);
+        });
+      }
+
+      const c = GEO_SUMMARY_CARDS[currentGeoSummaryIdx];
+      const bulletsHtml = c.bullets.map(b => `<li style="margin: 14px 0;">${b}</li>`).join('');
+      container.innerHTML = `
+        <div class="geo-summary-card">
+          <div class="geo-summary-header">
+            <span class="geo-summary-title">${c.title}</span>
+            <button class="btn-speak" onclick="speakGeoSummaryCard(${currentGeoSummaryIdx}, this)">🔊 Écouter</button>
+          </div>
+          <ul class="geo-summary-list">${bulletsHtml}</ul>
+        </div>
+      `;
+
+      if (counterEl) counterEl.textContent = `Fiche ${currentGeoSummaryIdx + 1} / ${GEO_SUMMARY_CARDS.length}`;
+      if (prevBtn) prevBtn.style.visibility = currentGeoSummaryIdx === 0 ? 'hidden' : 'visible';
+      if (nextBtn) {
+        nextBtn.textContent = (currentGeoSummaryIdx === GEO_SUMMARY_CARDS.length - 1)
+          ? 'Aller au Quiz ➜'
+          : 'Fiche suivante ➜';
+        nextBtn.onclick = () => {
+          if (currentGeoSummaryIdx === GEO_SUMMARY_CARDS.length - 1) {
+            switchGeoSubTab('quiz');
+          } else {
+            stepGeoSummary(1);
+          }
+        };
+      }
+    }
+
+    function speakGeoSummaryCard(idx, btn) {
+      const c = GEO_SUMMARY_CARDS[idx];
+      if (c) speakFrench(c.spokenText, btn);
+    }
+
+    /* --- 13.2 QUIZ DIRECT (18 QUESTIONS COURTES) --- */
+    function restartGeoQuiz() {
+      geoQuizOrder = [...GEO_QUIZ_ITEMS];
+      geoQuizIdx = 0;
+      geoQuizScore = 0;
+      document.getElementById('geo-quiz-play-area').style.display = 'block';
+      document.getElementById('geo-quiz-victory').style.display = 'none';
+      loadGeoQuizQuestion(0);
+    }
+
+    function loadGeoQuizQuestion(idx) {
+      geoQuizAnswered = false;
+      geoQuizIdx = idx;
+      const item = geoQuizOrder[idx];
+
+      const pct = ((idx + 1) / geoQuizOrder.length) * 100;
+      document.getElementById('geo-quiz-progress').style.width = pct + '%';
+      document.getElementById('geo-quiz-counter').textContent = `${idx + 1} / ${geoQuizOrder.length}`;
+      document.getElementById('geo-quiz-stars').textContent = `⭐ ${geoQuizScore} / ${geoQuizOrder.length}`;
+
+      document.getElementById('geo-quiz-page-badge').textContent = item.page;
+      document.getElementById('geo-quiz-context').textContent = item.context;
+      document.getElementById('geo-quiz-question').textContent = item.question;
+
+      const fb = document.getElementById('geo-quiz-feedback');
+      fb.className = 'feedback-box';
+      fb.style.display = 'none';
+      document.getElementById('btn-next-geo-quiz').style.display = 'none';
+
+      const choices = [item.answer, ...item.distractors];
+      shuffleArray(choices);
+
+      const container = document.getElementById('geo-quiz-choices');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      choices.forEach((choiceText, i) => {
+        const card = document.createElement('div');
+        card.className = 'answer-card';
+        card.innerHTML = `
+          <div class="answer-letter">${letters[i]}</div>
+          <div class="answer-content">${choiceText}</div>
+          <button type="button" class="btn-speak-mini" title="Écouter">🔊</button>
+        `;
+        const miniBtn = card.querySelector('.btn-speak-mini');
+        if (miniBtn) {
+          miniBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            speakFrench(choiceText, miniBtn);
+          };
+        }
+        card.onclick = () => handleGeoQuizAnswer(card, choiceText, item);
+        container.appendChild(card);
+      });
+    }
+
+    function handleGeoQuizAnswer(card, selected, item) {
+      if (geoQuizAnswered || card.classList.contains('disabled')) return;
+      const fb = document.getElementById('geo-quiz-feedback');
+
+      if (selected === item.answer) {
+        geoQuizAnswered = true;
+        geoQuizScore++;
+        document.getElementById('geo-quiz-stars').textContent = `⭐ ${geoQuizScore} / ${geoQuizOrder.length}`;
+        card.classList.add('correct');
+
+        fb.innerHTML = `<div>🌟 ${item.explanation}</div>`;
+        fb.className = 'feedback-box correct';
+        fb.style.display = 'block';
+
+        launchConfetti();
+        document.getElementById('btn-next-geo-quiz').style.display = 'inline-flex';
+      } else {
+        card.classList.add('wrong');
+        card.classList.add('disabled');
+        fb.textContent = "Essaie encore ! Relis la petite phrase juste au-dessus. 🔍";
+        fb.className = 'feedback-box wrong';
+        fb.style.display = 'block';
+      }
+    }
+
+    function nextGeoQuizQuestion() {
+      stopSpeaking();
+      geoQuizIdx++;
+      if (geoQuizIdx < geoQuizOrder.length) {
+        loadGeoQuizQuestion(geoQuizIdx);
+      } else {
+        document.getElementById('geo-quiz-play-area').style.display = 'none';
+        document.getElementById('geo-quiz-victory').style.display = 'block';
+        document.getElementById('geo-quiz-victory-badge').textContent = `⭐⭐⭐⭐⭐ ${geoQuizScore} / ${geoQuizOrder.length} !`;
+        launchConfetti();
+      }
+    }
+
+    /* --- 13.3 JEUX DE CLASSEMENT ÉPURÉS --- */
+    function selectGeoSortWorkshop(wIdx) {
+      currentGeoSortWorkshopIdx = wIdx;
+      [0, 1, 2].forEach(i => {
+        const b = document.getElementById('btn-geosort-' + i);
+        if (b) b.classList.toggle('active', i === wIdx);
+      });
+      restartCurrentGeoSort();
+    }
+
+    function nextGeoSortWorkshop() {
+      selectGeoSortWorkshop((currentGeoSortWorkshopIdx + 1) % GEO_SORT_WORKSHOPS.length);
+    }
+
+    function restartCurrentGeoSort() {
+      const w = GEO_SORT_WORKSHOPS[currentGeoSortWorkshopIdx];
+      geoSortCardsOrder = [...w.cards];
+      shuffleArray(geoSortCardsOrder);
+      geoSortCardIdx = 0;
+      geoSortScore = 0;
+      geoPlacedByBucket = {};
+      w.buckets.forEach(b => { geoPlacedByBucket[b.key] = []; });
+
+      document.getElementById('geo-sort-play-area').style.display = 'block';
+      document.getElementById('geo-sort-victory').style.display = 'none';
+      renderGeoSortBuckets();
+      loadGeoSortCard(0);
+    }
+
+    function renderGeoSortBuckets() {
+      const w = GEO_SORT_WORKSHOPS[currentGeoSortWorkshopIdx];
+      const container = document.getElementById('geo-sort-buckets-container');
+      container.innerHTML = '';
+
+      w.buckets.forEach(b => {
+        const count = (geoPlacedByBucket[b.key] || []).length;
+        const btn = document.createElement('button');
+        btn.className = 'geo-bucket-btn';
+        btn.style.background = b.bg;
+        btn.style.borderColor = b.border;
+        btn.style.color = b.color;
+        btn.innerHTML = `
+          <div style="font-size: calc(20px * var(--font-scale)); font-weight: 800; margin-bottom: 4px;">
+            ${b.label} ${count > 0 ? `<span style="font-size:14px; opacity:0.8;">(✓ ${count})</span>` : ''}
+          </div>
+          <div style="font-size: calc(14px * var(--font-scale)); opacity: 0.85; font-weight: 600;">${b.sub}</div>
+        `;
+        btn.onclick = () => handleGeoSortPick(b.key);
+        container.appendChild(btn);
+      });
+    }
+
+    function loadGeoSortCard(idx) {
+      geoSortAnswered = false;
+      geoSortCardIdx = idx;
+      const w = GEO_SORT_WORKSHOPS[currentGeoSortWorkshopIdx];
+      const cardObj = geoSortCardsOrder[idx];
+
+      const pct = ((idx + 1) / geoSortCardsOrder.length) * 100;
+      document.getElementById('geo-sort-progress').style.width = pct + '%';
+      document.getElementById('geo-sort-counter').textContent = `${idx + 1} / ${geoSortCardsOrder.length}`;
+      document.getElementById('geo-sort-score').textContent = `⭐ ${geoSortScore}`;
+      document.getElementById('geo-sort-badge').textContent = w.title;
+      document.getElementById('geo-sort-card-text').textContent = cardObj.text;
+      document.getElementById('geo-sort-prompt').textContent = w.prompt;
+
+      const fb = document.getElementById('geo-sort-feedback');
+      fb.className = 'feedback-box';
+      fb.style.display = 'none';
+      document.getElementById('btn-next-geosort').style.display = 'none';
+    }
+
+    function handleGeoSortPick(chosenKey) {
+      if (geoSortAnswered) return;
+      const cardObj = geoSortCardsOrder[geoSortCardIdx];
+      const fb = document.getElementById('geo-sort-feedback');
+
+      if (chosenKey === cardObj.bucket) {
+        geoSortAnswered = true;
+        geoSortScore++;
+        document.getElementById('geo-sort-score').textContent = `⭐ ${geoSortScore}`;
+        geoPlacedByBucket[chosenKey].push(cardObj.text);
+        renderGeoSortBuckets();
+
+        fb.textContent = `🌟 Bravo ! ${cardObj.exp}`;
+        fb.className = 'feedback-box correct';
+        fb.style.display = 'block';
+
+        launchConfetti();
+        document.getElementById('btn-next-geosort').style.display = 'inline-flex';
+      } else {
+        fb.textContent = `Essaie l'autre boîte ! (${cardObj.exp})`;
+        fb.className = 'feedback-box wrong';
+        fb.style.display = 'block';
+      }
+    }
+
+    function nextGeoSortCard() {
+      stopSpeaking();
+      geoSortCardIdx++;
+      if (geoSortCardIdx < geoSortCardsOrder.length) {
+        loadGeoSortCard(geoSortCardIdx);
+      } else {
+        document.getElementById('geo-sort-play-area').style.display = 'none';
+        document.getElementById('geo-sort-victory').style.display = 'block';
+        launchConfetti();
+      }
+    }
+
+    /* --- 13.4 ORDRE DES 4 ÉTAPES (PAGE 30) --- */
+    let geoShuffledSteps = [];
+
+    function initGeoOrderGame() {
+      geoExpectedNextStep = 1;
+      geoShuffledSteps = [...GEO_AGRI_STEPS];
+      shuffleArray(geoShuffledSteps);
+      const fb = document.getElementById('geo-order-feedback');
+      if (fb) {
+        fb.className = 'feedback-box';
+        fb.style.display = 'none';
+      }
+      renderGeoOrderView();
+    }
+
+    function renderGeoOrderView() {
+      const slotsEl = document.getElementById('geo-order-slots');
+      const choicesEl = document.getElementById('geo-order-choices');
+      slotsEl.innerHTML = '';
+      choicesEl.innerHTML = '';
+
+      GEO_AGRI_STEPS.forEach(s => {
+        const isDone = s.step < geoExpectedNextStep;
+        const slot = document.createElement('div');
+        slot.className = 'geo-step-slot' + (isDone ? ' filled' : '');
+        slot.innerHTML = isDone
+          ? `<span style="background:#27AE60; color:#FFF; border-radius:50%; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center;">${s.step}</span> <span><strong>${s.season} :</strong> ${s.text} ✅</span>`
+          : `<span style="background:#CBD5E1; color:#334155; border-radius:50%; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center;">${s.step}</span> <span>${s.step === geoExpectedNextStep ? '👈 Clique sur l\'étape ' + s.step : '...'}</span>`;
+        slotsEl.appendChild(slot);
+      });
+
+      if (geoExpectedNextStep > 4) return;
+
+      geoShuffledSteps.forEach(s => {
+        const alreadyPlaced = s.step < geoExpectedNextStep;
+        const card = document.createElement('div');
+        card.className = 'answer-card' + (alreadyPlaced ? ' correct disabled' : '');
+        card.innerHTML = `
+          <div class="answer-content">${s.text} ${alreadyPlaced ? '✅' : ''}</div>
+          <button type="button" class="btn-speak-mini" title="Écouter">🔊</button>
+        `;
+        const miniBtn = card.querySelector('.btn-speak-mini');
+        if (miniBtn) {
+          miniBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            speakFrench(s.text, miniBtn);
+          };
+        }
+        if (!alreadyPlaced) {
+          card.onclick = () => handleGeoOrderPick(card, s);
+        }
+        choicesEl.appendChild(card);
+      });
+    }
+
+    function handleGeoOrderPick(card, stepObj) {
+      const fb = document.getElementById('geo-order-feedback');
+      if (stepObj.step === geoExpectedNextStep) {
+        geoExpectedNextStep++;
+        renderGeoOrderView();
+        if (geoExpectedNextStep > 4) {
+          launchConfetti();
+          fb.innerHTML = "🌟 <strong>Bravo Philippe !</strong> 1. Défricher ➔ 2. Semer ➔ 3. S'occuper ➔ 4. Récolter !";
+          fb.className = 'feedback-box correct';
+          fb.style.display = 'block';
+        } else {
+          fb.textContent = `Super ! Maintenant l'étape ${geoExpectedNextStep} ! 🌱`;
+          fb.className = 'feedback-box correct';
+          fb.style.display = 'block';
+        }
+      } else {
+        card.classList.add('wrong');
+        setTimeout(() => card.classList.remove('wrong'), 500);
+        const targetInfo = GEO_AGRI_STEPS.find(x => x.step === geoExpectedNextStep);
+        fb.textContent = `Cherche l'étape de la saison : ${targetInfo.season} ! 🔍`;
+        fb.className = 'feedback-box wrong';
+        fb.style.display = 'block';
+      }
+    }
+
+    /* --- 13.5 RELIER LES MOTS-CLÉS (SIMPLE & DIRECT) --- */
+    function selectGeoPairSeries(sIdx) {
+      currentGeoPairSeriesIdx = sIdx;
+      [0, 1].forEach(i => {
+        const b = document.getElementById('btn-geopair-' + i);
+        if (b) b.classList.toggle('active', i === sIdx);
+      });
+      initGeoPairsBoard();
+    }
+
+    function initGeoPairsBoard() {
+      const list = GEO_PAIR_SERIES[currentGeoPairSeriesIdx];
+      geoPairsMatched = 0;
+      selectedGeoLeft = null;
+      selectedGeoRight = null;
+      document.getElementById('geo-pairs-score').textContent = `0 / ${list.length}`;
+      const fb = document.getElementById('geo-pairs-feedback');
+      fb.className = 'feedback-box';
+      fb.style.display = 'none';
+
+      const lCol = document.getElementById('geo-pairs-left');
+      const rCol = document.getElementById('geo-pairs-right');
+      lCol.innerHTML = '';
+      rCol.innerHTML = '';
+
+      const leftArr = [...list];
+      const rightArr = [...list];
+      shuffleArray(leftArr);
+      shuffleArray(rightArr);
+
+      leftArr.forEach(it => {
+        const c = document.createElement('div');
+        c.className = 'pair-card';
+        c.dataset.id = it.id;
+        c.innerHTML = `
+          <span><strong>${it.term}</strong></span>
+          <button type="button" class="btn-speak-mini" title="Écouter">🔊</button>
+        `;
+        const miniBtn = c.querySelector('.btn-speak-mini');
+        if (miniBtn) {
+          miniBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            speakFrench(it.term, miniBtn);
+          };
+        }
+        c.onclick = () => {
+          if (c.classList.contains('matched')) return;
+          if (selectedGeoLeft) selectedGeoLeft.classList.remove('selected');
+          selectedGeoLeft = c;
+          c.classList.add('selected');
+          checkGeoPairMatch();
+        };
+        lCol.appendChild(c);
+      });
+
+      rightArr.forEach(it => {
+        const c = document.createElement('div');
+        c.className = 'pair-card';
+        c.dataset.id = it.id;
+        c.innerHTML = `
+          <span>${it.def}</span>
+          <button type="button" class="btn-speak-mini" title="Écouter">🔊</button>
+        `;
+        const miniBtn = c.querySelector('.btn-speak-mini');
+        if (miniBtn) {
+          miniBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            speakFrench(it.def, miniBtn);
+          };
+        }
+        c.onclick = () => {
+          if (c.classList.contains('matched')) return;
+          if (selectedGeoRight) selectedGeoRight.classList.remove('selected');
+          selectedGeoRight = c;
+          c.classList.add('selected');
+          checkGeoPairMatch();
+        };
+        rCol.appendChild(c);
+      });
+    }
+
+    function checkGeoPairMatch() {
+      if (!selectedGeoLeft || !selectedGeoRight) return;
+      const list = GEO_PAIR_SERIES[currentGeoPairSeriesIdx];
+      const lCard = selectedGeoLeft;
+      const rCard = selectedGeoRight;
+      selectedGeoLeft = null;
+      selectedGeoRight = null;
+
+      if (lCard.dataset.id === rCard.dataset.id) {
+        lCard.classList.remove('selected');
+        rCard.classList.remove('selected');
+        lCard.classList.add('matched');
+        rCard.classList.add('matched');
+        geoPairsMatched++;
+        document.getElementById('geo-pairs-score').textContent = `${geoPairsMatched} / ${list.length}`;
+
+        if (geoPairsMatched === list.length) {
+          launchConfetti();
+          const fb = document.getElementById('geo-pairs-feedback');
+          fb.textContent = "🌟 Bravo Philippe ! Toutes les paires sont trouvées !";
+          fb.className = 'feedback-box correct';
+          fb.style.display = 'block';
+        }
+      } else {
+        lCard.classList.add('wrong');
+        rCard.classList.add('wrong');
+        setTimeout(() => {
+          lCard.classList.remove('selected', 'wrong');
+          rCard.classList.remove('selected', 'wrong');
+        }, 700);
+      }
     }
 
   </script>
